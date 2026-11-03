@@ -1,0 +1,124 @@
+.rol-form-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rol-form-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.rol-form-page__notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-primary-soft);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.rol-form-page__notice .icon {
+  color: var(--color-primary-hover);
+}
+
+.rol-form-page__layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rol-form-page__layout > * {
+  min-width: 0;
+}
+
+.rol-form-page__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rol-form-page__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rol-form-page__skeletons {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ---- Barra de guardar: queda pegada abajo mientras se recorre la matriz ---- */
+.rol-form-page__bar {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-bg-elevated) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-lg);
+  animation: slide-up var(--duration-slow) var(--ease-out) backwards;
+}
+
+.rol-form-page__bar-text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Con cambios pendientes el texto se resalta y un punto late */
+.rol-form-page__bar--dirty .rol-form-page__bar-text {
+  color: var(--color-warning);
+  font-weight: var(--font-semibold);
+}
+
+.rol-form-page__bar--dirty .rol-form-page__bar-text::before {
+  content: '';
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-2);
+  border-radius: var(--radius-full);
+  background: currentColor;
+  animation: pulse 1.4s var(--ease-in-out) infinite;
+}
+
+.rol-form-page__bar-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.rol-form-page__bar-actions > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .rol-form-page__bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--space-6);
+  }
+
+  .rol-form-page__bar-actions > * {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rol-form-page__layout {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+
+  .rol-form-page__datos {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-6));
+  }
+}

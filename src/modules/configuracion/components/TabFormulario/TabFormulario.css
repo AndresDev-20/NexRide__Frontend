@@ -1,0 +1,81 @@
+.tab-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.tab-formulario__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+  border: none;
+}
+
+.tab-formulario__bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.tab-formulario__status {
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+}
+
+.tab-formulario__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tab-formulario__actions > * {
+  flex: 1;
+}
+
+/* Secciones dentro de una pestaña */
+.config-seccion {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.config-seccion__title {
+  font-size: var(--text-base);
+}
+
+.config-seccion__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-info-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.config-seccion__note .icon {
+  color: var(--color-info);
+  margin-top: 2px;
+}
+
+@media (min-width: 768px) {
+  .tab-formulario__bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tab-formulario__actions > * {
+    flex: 0 0 auto;
+  }
+
+  .config-seccion--2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .config-seccion__full {
+    grid-column: 1 / -1;
+  }
+}

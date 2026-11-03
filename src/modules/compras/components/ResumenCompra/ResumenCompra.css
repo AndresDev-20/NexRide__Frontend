@@ -1,0 +1,37 @@
+.resumen-compra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.resumen-compra__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.resumen-compra__fila dd {
+  color: var(--color-text);
+  font-weight: var(--font-semibold);
+}
+
+.resumen-compra__fila--descuento dd {
+  color: var(--color-success);
+}
+
+.resumen-compra__fila--total {
+  align-items: baseline;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-weight: var(--font-semibold);
+}
+
+.resumen-compra__fila--total dd {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-accent);
+}

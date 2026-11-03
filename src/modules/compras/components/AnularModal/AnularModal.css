@@ -1,0 +1,20 @@
+.anular-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.anular-modal__aviso {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.anular-modal__aviso .icon {
+  flex-shrink: 0;
+  color: var(--color-danger);
+}

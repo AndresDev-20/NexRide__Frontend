@@ -1,0 +1,36 @@
+.movimientos-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.movimientos-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.movimientos-page__filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.movimientos-page__producto,
+.movimientos-page__limpiar {
+  grid-column: 1 / -1;
+}
+
+.movimientos-page__limpiar {
+  justify-self: start;
+}
+
+@media (min-width: 1024px) {
+  .movimientos-page__filtros {
+    grid-template-columns: 2fr 1.2fr 1fr 1fr auto;
+  }
+
+  .movimientos-page__producto,
+  .movimientos-page__limpiar {
+    grid-column: auto;
+  }
+}

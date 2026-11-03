@@ -1,0 +1,52 @@
+.pago-compra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pago-compra__vence {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+.pago-compra__vence > .field {
+  flex: 1;
+}
+
+.pago-compra__vence p {
+  display: flex;
+  flex-direction: column;
+}
+
+.pago-compra__vence small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.pago-compra__cambiar {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+.pago-compra__abono {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .pago-compra__abono {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pago-compra__ancho {
+    grid-column: 1 / -1;
+  }
+}

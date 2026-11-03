@@ -1,0 +1,30 @@
+.pdf-vista {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+.pdf-vista__marco {
+  display: block;
+  width: 100%;
+  height: 28rem;
+  border: 0;
+}
+
+/* Tirilla: angosta como el papel de 80 mm */
+.pdf-vista--tirilla {
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.pdf-vista--tirilla .pdf-vista__marco {
+  height: 30rem;
+}
+
+@media (min-width: 1024px) {
+  .pdf-vista__marco {
+    height: 36rem;
+  }
+}

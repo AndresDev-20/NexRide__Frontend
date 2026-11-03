@@ -1,0 +1,15 @@
+.rankings-dashboard {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.rankings-dashboard__card {
+  min-width: 0;
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.25s backwards;
+}
+
+@media (min-width: 768px) {
+  .rankings-dashboard {
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  }
+}

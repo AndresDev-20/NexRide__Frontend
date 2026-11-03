@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="NexRide — Gestión inteligente de repuestos de moto" />
+    <meta name="theme-color" content="#0a1024" />
+    <link rel="icon" type="image/png" href="/nexride_v3_icono.png" />
+    <link rel="apple-touch-icon" href="/nexride_v3_icono.png" />
+
+    <!-- Fuentes: Poppins (títulos) e Inter (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,500;0,600;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Aplica el tema guardado antes de pintar, para que no parpadee al cargar -->
+    <script>
+      try {
+        var tema = localStorage.getItem('nexride:tema');
+        if (tema !== 'light' && tema !== 'dark') {
+          tema = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = tema;
+      } catch (e) {}
+    </script>
+
+    <title>NexRide</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

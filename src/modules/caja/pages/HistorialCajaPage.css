@@ -1,0 +1,27 @@
+.historial-caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.historial-caja .page-header {
+  margin-bottom: 0;
+}
+
+.historial-caja__turnos:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.historial-caja__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.historial-caja__filtros .field {
+  flex: 1 1 9rem;
+  max-width: 12rem;
+}

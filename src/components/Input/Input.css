@@ -1,0 +1,46 @@
+.input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input__icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.input--with-icon .input__control {
+  padding-left: calc(var(--space-3) + 18px + var(--space-2));
+}
+
+.input:focus-within .input__icon {
+  color: var(--color-primary);
+}
+
+.input__suffix {
+  position: absolute;
+  right: var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.input--with-suffix .input__control {
+  padding-right: var(--space-12);
+}
+
+/* Quita las flechas de los campos numéricos: en dinero estorban */
+.input__control[type='number']::-webkit-inner-spin-button,
+.input__control[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input__control[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

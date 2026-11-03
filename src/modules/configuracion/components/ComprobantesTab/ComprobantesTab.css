@@ -1,0 +1,66 @@
+.comprobantes-tab__numero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.comprobantes-tab__numero strong {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+.comprobantes-tab__formatos {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Dibujos de cada formato: una tirilla angosta y una hoja carta */
+.comprobantes-tab__dibujo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 3px;
+  background: var(--nx-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.comprobantes-tab__dibujo span {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--nx-silver-300);
+}
+
+.comprobantes-tab__dibujo span:first-child {
+  background: var(--nx-blue-500);
+}
+
+.comprobantes-tab__dibujo--tirilla {
+  width: 2.25rem;
+  height: 4.25rem;
+}
+
+.comprobantes-tab__dibujo--carta {
+  width: 3.5rem;
+  height: 4.5rem;
+}
+
+.comprobantes-tab__dibujo--carta span:nth-child(odd) {
+  width: 70%;
+}
+
+@media (min-width: 768px) {
+  .comprobantes-tab__formatos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,111 @@
+.perfil-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.perfil-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+/* Tarjeta de presentación con el degradado de la marca */
+.perfil-page__hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand-soft), var(--color-surface);
+  text-align: center;
+}
+
+.perfil-page__hero .avatar {
+  box-shadow: var(--shadow-glow);
+  animation: bounce-in var(--duration-slow) var(--ease-out);
+}
+
+.perfil-page__name {
+  font-size: var(--text-xl);
+}
+
+.perfil-page__login {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.perfil-page__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.perfil-page__last {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.perfil-page__last strong {
+  color: var(--color-text);
+  font-weight: var(--font-semibold);
+}
+
+.perfil-page__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.perfil-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.perfil-page__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.perfil-page__actions .button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .perfil-page__hero {
+    flex-direction: row;
+    text-align: left;
+    padding: var(--space-6);
+  }
+
+  .perfil-page__identity {
+    flex: 1;
+  }
+
+  .perfil-page__badges {
+    justify-content: flex-start;
+  }
+
+  .perfil-page__last {
+    text-align: right;
+  }
+
+  .perfil-page__actions .button {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .perfil-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+
+  .perfil-page__apariencia {
+    grid-column: 1 / -1;
+  }
+}

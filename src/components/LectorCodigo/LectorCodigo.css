@@ -1,0 +1,90 @@
+.lector-codigo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.lector-codigo__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lector-codigo__icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-accent);
+  pointer-events: none;
+}
+
+.lector-codigo__input {
+  width: 100%;
+  height: var(--control-height-md);
+  padding: 0 var(--space-4) 0 calc(var(--space-3) + 20px + var(--space-3));
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  letter-spacing: 0.04em;
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.lector-codigo__input::placeholder {
+  font-family: var(--font-body);
+  letter-spacing: 0;
+  color: var(--color-text-subtle);
+}
+
+.lector-codigo__input:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow-accent);
+}
+
+/* Destello verde cuando el código se encontró */
+.lector-codigo__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.lector-codigo--ok .lector-codigo__pulse {
+  box-shadow: 0 0 0 3px var(--color-success);
+  animation: fade-out 0.8s var(--ease-out) forwards;
+}
+
+.lector-codigo--buscando .lector-codigo__icon {
+  animation: pulse 0.8s var(--ease-in-out) infinite;
+}
+
+/* No se encontró: el campo tiembla */
+.lector-codigo--error .lector-codigo__box {
+  animation: shake 0.4s var(--ease-in-out);
+}
+
+.lector-codigo--error .lector-codigo__input {
+  border-style: solid;
+  border-color: var(--color-danger);
+}
+
+.lector-codigo__error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}
+
+/* Grande: punto de venta */
+.lector-codigo--lg .lector-codigo__input {
+  height: var(--control-height-lg);
+  font-size: var(--text-lg);
+}
+
+@media (min-width: 1024px) {
+  .lector-codigo--md .lector-codigo__input {
+    font-size: var(--text-sm);
+  }
+}

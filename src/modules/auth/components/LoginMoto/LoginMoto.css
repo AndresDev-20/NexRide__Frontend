@@ -1,0 +1,332 @@
+/* ==========================================================================
+   LoginMoto — moto animada del login.
+   Velocidades por estado con variables:
+     --moto-rueda      duración de una vuelta de rueda
+     --moto-carretera  duración del desplazamiento de las rayas
+     --moto-vibracion  duración de la vibración del motor
+   Solo se anima transform y opacity.
+   ========================================================================== */
+
+.login-moto {
+  --moto-rueda: 2.4s;
+  --moto-carretera: 3s;
+  --moto-vibracion: 140ms;
+
+  width: 100%;
+  max-width: 300px;
+  margin-inline: auto;
+}
+
+.login-moto__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Todos los grupos animados giran y se mueven en coordenadas del dibujo */
+.login-moto__svg g,
+.login-moto__svg rect,
+.login-moto__svg circle {
+  transform-box: view-box;
+}
+
+/* ---- Colores (solo tokens) ---- */
+.login-moto__stop-tank-a { stop-color: var(--nx-blue-400); }
+.login-moto__stop-tank-b { stop-color: var(--nx-blue-700); }
+.login-moto__stop-beam-a { stop-color: var(--nx-cyan-300); stop-opacity: 0.55; }
+.login-moto__stop-beam-b { stop-color: var(--nx-cyan-300); stop-opacity: 0; }
+.login-moto__stop-trail-a { stop-color: var(--nx-cyan-400); stop-opacity: 0.9; }
+.login-moto__stop-trail-b { stop-color: var(--nx-blue-500); stop-opacity: 0; }
+
+.login-moto__asphalt { fill: var(--color-surface-sunken); }
+.login-moto__edge { fill: var(--color-border-strong); }
+.login-moto__lane rect { fill: var(--color-silver); opacity: 0.5; }
+.login-moto__speed rect { fill: var(--nx-cyan-400); }
+
+.login-moto__tire { fill: none; stroke: var(--nx-night-950); stroke-width: 8; }
+.login-moto__rim { fill: none; stroke: var(--nx-silver-300); stroke-width: 2.5; }
+.login-moto__spokes line { stroke: var(--nx-silver-300); stroke-width: 2.5; stroke-linecap: round; }
+.login-moto__valve { fill: var(--nx-cyan-400); }
+.login-moto__disc { fill: none; stroke: var(--nx-silver-400); stroke-width: 2; }
+.login-moto__hub { fill: var(--nx-silver-200); }
+
+.login-moto__pipe { fill: none; stroke: var(--nx-silver-400); stroke-width: 5; stroke-linecap: round; }
+.login-moto__muffler { fill: var(--nx-silver-300); }
+.login-moto__muffler-tip { fill: var(--nx-night-800); stroke: var(--nx-silver-400); stroke-width: 1.5; }
+.login-moto__swingarm { fill: none; stroke: var(--nx-silver-400); stroke-width: 7; stroke-linecap: round; }
+.login-moto__shock { fill: none; stroke: var(--nx-cyan-400); stroke-width: 4; stroke-linecap: round; }
+.login-moto__engine { fill: var(--nx-night-700); stroke: var(--nx-silver-600); stroke-width: 1.5; }
+.login-moto__fins { fill: none; stroke: var(--nx-silver-500); stroke-width: 2; stroke-linecap: round; }
+.login-moto__engine-cover { fill: var(--nx-silver-400); }
+.login-moto__frame { fill: none; stroke: var(--nx-silver-300); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.login-moto__hugger { fill: none; stroke: var(--nx-night-700); stroke-width: 4; stroke-linecap: round; }
+.login-moto__fender { fill: none; stroke: var(--nx-blue-500); stroke-width: 5; stroke-linecap: round; }
+.login-moto__fork { fill: none; stroke: var(--nx-silver-300); stroke-width: 8; stroke-linecap: round; }
+.login-moto__fork-inner { fill: none; stroke: var(--nx-silver-500); stroke-width: 2.5; stroke-linecap: round; }
+.login-moto__seat { fill: var(--nx-night-950); }
+.login-moto__tail { fill: var(--nx-blue-600); }
+.login-moto__taillight { fill: var(--nx-red-500); }
+.login-moto__tank-stripe { fill: none; stroke: var(--nx-cyan-400); stroke-width: 3; stroke-linecap: round; }
+.login-moto__shroud { fill: var(--nx-cyan-500); }
+.login-moto__handlebar { fill: none; stroke: var(--nx-silver-300); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.login-moto__mirror-arm { fill: none; stroke: var(--nx-silver-400); stroke-width: 2; }
+.login-moto__mirror { fill: var(--nx-silver-300); }
+.login-moto__headlight { fill: var(--nx-night-800); stroke: var(--nx-silver-300); stroke-width: 2; }
+.login-moto__headlight-lens { fill: var(--nx-cyan-300); }
+
+.login-moto__smoke circle { fill: var(--nx-silver-400); transform-origin: 108px 134px; }
+.login-moto__cone-body { fill: var(--nx-amber-500); }
+.login-moto__cone-stripe { fill: var(--nx-white); }
+.login-moto__cone-base { fill: var(--nx-night-700); }
+.login-moto__sparks line { stroke: var(--nx-amber-400); stroke-width: 3; stroke-linecap: round; }
+
+/* ==========================================================================
+   Animaciones base (idle): motor encendido
+   ========================================================================== */
+.login-moto__spokes {
+  animation: moto-girar var(--moto-rueda) linear infinite;
+}
+
+.login-moto__lane {
+  animation: moto-carretera var(--moto-carretera) linear infinite;
+}
+
+.login-moto__bike {
+  animation: moto-vibrar var(--moto-vibracion) linear infinite alternate;
+}
+
+.login-moto__beam {
+  animation: moto-faro 3.2s ease-in-out infinite;
+}
+
+.login-moto__headlight-lens {
+  animation: moto-faro 3.2s ease-in-out infinite;
+}
+
+/* Ocultos hasta que su estado los muestre */
+.login-moto__speed,
+.login-moto__smoke circle,
+.login-moto__trail,
+.login-moto__cone,
+.login-moto__sparks {
+  opacity: 0;
+}
+
+.login-moto__bike-move,
+.login-moto__bike-tilt {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+/* ==========================================================================
+   typing: acelera un poco y echa humo
+   ========================================================================== */
+.login-moto--typing {
+  --moto-rueda: 0.8s;
+  --moto-carretera: 1.2s;
+  --moto-vibracion: 90ms;
+}
+
+.login-moto--typing .login-moto__smoke circle {
+  animation: moto-humo 1s var(--ease-out) infinite;
+}
+
+.login-moto--typing .login-moto__smoke circle:nth-child(2) { animation-delay: 0.33s; }
+.login-moto--typing .login-moto__smoke circle:nth-child(3) { animation-delay: 0.66s; }
+
+/* ==========================================================================
+   loading: acelera fuerte con líneas de velocidad
+   ========================================================================== */
+.login-moto--loading {
+  --moto-rueda: 0.25s;
+  --moto-carretera: 0.35s;
+  --moto-vibracion: 60ms;
+}
+
+.login-moto--loading .login-moto__bike-move {
+  transform: translateX(14px);
+}
+
+.login-moto--loading .login-moto__bike-tilt {
+  /* Se levanta un poquito de adelante al acelerar */
+  transform: rotate(-3deg);
+  transform-origin: 110px 196px;
+}
+
+.login-moto--loading .login-moto__speed {
+  opacity: 1;
+}
+
+.login-moto--loading .login-moto__speed rect {
+  animation: moto-rafaga 0.45s linear infinite;
+}
+
+.login-moto--loading .login-moto__speed rect:nth-child(2) { animation-delay: 0.12s; }
+.login-moto--loading .login-moto__speed rect:nth-child(3) { animation-delay: 0.24s; }
+.login-moto--loading .login-moto__speed rect:nth-child(4) { animation-delay: 0.32s; }
+
+.login-moto--loading .login-moto__smoke circle {
+  animation: moto-humo 0.5s var(--ease-out) infinite;
+}
+
+/* ==========================================================================
+   success: "la pica" → caballito y sale disparada con estela de luz
+   ========================================================================== */
+.login-moto--success {
+  --moto-rueda: 0.15s;
+  --moto-carretera: 0.25s;
+}
+
+.login-moto--success .login-moto__bike-tilt {
+  transform-origin: 110px 196px;
+  animation: moto-caballito 1.4s var(--ease-in-out) forwards;
+}
+
+.login-moto--success .login-moto__bike-move {
+  animation: moto-salir 1.4s cubic-bezier(0.6, 0, 0.9, 0.4) forwards;
+}
+
+.login-moto--success .login-moto__trail {
+  transform-origin: 100px 146px;
+  animation: moto-estela 1.4s var(--ease-out) forwards;
+}
+
+.login-moto--success .login-moto__bike {
+  animation: none;
+}
+
+/* ==========================================================================
+   error: derrapa, choca contra el cono, chispas y sacudida
+   ========================================================================== */
+.login-moto--error {
+  --moto-rueda: 1.6s;
+  --moto-carretera: 6s;
+}
+
+.login-moto--error .login-moto__bike-move {
+  transform-origin: 290px 196px;
+  animation: moto-choque 2s var(--ease-out) forwards;
+}
+
+.login-moto--error .login-moto__cone {
+  transform-origin: 366px 196px;
+  animation: moto-cono 2s var(--ease-out) forwards;
+}
+
+.login-moto--error .login-moto__sparks {
+  transform-origin: 322px 172px;
+  animation: moto-chispas 2s var(--ease-out) forwards;
+}
+
+.login-moto--error .login-moto__bike {
+  animation: none;
+}
+
+/* ==========================================================================
+   Keyframes propios de la moto
+   ========================================================================== */
+@keyframes moto-girar {
+  to { transform: rotate(360deg); }
+}
+
+/* Las rayas están cada 100 unidades: moverlas 100 hace un bucle sin cortes */
+@keyframes moto-carretera {
+  to { transform: translateX(-100px); }
+}
+
+@keyframes moto-vibrar {
+  from { transform: translateY(0); }
+  to { transform: translateY(1.2px); }
+}
+
+@keyframes moto-faro {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.75; }
+  50% { opacity: 0.4; }
+  55% { opacity: 0.85; }
+}
+
+@keyframes moto-humo {
+  0% { opacity: 0.7; transform: translate(0, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(-46px, -14px) scale(2.4); }
+}
+
+@keyframes moto-rafaga {
+  0% { opacity: 0; transform: translateX(60px); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(-60px); }
+}
+
+@keyframes moto-caballito {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-24deg); }
+  70% { transform: rotate(-22deg); }
+  100% { transform: rotate(-14deg); }
+}
+
+@keyframes moto-salir {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  100% { transform: translateX(560px); }
+}
+
+@keyframes moto-estela {
+  0%, 25% { opacity: 0; transform: scaleX(0); }
+  55% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.2); }
+}
+
+@keyframes moto-choque {
+  0% { transform: translateX(0) rotate(0); }
+  30% { transform: translateX(30px) rotate(-2deg); }
+  40% { transform: translateX(42px) rotate(7deg); }
+  48% { transform: translateX(32px) rotate(-5deg); }
+  56% { transform: translateX(38px) rotate(3deg); }
+  64% { transform: translateX(34px) rotate(-2deg); }
+  72% { transform: translateX(36px) rotate(1deg); }
+  85% { transform: translateX(36px) rotate(0); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes moto-cono {
+  0% { opacity: 0; transform: translateX(50px); }
+  15% { opacity: 1; transform: translateX(0); }
+  38% { opacity: 1; transform: translateX(0) rotate(0); }
+  50% { opacity: 1; transform: translateX(16px) rotate(78deg); }
+  85% { opacity: 1; transform: translateX(16px) rotate(78deg); }
+  100% { opacity: 0; transform: translateX(16px) rotate(78deg); }
+}
+
+@keyframes moto-chispas {
+  0%, 38% { opacity: 0; transform: scale(0.3); }
+  42% { opacity: 1; transform: scale(1); }
+  60% { opacity: 0; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* ==========================================================================
+   Tamaños: en móvil va arriba del formulario, más pequeña
+   ========================================================================== */
+@media (min-width: 768px) {
+  .login-moto {
+    max-width: 380px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .login-moto {
+    max-width: 480px;
+  }
+}
+
+/* Menos movimiento: sin vibración ni giros; el error se nota con un cambio suave de opacidad */
+@media (prefers-reduced-motion: reduce) {
+  .login-moto--error .login-moto__bike {
+    opacity: 0.55;
+    transition: opacity var(--duration-slow) linear;
+  }
+
+  .login-moto--success .login-moto__bike-move {
+    opacity: 0;
+    transition: opacity var(--duration-slow) linear;
+  }
+}

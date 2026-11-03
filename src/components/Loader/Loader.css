@@ -1,0 +1,44 @@
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+/* Anillo con arco degradado, como la rueda del logo */
+.loader__ring {
+  position: relative;
+  width: var(--loader-size);
+  height: var(--loader-size);
+  border-radius: var(--radius-full);
+  border: 3px solid var(--color-border);
+}
+
+.loader__arc {
+  position: absolute;
+  inset: -3px;
+  border: 3px solid transparent;
+  border-top-color: var(--nx-blue-500);
+  border-right-color: var(--nx-cyan-400);
+  border-radius: inherit;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.loader--sm { --loader-size: 1.25rem; padding: var(--space-2); }
+.loader--md { --loader-size: 2.25rem; }
+.loader--lg { --loader-size: 3.5rem; }
+
+.loader--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--color-bg);
+  animation: fade-in var(--duration-base) var(--ease-out);
+}

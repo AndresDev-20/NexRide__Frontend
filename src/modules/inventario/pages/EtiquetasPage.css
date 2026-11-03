@@ -1,0 +1,139 @@
+.etiquetas-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.etiquetas-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.etiquetas-page__layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.etiquetas-page__agregar,
+.etiquetas-page__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.etiquetas-page__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.etiquetas-page__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  animation: slide-up var(--duration-base) var(--ease-out);
+}
+
+.etiquetas-page__item-texto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.etiquetas-page__item-texto strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.etiquetas-page__item-texto small {
+  color: var(--color-text-muted);
+}
+
+.etiquetas-page__copias {
+  width: 4.5rem;
+  height: 2.25rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.etiquetas-page__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.etiquetas-page__vista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.etiquetas-page__vista-titulo {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* La "hoja" de vista previa es blanca como el papel */
+.etiquetas-hoja {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 2mm;
+  min-height: 12rem;
+  max-height: 70dvh;
+  overflow: auto;
+  padding: 5mm;
+  border-radius: var(--radius-lg);
+  background: var(--nx-silver-100);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 1024px) {
+  .etiquetas-page__layout {
+    grid-template-columns: 380px 1fr;
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Impresión: solo se imprimen las etiquetas, sin menú ni botones
+   ========================================================================== */
+@media print {
+  @page {
+    margin: 5mm;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .etiquetas-hoja,
+  .etiquetas-hoja * {
+    visibility: visible;
+  }
+
+  .etiquetas-hoja {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .etiqueta {
+    border-color: transparent;
+  }
+}

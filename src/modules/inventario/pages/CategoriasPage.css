@@ -1,0 +1,103 @@
+.categorias-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 900px;
+}
+
+.categorias-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.categorias-page__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.categorias-page__grupo {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.categorias-page__grupo--inactiva {
+  opacity: 0.6;
+}
+
+.categorias-page__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.categorias-page__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  min-height: 2.5rem;
+  text-align: left;
+}
+
+.categorias-page__toggle:disabled {
+  cursor: default;
+}
+
+.categorias-page__toggle small {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.categorias-page__flecha {
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.categorias-page__toggle:disabled .categorias-page__flecha {
+  opacity: 0;
+}
+
+.categorias-page__flecha--abierta {
+  transform: rotate(90deg);
+}
+
+.categorias-page__icono {
+  color: var(--color-accent);
+}
+
+.categorias-page__nombre {
+  font-weight: var(--font-semibold);
+}
+
+.categorias-page__subs {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  animation: slide-down var(--duration-base) var(--ease-out);
+}
+
+.categorias-page__fila--sub {
+  padding-left: calc(var(--space-3) + 2.75rem);
+}
+
+.categorias-page__fila--sub .categorias-page__nombre {
+  flex: 1;
+  font-weight: var(--font-regular);
+}
+
+.categorias-page__fila--sub + .categorias-page__fila--sub {
+  border-top: 1px solid var(--color-border);
+}
+
+.categorias-page__acciones {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+.categorias-page__eliminar:hover:not(:disabled) {
+  color: var(--color-danger);
+}

@@ -1,0 +1,42 @@
+.diferencia-caja {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+}
+
+.diferencia-caja--cuadra {
+  color: var(--color-success);
+}
+
+.diferencia-caja--sobra {
+  color: var(--color-success);
+}
+
+.diferencia-caja--falta {
+  color: var(--color-danger);
+}
+
+.diferencia-caja--vacia {
+  color: var(--color-text-subtle);
+}
+
+/* Versión destacada del cierre: con fondo suave y un pequeño rebote al cambiar */
+.diferencia-caja--grande {
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.diferencia-caja--grande.diferencia-caja--cuadra,
+.diferencia-caja--grande.diferencia-caja--sobra {
+  background: var(--color-success-soft);
+}
+
+.diferencia-caja--grande.diferencia-caja--falta {
+  background: var(--color-danger-soft);
+}

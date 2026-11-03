@@ -1,0 +1,36 @@
+.configuracion-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.configuracion-page .page-header {
+  margin-bottom: 0;
+}
+
+/* Cada panel entra con una transición suave al cambiar de pestaña */
+.configuracion-page__card [role='tabpanel']:not([hidden]) {
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+.configuracion-page__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.configuracion-page__hint {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .configuracion-page__card {
+    max-width: 960px;
+  }
+
+  .configuracion-page__tabs {
+    max-width: 960px;
+  }
+}

@@ -1,0 +1,29 @@
+.money-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.money-input__prefix {
+  position: absolute;
+  left: var(--space-3);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.money-input__control {
+  padding-left: calc(var(--space-3) + 1.25rem);
+  font-weight: var(--font-semibold);
+  text-align: right;
+}
+
+.money-input:focus-within .money-input__prefix {
+  color: var(--color-primary);
+}
+
+/* Grande: punto de venta */
+.money-input--lg .money-input__control {
+  min-height: var(--control-height-lg);
+  font-size: var(--text-xl);
+}

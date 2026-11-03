@@ -1,0 +1,49 @@
+/* Capa sobre toda la pantalla: aparece, el círculo rebota y el texto sube */
+.check-exito {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-toast);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--color-overlay);
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+.check-exito__caja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 22rem;
+  padding: var(--space-6) var(--space-8);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.check-exito__circulo {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+  color: var(--color-text-inverse);
+  box-shadow: 0 0 0 0.5rem var(--color-success-soft);
+  animation: bounce-in 0.6s var(--ease-spring) 0.1s backwards;
+}
+
+.check-exito__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  animation: slide-up var(--duration-base) var(--ease-out) 0.25s backwards;
+}
+
+.check-exito__detalle {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  animation: slide-up var(--duration-base) var(--ease-out) 0.35s backwards;
+}

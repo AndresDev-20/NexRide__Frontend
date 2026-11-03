@@ -1,0 +1,32 @@
+.tabla-mov-caja__concepto {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.tabla-mov-caja__concepto a {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+.tabla-mov-caja__concepto small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.tabla-mov-caja__entra {
+  color: var(--color-success);
+}
+
+.tabla-mov-caja__sale {
+  color: var(--color-danger);
+}
+
+.tabla-mov-caja__anulado {
+  color: var(--color-text-subtle) !important;
+  text-decoration: line-through;
+}
+
+.tabla-mov-caja__motivo {
+  color: var(--color-warning) !important;
+}

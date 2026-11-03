@@ -1,0 +1,7 @@
+/* Punto de entrada de los estilos globales (el orden importa) */
+@import './variables.css';
+@import './themes.css';
+@import './reset.css';
+@import './base.css';
+@import './animations.css';
+@import './utilities.css';

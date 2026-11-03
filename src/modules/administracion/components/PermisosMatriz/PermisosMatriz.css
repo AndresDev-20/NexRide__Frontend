@@ -1,0 +1,92 @@
+.permisos-matriz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.permisos-matriz__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.permisos-matriz__module {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+/* Módulo con al menos un permiso marcado: borde azul */
+.permisos-matriz__module--active {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow: 0 0 0 1px var(--color-primary-soft);
+}
+
+.permisos-matriz__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.permisos-matriz__module-check .checkbox__label {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--font-semibold);
+}
+
+.permisos-matriz__count {
+  flex-shrink: 0;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-hover);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-muted);
+}
+
+.permisos-matriz__module--active .permisos-matriz__count {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-hover);
+}
+
+.permisos-matriz__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+/* Código del permiso en letra monoespaciada; los códigos largos se parten en los puntos */
+.permisos-matriz__list .checkbox__description {
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+/* Sin esto, un código largo ensancha la columna y la página se desborda en móvil */
+.permisos-matriz__grid > *,
+.permisos-matriz__list .checkbox__text {
+  min-width: 0;
+}
+
+.permisos-matriz--readonly .checkbox--disabled .checkbox__wrapper {
+  cursor: default;
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .permisos-matriz__grid {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1440px) {
+  .permisos-matriz__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

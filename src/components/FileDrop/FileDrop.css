@@ -1,0 +1,87 @@
+.file-drop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.file-drop__zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-spring);
+}
+
+.file-drop__zone strong {
+  color: var(--color-primary-hover);
+}
+
+.file-drop__zone small {
+  color: var(--color-text-subtle);
+}
+
+.file-drop__zone:hover {
+  border-color: var(--color-primary);
+}
+
+.file-drop__zone--over {
+  border-color: var(--color-accent);
+  transform: scale(1.02);
+}
+
+.file-drop__icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand-soft);
+  color: var(--color-accent);
+}
+
+.file-drop__file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  animation: scale-in var(--duration-base) var(--ease-out);
+}
+
+.file-drop__file-icon {
+  color: var(--color-success);
+}
+
+.file-drop__file-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-drop__file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-semibold);
+}
+
+.file-drop__file-size {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.file-drop__error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+}

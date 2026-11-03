@@ -1,0 +1,172 @@
+.producto-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.producto-detalle .page-header {
+  margin-bottom: 0;
+}
+
+.producto-detalle__hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand-soft), var(--color-surface);
+}
+
+.producto-detalle__hero-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.producto-detalle__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.producto-detalle__descripcion {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: pre-line;
+}
+
+.producto-detalle__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.producto-detalle__datos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.producto-detalle__datos div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.producto-detalle__datos dt {
+  color: var(--color-text-muted);
+}
+
+.producto-detalle__datos dd {
+  font-weight: var(--font-semibold);
+  text-align: right;
+}
+
+.producto-detalle__precio {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-accent);
+}
+
+.producto-detalle__positivo {
+  color: var(--color-success);
+}
+
+.producto-detalle__negativo {
+  color: var(--color-danger);
+}
+
+.producto-detalle__stock {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.producto-detalle__stock-numero {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.producto-detalle__motos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.producto-detalle__moto {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+.producto-detalle__moto .icon {
+  color: var(--color-accent);
+}
+
+.producto-detalle__moto small {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.producto-detalle__muted {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.producto-detalle__kardex {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.producto-detalle__subtitulo {
+  font-size: var(--text-lg);
+}
+
+.producto-detalle__peligro {
+  border-color: var(--color-danger-soft);
+}
+
+.producto-detalle__acciones-peligro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .producto-detalle__hero {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .producto-detalle__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .producto-detalle__compat {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1440px) {
+  .producto-detalle__grid {
+    grid-template-columns: 1fr 1fr 1.4fr;
+  }
+
+  .producto-detalle__compat {
+    grid-column: auto;
+  }
+}

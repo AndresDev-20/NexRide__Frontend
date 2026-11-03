@@ -1,0 +1,14 @@
+.usuario-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .usuario-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .usuario-form__full {
+    grid-column: 1 / -1;
+  }
+}

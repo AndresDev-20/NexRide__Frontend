@@ -1,0 +1,15 @@
+/* Formulario del cliente: una columna en móvil, dos desde tablet */
+.cliente-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .cliente-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cliente-form__ancho {
+    grid-column: 1 / -1;
+  }
+}

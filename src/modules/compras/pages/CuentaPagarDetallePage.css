@@ -1,0 +1,71 @@
+.cuenta-pagar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.cuenta-pagar .page-header {
+  margin-bottom: 0;
+}
+
+.cuenta-pagar__hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand-soft), var(--color-surface);
+}
+
+.cuenta-pagar__saldo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.cuenta-pagar__saldo span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.cuenta-pagar__saldo strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+  animation: bounce-in 0.5s var(--ease-spring);
+}
+
+.cuenta-pagar__datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.cuenta-pagar__datos dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cuenta-pagar__datos dd {
+  font-weight: var(--font-semibold);
+}
+
+.cuenta-pagar__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.cuenta-pagar__enlaces a {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+@media (min-width: 768px) {
+  .cuenta-pagar__datos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

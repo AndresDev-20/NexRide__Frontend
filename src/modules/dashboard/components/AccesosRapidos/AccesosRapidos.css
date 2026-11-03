@@ -1,0 +1,123 @@
+.accesos-rapidos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.accesos-rapidos__title {
+  font-size: var(--text-lg);
+}
+
+.accesos-rapidos__grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.accesos-rapidos__card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+a.accesos-rapidos__card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.accesos-rapidos__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: var(--gradient-brand-soft);
+  color: var(--color-accent);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+a.accesos-rapidos__card:hover .accesos-rapidos__icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.accesos-rapidos__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.accesos-rapidos__name {
+  font-weight: var(--font-semibold);
+}
+
+.accesos-rapidos__description {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.accesos-rapidos__arrow {
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+a.accesos-rapidos__card:hover .accesos-rapidos__arrow {
+  transform: translateX(3px);
+  color: var(--color-primary-hover);
+}
+
+.accesos-rapidos__card--soon {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (min-width: 768px) {
+  .accesos-rapidos__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .accesos-rapidos__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Compacto (dashboard): cuadrícula de íconos con el nombre, sin descripción ni flecha */
+.accesos-rapidos--compacto .accesos-rapidos__title {
+  font-size: var(--text-base);
+}
+
+.accesos-rapidos--compacto .accesos-rapidos__grid {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.accesos-rapidos--compacto .accesos-rapidos__card {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+}
+
+.accesos-rapidos--compacto .accesos-rapidos__description,
+.accesos-rapidos--compacto .accesos-rapidos__arrow {
+  display: none;
+}
+
+.accesos-rapidos--compacto .accesos-rapidos__name {
+  font-size: var(--text-xs);
+}
+
+.accesos-rapidos--compacto .accesos-rapidos__soon {
+  font-size: 0.65rem;
+}

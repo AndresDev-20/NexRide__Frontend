@@ -1,0 +1,103 @@
+/* Base: móvil. Arriba, a lo ancho */
+.toast-container {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: var(--space-3);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3) var(--space-4) var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--toast-color);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: slide-down var(--duration-slow) var(--ease-spring) both;
+}
+
+.toast__icon {
+  color: var(--toast-color);
+  margin-top: 1px;
+}
+
+.toast__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  font-weight: var(--font-semibold);
+  font-size: var(--text-sm);
+}
+
+.toast__message {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.toast__close {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-subtle);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.toast__close:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* Barra que muestra el tiempo que le queda */
+.toast__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--toast-color);
+  opacity: 0.6;
+  transform-origin: left;
+  animation: progress-shrink linear forwards;
+}
+
+.toast--exito { --toast-color: var(--color-success); }
+.toast--error { --toast-color: var(--color-danger); }
+.toast--aviso { --toast-color: var(--color-warning); }
+.toast--info { --toast-color: var(--color-info); }
+
+.toast--leaving {
+  animation: fade-out var(--duration-base) var(--ease-out) both;
+}
+
+/* Tablet en adelante: esquina superior derecha, entra deslizando */
+@media (min-width: 768px) {
+  .toast-container {
+    top: var(--space-5);
+    right: var(--space-5);
+    left: auto;
+    width: 380px;
+  }
+
+  .toast {
+    animation-name: slide-in-right;
+  }
+
+  .toast--leaving {
+    animation: slide-out-right var(--duration-base) var(--ease-out) both;
+  }
+}

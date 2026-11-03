@@ -1,0 +1,29 @@
+.select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select__control {
+  appearance: none;
+  padding-right: var(--space-10);
+  cursor: pointer;
+}
+
+.select__control option {
+  background: var(--color-bg-elevated);
+  color: var(--color-text);
+}
+
+.select__arrow {
+  position: absolute;
+  right: var(--space-3);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.select:focus-within .select__arrow {
+  color: var(--color-primary);
+  transform: rotate(180deg);
+}

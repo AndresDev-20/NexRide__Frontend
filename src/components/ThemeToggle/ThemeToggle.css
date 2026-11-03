@@ -1,0 +1,52 @@
+.theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  transition: transform var(--duration-slow) var(--ease-spring), opacity var(--duration-base) var(--ease-out);
+}
+
+.theme-toggle__icon--sun {
+  color: var(--nx-amber-500);
+}
+
+.theme-toggle__icon--moon {
+  color: var(--nx-cyan-400);
+}
+
+/* Oscuro: se ve la luna; el sol se esconde girando hacia abajo */
+.theme-toggle--dark .theme-toggle__icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle--dark .theme-toggle__icon--sun {
+  opacity: 0;
+  transform: translateY(120%) rotate(90deg) scale(0.5);
+}
+
+/* Claro: se ve el sol; la luna se esconde hacia arriba */
+.theme-toggle--light .theme-toggle__icon--sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle--light .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: translateY(-120%) rotate(-90deg) scale(0.5);
+}

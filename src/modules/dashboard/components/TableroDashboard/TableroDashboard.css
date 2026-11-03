@@ -1,0 +1,65 @@
+.tablero-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Móvil: una columna. Laptop: gráficas a la izquierda y columna lateral fija a la derecha */
+.tablero-dashboard__grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tablero-dashboard__main,
+.tablero-dashboard__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Tendencia y medios de pago: uno debajo del otro en móvil, lado a lado desde tablet */
+.tablero-dashboard__fila {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .tablero-dashboard__fila {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  /* En tablet la columna lateral pasa a dos columnas debajo de las gráficas */
+  .tablero-dashboard__side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tablero-dashboard__grid {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: start;
+  }
+
+  .tablero-dashboard__side {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .tablero-dashboard__fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .tablero-dashboard__grid {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+  }
+
+  .tablero-dashboard__fila {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}

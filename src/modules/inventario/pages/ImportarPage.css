@@ -1,0 +1,121 @@
+.importar-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 860px;
+}
+
+.importar-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.importar-page__pasos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.importar-page__paso .card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.importar-page__paso .file-drop {
+  width: 100%;
+}
+
+.importar-page__paso-cabecera {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.importar-page__numero {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+}
+
+.importar-page__numero--ok {
+  background: var(--color-success);
+  animation: bounce-in var(--duration-slow) var(--ease-out);
+}
+
+.importar-page__numero--error {
+  background: var(--color-danger-solid);
+  animation: shake 0.4s var(--ease-in-out);
+}
+
+.importar-page__titulo {
+  font-size: var(--text-lg);
+}
+
+.importar-page__texto {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.importar-page__progreso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  font-size: var(--text-sm);
+  color: var(--color-primary-hover);
+}
+
+.importar-page__barra {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+}
+
+.importar-page__barra span {
+  display: block;
+  height: 100%;
+  background: var(--gradient-brand);
+  transform-origin: left;
+  transition: transform var(--duration-fast) linear;
+}
+
+.importar-page__resultado {
+  animation: slide-up var(--duration-slow) var(--ease-out);
+}
+
+.importar-page__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.importar-page__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.importar-page__error-card {
+  border-color: var(--color-danger-soft);
+}
+
+.importar-page__error-card .table {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .importar-page__resumen {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

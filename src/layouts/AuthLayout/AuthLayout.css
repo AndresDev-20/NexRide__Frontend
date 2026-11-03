@@ -1,0 +1,18 @@
+.auth-layout {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.auth-layout__theme {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-sticky);
+}
+
+@media (min-width: 1024px) {
+  .auth-layout__theme {
+    top: var(--space-6);
+    right: var(--space-6);
+  }
+}

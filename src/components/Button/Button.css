@@ -1,0 +1,132 @@
+/* Base: móvil */
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height-md);
+  padding-inline: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+  user-select: none;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.button__content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+/* ---- Variantes ---- */
+.button--primary {
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.button--primary:hover:not(:disabled) {
+  box-shadow: var(--shadow-glow);
+}
+
+.button--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-primary);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.button--ghost:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.button--danger {
+  background: var(--color-danger-solid);
+  color: var(--nx-white);
+}
+
+.button--danger:hover:not(:disabled) {
+  box-shadow: 0 6px 20px var(--color-danger-soft);
+  opacity: 0.92;
+}
+
+.button--success {
+  background: var(--nx-green-600);
+  color: var(--nx-white);
+}
+
+.button--success:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+/* ---- Tamaños ---- */
+.button--sm {
+  height: var(--control-height-sm);
+  padding-inline: var(--space-3);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+/* lg es el tamaño del punto de venta: cómodo para el dedo en tablet */
+.button--lg {
+  height: var(--control-height-lg);
+  padding-inline: var(--space-6);
+  font-size: var(--text-base);
+}
+
+.button--full {
+  width: 100%;
+}
+
+.button--icon-only {
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
+
+/* ---- Cargando: el texto se oculta (sin cambiar el ancho) y gira el spinner ---- */
+.button--loading {
+  cursor: progress;
+}
+
+.button--loading .button__content {
+  opacity: 0;
+}
+
+.button__spinner {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: spin 0.7s linear infinite;
+}

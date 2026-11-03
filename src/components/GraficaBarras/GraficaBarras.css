@@ -1,0 +1,5 @@
+.grafica-barras {
+  width: 100%;
+  min-width: 0;
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}

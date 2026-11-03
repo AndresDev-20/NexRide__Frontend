@@ -1,0 +1,142 @@
+/* ==========================================================================
+   NexRide — Tokens de diseño
+   Todo color, espacio, radio, sombra o fuente de los componentes sale de aquí.
+   Los colores que cambian según el tema (fondo, texto, bordes) están en themes.css.
+   ========================================================================== */
+
+:root {
+  /* ---- Paleta de marca (tomada del logo) ---- */
+  --nx-night-950: #050915;
+  --nx-night-900: #0a1024;
+  --nx-night-850: #0e1630;
+  --nx-night-800: #121c3b;
+  --nx-night-700: #1a2750;
+  --nx-night-600: #253566;
+
+  --nx-blue-300: #8fb2ff;
+  --nx-blue-400: #5b8cff;
+  --nx-blue-500: #2f6bff;   /* azul eléctrico principal */
+  --nx-blue-600: #1f55e0;
+  --nx-blue-700: #1843b3;
+
+  --nx-cyan-300: #7ee8f8;
+  --nx-cyan-400: #22d3ee;   /* cian de acento */
+  --nx-cyan-500: #06b6d4;
+
+  --nx-silver-50: #f5f7fb;
+  --nx-silver-100: #eceff5;
+  --nx-silver-200: #dde2ec;
+  --nx-silver-300: #c7cdd8; /* plata metálica */
+  --nx-silver-400: #a3abbb;
+  --nx-silver-500: #7c8599;
+  --nx-silver-600: #5a6377;
+  --nx-silver-700: #3d4558;
+  --nx-silver-900: #161b28;
+
+  /* ---- Colores de estado ---- */
+  --nx-green-400: #34d399;
+  --nx-green-500: #10b981;
+  --nx-green-600: #059669;
+  --nx-amber-400: #fbbf24;
+  --nx-amber-500: #f59e0b;
+  --nx-amber-600: #d97706;
+  --nx-red-400: #f87171;
+  --nx-red-500: #ef4444;
+  --nx-red-600: #dc2626;
+  --nx-violet-400: #a78bfa; /* solo para gráficas */
+
+  --nx-white: #ffffff;
+  --nx-black: #000000;
+
+  /* ---- Degradados de marca ---- */
+  --gradient-brand: linear-gradient(135deg, var(--nx-blue-500) 0%, var(--nx-cyan-400) 100%);
+  --gradient-brand-soft: linear-gradient(135deg, rgb(47 107 255 / 0.16) 0%, rgb(34 211 238 / 0.12) 100%);
+
+  /* Paleta de las gráficas (dashboard e informes): se ve bien en tema claro y oscuro */
+  --chart-1: var(--nx-blue-500);
+  --chart-2: var(--nx-cyan-400);
+  --chart-3: var(--nx-green-500);
+  --chart-4: var(--nx-amber-500);
+  --chart-5: var(--nx-violet-400);
+  --chart-6: var(--nx-silver-400);
+  --gradient-silver: linear-gradient(180deg, var(--nx-silver-50) 0%, var(--nx-silver-300) 100%);
+
+  /* ---- Tipografía ---- */
+  --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Consolas', monospace;
+
+  /* Tamaño de letra configurable: ThemeContext cambia --font-scale (pequeño, normal, grande) */
+  --font-scale: 1;
+  --font-size-root: calc(16px * var(--font-scale));
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* ---- Espacios (escala de 4px) ---- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Radios ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* ---- Medidas de layout ---- */
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 76px;
+  --topbar-height: 64px;
+  --content-max-width: 1440px;
+  --control-height-sm: 2rem;
+  --control-height-md: 2.625rem;
+  --control-height-lg: 3.25rem;
+
+  /* ---- Capas (z-index) ---- */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-topbar: 200;
+  --z-drawer: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* ---- Movimiento ---- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Foco accesible ---- */
+  --focus-ring: 0 0 0 3px rgb(47 107 255 / 0.45);
+}
+
+/* Breakpoints (referencia; en media queries se escriben los números):
+   tablet  ≥ 768px
+   laptop  ≥ 1024px
+   monitor ≥ 1440px */

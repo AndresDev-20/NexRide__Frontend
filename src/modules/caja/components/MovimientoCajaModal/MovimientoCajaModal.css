@@ -1,0 +1,31 @@
+.movimiento-caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.movimiento-caja__concepto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.movimiento-caja__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.movimiento-caja__chip {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  transition: border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.movimiento-caja__chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}

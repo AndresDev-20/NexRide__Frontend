@@ -1,0 +1,80 @@
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.search-bar__icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.search-bar__input {
+  width: 100%;
+  height: var(--control-height-md);
+  padding: 0 var(--space-10) 0 calc(var(--space-3) + 18px + var(--space-2));
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-base);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+/* Quita la X nativa del navegador: usamos la nuestra */
+.search-bar__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.search-bar__input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.search-bar__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.search-bar:focus-within .search-bar__icon {
+  color: var(--color-primary);
+}
+
+.search-bar__clear {
+  position: absolute;
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-subtle);
+  animation: scale-in var(--duration-fast) var(--ease-out);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.search-bar__clear:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* Grande: punto de venta (lector de código de barras) */
+.search-bar--lg .search-bar__input {
+  height: var(--control-height-lg);
+  padding-left: calc(var(--space-4) + 22px + var(--space-3));
+  border-radius: var(--radius-lg);
+  font-size: var(--text-lg);
+}
+
+.search-bar--lg .search-bar__icon {
+  left: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .search-bar--md .search-bar__input {
+    font-size: var(--text-sm);
+  }
+}

@@ -1,0 +1,37 @@
+.pago-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pago-modal__saldo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pago-modal__saldo strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-text);
+}
+
+.pago-modal__despues {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pago-modal__despues strong {
+  color: var(--color-text);
+}
+
+.pago-modal__pagada {
+  color: var(--color-success);
+  font-weight: var(--font-semibold);
+}

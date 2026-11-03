@@ -1,0 +1,62 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.logo__icon {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  flex-shrink: 0;
+  border-radius: 24%;
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.logo__wordmark {
+  font-family: var(--font-heading);
+  font-size: var(--logo-text);
+  font-style: italic;
+  font-weight: var(--font-bold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* NEX en plata, RIDE en el degradado azul → cian, como el logo */
+.logo__nex {
+  color: var(--color-silver);
+}
+
+[data-theme='dark'] .logo__nex {
+  background: var(--gradient-silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo__ride {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo__tagline {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.logo--sm { --logo-size: 2rem; --logo-text: var(--text-lg); }
+.logo--md { --logo-size: 2.5rem; --logo-text: var(--text-xl); }
+.logo--lg { --logo-size: 3.5rem; --logo-text: var(--text-3xl); }

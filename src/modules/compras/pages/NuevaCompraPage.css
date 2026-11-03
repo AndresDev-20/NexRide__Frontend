@@ -1,0 +1,155 @@
+.nueva-compra {
+  /* Espacio para la barra fija de abajo en móvil */
+  padding-bottom: 5rem;
+}
+
+.nueva-compra__layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.nueva-compra__principal,
+.nueva-compra__lateral {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.nueva-compra__encabezado {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.nueva-compra__buscar-proveedor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.nueva-compra__buscar-proveedor > .field,
+.nueva-compra__buscar-proveedor > .autocomplete {
+  align-self: stretch;
+}
+
+.nueva-compra__proveedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.nueva-compra__proveedor span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nueva-compra__proveedor small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.nueva-compra__agregar {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.nueva-compra__lineas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.nueva-compra__registrar {
+  margin-top: var(--space-4);
+}
+
+/* Barra fija de móvil: total y botón siempre a mano */
+.nueva-compra__barra {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.nueva-compra__barra span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nueva-compra__barra .button {
+  flex-shrink: 0;
+}
+
+.nueva-compra__barra small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.nueva-compra__barra strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-accent);
+}
+
+/* En móvil el resumen va en la barra; el botón grande se esconde */
+.nueva-compra__resumen .nueva-compra__registrar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .nueva-compra__encabezado {
+    grid-template-columns: 2fr 1fr 1fr;
+    align-items: start;
+  }
+
+  .nueva-compra__agregar {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+/* Laptop: dos columnas, el lado del pago y el resumen se queda fijo al hacer scroll */
+@media (min-width: 1024px) {
+  .nueva-compra {
+    padding-bottom: 0;
+  }
+
+  .nueva-compra__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+  }
+
+  .nueva-compra__lateral {
+    position: sticky;
+    top: calc(var(--topbar-height, 4rem) + var(--space-4));
+  }
+
+  .nueva-compra__barra {
+    display: none;
+  }
+
+  .nueva-compra__resumen .nueva-compra__registrar {
+    display: inline-flex;
+  }
+}

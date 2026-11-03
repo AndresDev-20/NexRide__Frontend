@@ -1,0 +1,105 @@
+.option-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.option-card:hover {
+  border-color: var(--color-primary);
+}
+
+.option-card:active {
+  transform: scale(0.98);
+}
+
+.option-card__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* Seleccionada: borde azul y brillo */
+.option-card:has(.option-card__input:checked) {
+  border-color: var(--color-primary);
+  background: var(--gradient-brand-soft), var(--color-surface);
+  box-shadow: var(--shadow-glow);
+}
+
+.option-card:has(.option-card__input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.option-card__check {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-on-primary);
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.option-card__check .icon {
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-spring);
+}
+
+.option-card:has(.option-card__input:checked) .option-card__check {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.option-card:has(.option-card__input:checked) .option-card__check .icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.option-card__art {
+  display: grid;
+  place-items: center;
+  min-height: 5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.option-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-right: var(--space-6);
+}
+
+.option-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+.option-card__description {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.option-card--disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.option-card--disabled:hover {
+  border-color: var(--color-border-strong);
+}

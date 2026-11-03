@@ -1,0 +1,24 @@
+.caja-tab__horarios {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.caja-tab__horario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+@media (min-width: 768px) {
+  .caja-tab__monto {
+    max-width: 22rem;
+  }
+
+  .caja-tab__horarios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

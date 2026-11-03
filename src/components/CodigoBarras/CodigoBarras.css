@@ -1,0 +1,26 @@
+.codigo-barras {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.codigo-barras__svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* El texto solo se ve si el código no se pudo dibujar */
+.codigo-barras__texto {
+  display: none;
+  padding: var(--space-2);
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+}
+
+.codigo-barras--fallo .codigo-barras__svg {
+  display: none;
+}
+
+.codigo-barras--fallo .codigo-barras__texto {
+  display: inline;
+}

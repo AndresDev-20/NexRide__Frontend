@@ -1,0 +1,98 @@
+.checkbox__wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  cursor: pointer;
+  padding-block: var(--space-1);
+}
+
+/* El input real queda invisible pero sigue siendo accesible y enfocable */
+.checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.checkbox__box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.checkbox__check,
+.checkbox__dash {
+  position: absolute;
+  color: var(--color-on-primary);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-base) var(--ease-spring);
+}
+
+.checkbox__dash {
+  width: 0.6rem;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-on-primary);
+}
+
+.checkbox__input:checked + .checkbox__box,
+.checkbox__input:indeterminate + .checkbox__box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox__input:checked + .checkbox__box .checkbox__check,
+.checkbox__input:indeterminate + .checkbox__box .checkbox__dash {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkbox__input:indeterminate + .checkbox__box .checkbox__check {
+  opacity: 0;
+}
+
+.checkbox__input:focus-visible + .checkbox__box {
+  box-shadow: var(--focus-ring);
+}
+
+.checkbox__wrapper:hover .checkbox__box {
+  border-color: var(--color-primary);
+}
+
+.checkbox__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.checkbox__label {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.checkbox__description {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+.checkbox__error {
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+}
+
+.checkbox--error .checkbox__box {
+  border-color: var(--color-danger);
+}
+
+.checkbox--disabled .checkbox__wrapper {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

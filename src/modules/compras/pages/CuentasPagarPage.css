@@ -1,0 +1,74 @@
+.cuentas-pagar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cuentas-pagar .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.cuentas-pagar__resumen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Las tarjetas filtran: la activa se resalta con el borde */
+.cuentas-pagar__tarjeta {
+  display: block;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.cuentas-pagar__tarjeta:hover {
+  transform: translateY(-2px);
+}
+
+.cuentas-pagar__tarjeta .stat-card {
+  height: 100%;
+}
+
+.cuentas-pagar__tarjeta--activa .stat-card {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.cuentas-pagar__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cuentas-pagar__proveedor {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.cuentas-pagar__proveedor small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cuentas-pagar__progreso {
+  display: block;
+  min-width: 6rem;
+}
+
+@media (min-width: 768px) {
+  .cuentas-pagar__resumen {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cuentas-pagar__filtros {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .cuentas-pagar__filtros .search-bar {
+    flex: 1;
+  }
+}

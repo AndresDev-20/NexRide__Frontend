@@ -1,0 +1,50 @@
+.venta-exitosa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.venta-exitosa__cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-3);
+}
+
+.venta-exitosa__cifras > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.venta-exitosa__cifras span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.venta-exitosa__cifras strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+}
+
+/* El cambio es lo que el vendedor necesita ver de inmediato */
+.venta-exitosa__cambio {
+  border-color: var(--color-success) !important;
+  background: var(--color-success-soft) !important;
+}
+
+.venta-exitosa__cambio strong {
+  font-size: var(--text-3xl) !important;
+  color: var(--color-success);
+  animation: bounce-in 0.5s var(--ease-spring);
+}
+
+.venta-exitosa__credito strong {
+  color: var(--color-warning);
+}

@@ -1,0 +1,107 @@
+/* Conteo de efectivo: billetes y monedas uno debajo del otro en móvil, lado a lado desde tablet */
+.contador-dinero {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.contador-dinero__grupo ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contador-dinero__titulo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.contador-dinero__titulo small {
+  font-family: var(--font-body);
+}
+
+.contador-dinero__fila {
+  display: grid;
+  grid-template-columns: 5.5rem auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+
+.contador-dinero__fila--con-valor {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.contador-dinero__denominacion {
+  font-weight: var(--font-semibold);
+}
+
+.contador-dinero__control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Botones grandes: en tablet se tocan con el dedo */
+.contador-dinero__boton {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.contador-dinero__boton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.contador-dinero__boton:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.contador-dinero__boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.contador-dinero__cantidad {
+  width: 3.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  text-align: center;
+  appearance: textfield;
+}
+
+.contador-dinero__cantidad::-webkit-inner-spin-button,
+.contador-dinero__cantidad::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.contador-dinero__subtotal {
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .contador-dinero {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

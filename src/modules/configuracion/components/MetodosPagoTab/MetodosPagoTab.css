@@ -1,0 +1,89 @@
+.metodos-pago-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.metodos-pago-tab__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.metodos-pago-tab__intro {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.metodos-pago-tab__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.metodos-pago-tab__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  transition: opacity var(--duration-base) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.metodos-pago-tab__item:hover {
+  border-color: var(--color-border-strong);
+}
+
+.metodos-pago-tab__item--inactive {
+  opacity: 0.55;
+}
+
+.metodos-pago-tab__order {
+  display: flex;
+  flex-direction: column;
+}
+
+.metodos-pago-tab__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+
+.metodos-pago-tab__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-semibold);
+}
+
+.metodos-pago-tab__name .icon {
+  color: var(--color-text-subtle);
+}
+
+.metodos-pago-tab__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.metodos-pago-tab__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .metodos-pago-tab__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .metodos-pago-tab__order {
+    flex-direction: row;
+  }
+}

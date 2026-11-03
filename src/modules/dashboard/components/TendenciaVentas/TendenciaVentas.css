@@ -1,0 +1,4 @@
+.tendencia-ventas {
+  min-width: 0;
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.15s backwards;
+}

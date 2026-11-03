@@ -1,0 +1,49 @@
+.kardex__fecha {
+  white-space: nowrap;
+  font-size: var(--text-sm);
+}
+
+.kardex__producto {
+  display: inline-flex;
+  flex-direction: column;
+  font-weight: var(--font-semibold);
+  text-align: left;
+}
+
+.kardex__producto:hover {
+  color: var(--color-primary-hover);
+}
+
+.kardex__producto small {
+  font-weight: var(--font-regular);
+  color: var(--color-text-muted);
+}
+
+.kardex__cantidad--entrada {
+  color: var(--color-success);
+}
+
+.kardex__cantidad--salida {
+  color: var(--color-danger);
+}
+
+.kardex__stock {
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.kardex__stock strong {
+  color: var(--color-text);
+}
+
+.kardex__motivo {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.kardex__documento {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}

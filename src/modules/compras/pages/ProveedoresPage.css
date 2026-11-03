@@ -1,0 +1,51 @@
+.proveedores-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.proveedores-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.proveedores-page__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.proveedores-page__nombre {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+.proveedores-page__nombre small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.proveedores-page__deuda {
+  color: var(--color-warning);
+}
+
+.proveedores-page__muted {
+  color: var(--color-text-subtle);
+}
+
+.proveedores-page__acciones {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+@media (min-width: 1024px) {
+  .proveedores-page__filtros {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .proveedores-page__filtros .search-bar {
+    flex: 1;
+  }
+}

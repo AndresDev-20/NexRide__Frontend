@@ -1,0 +1,15 @@
+/* Formulario del proveedor: una columna en móvil, dos desde tablet */
+.proveedor-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .proveedor-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .proveedor-form__ancho {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,62 @@
+.ventas-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ventas-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.ventas-page__hoy {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.ventas-page__filtros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.ventas-page__buscador {
+  grid-column: 1 / -1;
+}
+
+.ventas-page__numero {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.ventas-page__numero small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ventas-page__anulada {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+@media (min-width: 768px) {
+  .ventas-page__hoy {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .ventas-page__filtros {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ventas-page__filtros {
+    grid-template-columns: 2fr repeat(5, 1fr);
+  }
+
+  .ventas-page__buscador {
+    grid-column: auto;
+  }
+}

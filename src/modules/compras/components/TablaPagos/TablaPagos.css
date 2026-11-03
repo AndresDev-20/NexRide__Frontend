@@ -1,0 +1,22 @@
+.tabla-pagos__anulado {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+}
+
+.tabla-pagos__metodo {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.tabla-pagos__metodo small,
+.tabla-pagos__motivo {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.tabla-pagos__motivo {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}

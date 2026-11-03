@@ -1,0 +1,64 @@
+.arqueo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Esperado, contado y diferencia: arriba y fijos mientras se cuenta */
+.arqueo__resumen {
+  position: sticky;
+  top: calc(-1 * var(--space-2));
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+.arqueo__resumen div {
+  display: flex;
+  flex-direction: column;
+}
+
+.arqueo__resumen span {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.arqueo__resumen strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+}
+
+.arqueo__diferencia {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+}
+
+.arqueo__resumen--confirmando {
+  border-color: var(--color-primary);
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.arqueo__pendiente {
+  font-size: var(--text-sm) !important;
+}
+
+.arqueo__pregunta {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .arqueo__resumen {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+  }
+
+  .arqueo__diferencia {
+    grid-column: auto;
+  }
+}
