@@ -10,10 +10,12 @@ import Badge from '../../../components/Badge/Badge';
 import Avatar from '../../../components/Avatar/Avatar';
 import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import UsuarioFormModal from '../components/UsuarioFormModal/UsuarioFormModal';
+import AvisoPlan from '../../../components/AvisoPlan/AvisoPlan';
 import RestablecerPasswordModal from '../components/RestablecerPasswordModal/RestablecerPasswordModal';
 import { listarUsuarios, cambiarEstadoUsuario, eliminarUsuario } from '../services/usuarios.service';
 import { listarRolesParaSelect } from '../services/roles.service';
 import { useListado } from '../../../hooks/useListado';
+import { useLimitePlan } from '../../../hooks/useLimitePlan';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import { PERMISOS } from '../../../utils/permisos';
@@ -37,6 +39,8 @@ function UsuariosPage() {
   const [procesando, setProcesando] = useState(null);
 
   const { datos, meta, cargando, error, recargar, reemplazar } = useListado(listarUsuarios, filtros);
+  // Se vuelve a preguntar cada vez que cambia la lista (crear, activar, desactivar)
+  const limite = useLimitePlan('usuarios', datos);
 
   const puede = {
     crear: tienePermiso(PERMISOS.USUARIOS_CREAR),
@@ -115,7 +119,7 @@ function UsuariosPage() {
         </span>
       )
     },
-    { clave: 'email', titulo: 'Email', ocultarEnMovil: true },
+    { clave: 'email', titulo: 'Email', ocultarEnMovil: true, soloMonitor: true },
     {
       clave: 'rol',
       titulo: 'Rol',
@@ -169,8 +173,19 @@ function UsuariosPage() {
       <PageHeader
         titulo="Usuarios"
         descripcion="Personas que pueden entrar al sistema y su rol"
-        acciones={puede.crear && <Button icono="user-plus" onClick={() => abrir('formulario')}>Nuevo usuario</Button>}
+        acciones={puede.crear && (
+          <Button
+            icono="user-plus"
+            onClick={() => abrir('formulario')}
+            disabled={limite?.lleno}
+            title={limite?.lleno ? 'Llegaste al tope de usuarios de tu plan' : undefined}
+          >
+            Nuevo usuario
+          </Button>
+        )}
       />
+
+      <AvisoPlan tipo="usuarios" limite={limite} />
 
       <div className="usuarios-page__filters">
         <SearchBar placeholder="Buscar por nombre, usuario, email o documento" onBuscar={buscar} className="usuarios-page__search" />

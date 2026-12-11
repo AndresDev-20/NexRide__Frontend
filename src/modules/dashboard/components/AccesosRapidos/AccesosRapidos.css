@@ -74,11 +74,6 @@ a.accesos-rapidos__card:hover .accesos-rapidos__arrow {
   color: var(--color-primary-hover);
 }
 
-.accesos-rapidos__card--soon {
-  opacity: 0.55;
-  cursor: default;
-}
-
 @media (min-width: 768px) {
   .accesos-rapidos__grid {
     grid-template-columns: repeat(2, 1fr);
@@ -116,8 +111,4 @@ a.accesos-rapidos__card:hover .accesos-rapidos__arrow {
 
 .accesos-rapidos--compacto .accesos-rapidos__name {
   font-size: var(--text-xs);
-}
-
-.accesos-rapidos--compacto .accesos-rapidos__soon {
-  font-size: 0.65rem;
 }

@@ -1,0 +1,43 @@
+.indicador-informe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  animation: slide-up var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(min(var(--stagger-index, 0), 12) * 40ms);
+}
+
+.indicador-informe__etiqueta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.indicador-informe__valor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  overflow-wrap: anywhere;
+}
+
+.indicador-informe--negativo .indicador-informe__valor,
+.indicador-informe--baja .indicador-informe__valor {
+  color: var(--color-danger);
+}
+
+.indicador-informe--sube .indicador-informe__valor {
+  color: var(--color-success);
+}
+
+@media (min-width: 768px) {
+  .indicador-informe__valor {
+    font-size: var(--text-xl);
+  }
+}

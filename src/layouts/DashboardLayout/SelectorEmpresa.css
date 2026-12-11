@@ -1,0 +1,86 @@
+/* Selector de empresa (barra superior). Solo aparece con dos o más empresas */
+
+/* Base: móvil (< 768px). Solo el logo y la flecha */
+.selector-empresa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 14rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.selector-empresa:hover,
+.selector-empresa[aria-expanded='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+}
+
+.selector-empresa__logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.selector-empresa__nombre {
+  display: none;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.selector-empresa__chevron {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.selector-empresa[aria-expanded='true'] .selector-empresa__chevron {
+  transform: rotate(180deg);
+}
+
+/* Mientras cambia de empresa la flecha gira */
+.selector-empresa--cambiando .selector-empresa__chevron {
+  animation: spin 0.8s linear infinite;
+}
+
+.selector-empresa__encabezado {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.selector-empresa__titulo {
+  font-weight: var(--font-semibold);
+}
+
+.selector-empresa__actual {
+  font-size: var(--text-xs);
+  color: var(--color-text-subtle);
+}
+
+/* Tablet: se ve el nombre */
+@media (min-width: 768px) {
+  .selector-empresa__nombre {
+    display: inline;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .selector-empresa {
+    max-width: 18rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selector-empresa--cambiando .selector-empresa__chevron {
+    animation: none;
+  }
+}

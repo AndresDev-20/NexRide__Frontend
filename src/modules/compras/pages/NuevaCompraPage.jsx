@@ -14,6 +14,7 @@ import LineaCompra from '../components/LineaCompra/LineaCompra';
 import PagoCompra from '../components/PagoCompra/PagoCompra';
 import ResumenCompra from '../components/ResumenCompra/ResumenCompra';
 import ProveedorModal from '../components/ProveedorModal/ProveedorModal';
+import ProductoRapidoModal from '../components/ProductoRapidoModal/ProductoRapidoModal';
 import { registrarCompra } from '../services/compras.service';
 import { buscarProveedores, obtenerProveedor } from '../services/proveedores.service';
 import { listarProductos, buscarPorCodigo } from '../../inventario/services/productos.service';
@@ -21,16 +22,21 @@ import { useMetodosPago } from '../hooks/useMetodosPago';
 import { usePermiso } from '../../../hooks/usePermiso';
 import { useToast } from '../../../hooks/useToast';
 import { PERMISOS } from '../../../utils/permisos';
-import { calcularTotales, vencimientoSugerido } from '../utils/calculosCompra';
+import { calcularLinea, calcularTotales, vencimientoSugerido } from '../utils/calculosCompra';
 import { formatoMoneda } from '../../../utils/formatoMoneda';
 import { formatearFechaLarga, hoyBogota } from '../../../utils/fechas';
 import './NuevaCompraPage.css';
 
-// Una línea nueva arranca con el costo promedio actual como referencia
-const lineaNueva = (producto) => ({
+// Costo de referencia: el promedio actual, por caja si la línea va por caja
+const costoReferencia = (producto, presentacion) => (producto.costoPromedio ? Math.round(producto.costoPromedio * (presentacion?.unidades ?? 1)) : null);
+
+// Una línea nueva arranca con el costo promedio actual como referencia. Si el producto viene en
+// caja, arranca por caja (lo normal es que llegue así) salvo que se haya escaneado otra cosa
+const lineaNueva = (producto, presentacion) => ({
   producto,
+  presentacionId: presentacion ? String(presentacion.id) : '',
   cantidad: '1',
-  costoUnitario: producto.costoPromedio ? Math.round(producto.costoPromedio) : null,
+  costoUnitario: costoReferencia(producto, presentacion),
   descuento: null,
   ivaPorcentaje: '0',
   precioVentaNuevo: null
@@ -40,6 +46,8 @@ const lineaNueva = (producto) => ({
  * Nueva compra (pensada para tablet):
  * - Proveedor (buscador; también llega con ?proveedor=ID), fecha, factura y notas.
  * - Productos con el lector de código o el buscador; si ya está en la lista, suma 1.
+ * - Si el producto no existe se crea ahí mismo (botón "Nuevo producto", o el atajo cuando el
+ *   código o la búsqueda no encuentran nada) y queda agregado. El lápiz de cada línea lo corrige.
  * - Cada línea muestra en vivo el costo promedio que va a quedar y el precio sugerido.
  * - Contado (método de pago) o crédito (vencimiento y abono inicial).
  * - Pide confirmación antes de registrar y avisa si se sale con la compra a medias.
@@ -51,6 +59,8 @@ function NuevaCompraPage() {
   const [parametros] = useSearchParams();
   const metodos = useMetodosPago();
   const puedeCrearProveedor = usePermiso(PERMISOS.PROVEEDORES_CREAR);
+  const puedeCrearProducto = usePermiso(PERMISOS.PRODUCTOS_CREAR);
+  const puedeEditarProducto = usePermiso(PERMISOS.PRODUCTOS_EDITAR);
   const hoy = hoyBogota();
 
   const { control, register, handleSubmit, setValue, getValues, trigger, formState: { errors } } = useForm({
@@ -68,12 +78,14 @@ function NuevaCompraPage() {
       lineas: []
     }
   });
-  const { fields, append, remove } = useFieldArray({ control, name: 'lineas', keyName: 'clave' });
+  const { fields, append, remove, update } = useFieldArray({ control, name: 'lineas', keyName: 'clave' });
   const [proveedor, lineas, tipo] = useWatch({ control, name: ['proveedor', 'lineas', 'tipo'] });
 
   const [textoProveedor, setTextoProveedor] = useState('');
   const [textoProducto, setTextoProducto] = useState('');
   const [modalProveedor, setModalProveedor] = useState({ abierto: false, apertura: 0 });
+  // Crear (sin `indice`) o editar (con el `indice` de la línea) un producto sin salir de la compra
+  const [modalProducto, setModalProducto] = useState({ abierto: false, apertura: 0, indice: null, producto: null, sugerido: null });
   const [confirmando, setConfirmando] = useState(null);
   const [guardando, setGuardando] = useState(false);
   const [exito, setExito] = useState(null);
@@ -81,7 +93,7 @@ function NuevaCompraPage() {
   const registrada = useRef(false);
 
   const totales = calcularTotales(lineas ?? []);
-  const unidades = (lineas ?? []).reduce((suma, l) => suma + (Number(l.cantidad) || 0), 0);
+  const unidades = (lineas ?? []).reduce((suma, l) => suma + calcularLinea(l).unidades, 0);
   const hayCambios = fields.length > 0 || Boolean(proveedor);
 
   // Proveedor que viene del detalle del proveedor (?proveedor=12)
@@ -105,16 +117,42 @@ function NuevaCompraPage() {
     return () => window.removeEventListener('beforeunload', avisar);
   }, [hayCambios]);
 
-  const agregarProducto = useCallback((producto) => {
+  // `presentacionId`: la caja escaneada; sin ella, la primera caja del producto (o por unidad)
+  const agregarProducto = useCallback((producto, presentacionId = producto.presentacionId) => {
+    const presentacion = producto.presentaciones?.find((p) => p.id === presentacionId) ?? producto.presentaciones?.[0] ?? null;
+    const clave = presentacion ? String(presentacion.id) : '';
     const actuales = getValues('lineas');
-    const indice = actuales.findIndex((l) => l.producto.id === producto.id);
+    const indice = actuales.findIndex((l) => l.producto.id === producto.id && (l.presentacionId ?? '') === clave);
     if (indice >= 0) {
       setValue(`lineas.${indice}.cantidad`, String((Number(actuales[indice].cantidad) || 0) + 1), { shouldDirty: true });
       toast.info(`${producto.nombre}: +1`, { duracion: 1500 });
       return;
     }
-    append(lineaNueva(producto));
+    append(lineaNueva(producto, presentacion));
   }, [append, getValues, setValue, toast]);
+
+  const abrirNuevoProducto = (sugerido = null) => setModalProducto((m) => ({ abierto: true, apertura: m.apertura + 1, indice: null, producto: null, sugerido }));
+  const abrirEditarProducto = (indice) => setModalProducto((m) => ({ abierto: true, apertura: m.apertura + 1, indice, producto: getValues(`lineas.${indice}.producto`), sugerido: null }));
+  const cerrarModalProducto = () => setModalProducto((m) => ({ ...m, abierto: false }));
+
+  // Lo escrito en el buscador: sin espacios y con números parece una referencia; si no, un nombre
+  const sugerenciaDeTexto = (texto) => (/\d/.test(texto) && !/\s/.test(texto) ? { referencia: texto } : { nombre: texto });
+
+  const productoGuardado = (producto, { costo }) => {
+    const { indice } = modalProducto;
+    cerrarModalProducto();
+    if (indice !== null) {
+      const linea = getValues(`lineas.${indice}`);
+      update(indice, { ...linea, producto: { ...linea.producto, ...producto } });
+      toast.exito(producto.nombre, { titulo: 'Producto actualizado' });
+      return;
+    }
+    const presentacion = producto.presentaciones?.[0] ?? null;
+    append({ ...lineaNueva(producto, presentacion), ...(costo !== null ? { costoUnitario: costo } : {}) });
+    toast.exito(`${producto.nombre} quedó en el inventario con el código ${producto.codigoBarras}`, { titulo: 'Producto creado y agregado' });
+    // Lleva la vista a la línea nueva para escribir la cantidad y el costo
+    setTimeout(() => document.querySelector('.nueva-compra__lineas > :last-child')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+  };
 
   const buscarProductosActivos = useCallback((q) => listarProductos({ q, estado: 'activos', limit: 8 }).then((r) => r.datos), []);
 
@@ -152,6 +190,7 @@ function NuevaCompraPage() {
           : undefined,
         detalles: v.lineas.map((l) => ({
           productoId: l.producto.id,
+          ...(l.presentacionId ? { presentacionId: Number(l.presentacionId) } : {}),
           cantidad: Number(l.cantidad),
           costoUnitario: l.costoUnitario,
           descuento: l.descuento || 0,
@@ -231,11 +270,29 @@ function NuevaCompraPage() {
             </div>
           </Card>
 
-          <Card titulo="Productos">
+          <Card
+            titulo="Productos"
+            acciones={puedeCrearProducto && (
+              <Button tamano="sm" variante="secondary" icono="plus" onClick={() => abrirNuevoProducto()}>Nuevo producto</Button>
+            )}
+          >
             <div className="nueva-compra__agregar">
               <LectorCodigo
                 placeholder="Escanea el código para agregarlo"
                 onCodigo={async (codigo) => agregarProducto(await buscarPorCodigo(codigo))}
+                accionError={puedeCrearProducto ? ({ codigo, error, limpiar }) => error?.status === 404 && (
+                  <Button
+                    tamano="sm"
+                    variante="secondary"
+                    icono="plus"
+                    onClick={() => {
+                      limpiar();
+                      abrirNuevoProducto({ codigoBarras: codigo });
+                    }}
+                  >
+                    Crear producto con este código
+                  </Button>
+                ) : undefined}
               />
               <Autocomplete
                 etiqueta="O búscalo"
@@ -249,11 +306,32 @@ function NuevaCompraPage() {
                   agregarProducto(p);
                   setTextoProducto('');
                 }}
+                renderVacio={puedeCrearProducto ? (texto, cerrar) => (
+                  <button
+                    type="button"
+                    className="nueva-compra__crear"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      cerrar();
+                      setTextoProducto('');
+                      abrirNuevoProducto(sugerenciaDeTexto(texto));
+                    }}
+                  >
+                    <span>No existe ningún producto así</span>
+                    <strong>+ Crear «{texto}»</strong>
+                  </button>
+                ) : undefined}
               />
             </div>
 
             {fields.length === 0 ? (
-              <EmptyState compacto icono="box" titulo="Sin productos" descripcion="Escanea o busca los productos que llegaron" />
+              <EmptyState
+                compacto
+                icono="box"
+                titulo="Sin productos"
+                descripcion={puedeCrearProducto ? 'Escanea o busca los productos que llegaron. Si alguno es nuevo, créalo aquí mismo' : 'Escanea o busca los productos que llegaron'}
+                accion={puedeCrearProducto && <Button tamano="sm" variante="ghost" icono="plus" onClick={() => abrirNuevoProducto()}>Nuevo producto</Button>}
+              />
             ) : (
               <div className="nueva-compra__lineas">
                 {fields.map((campo, indice) => (
@@ -265,7 +343,9 @@ function NuevaCompraPage() {
                     register={register}
                     errores={errors.lineas?.[indice]}
                     onQuitar={() => remove(indice)}
+                    onEditar={puedeEditarProducto ? () => abrirEditarProducto(indice) : undefined}
                     onUsarPrecio={(precio) => setValue(`lineas.${indice}.precioVentaNuevo`, precio)}
+                    onCambiarPresentacion={(presentacion) => setValue(`lineas.${indice}.costoUnitario`, costoReferencia(campo.producto, presentacion), { shouldDirty: true })}
                   />
                 ))}
               </div>
@@ -309,6 +389,16 @@ function NuevaCompraPage() {
           setValue('proveedor', p);
           trigger('fechaVencimiento');
         }}
+      />
+
+      <ProductoRapidoModal
+        key={`producto-${modalProducto.apertura}`}
+        abierto={modalProducto.abierto}
+        producto={modalProducto.producto}
+        sugerido={modalProducto.sugerido}
+        proveedorId={proveedor?.id}
+        onClose={cerrarModalProducto}
+        onGuardado={productoGuardado}
       />
 
       <ConfirmDialog

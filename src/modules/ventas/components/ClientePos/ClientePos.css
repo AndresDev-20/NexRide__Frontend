@@ -1,18 +1,43 @@
+/* Cliente de la venta: recuadro con el buscador y "Nuevo cliente". Base: móvil */
 .cliente-pos {
   display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
+  flex-direction: column;
+  gap: var(--space-2);
   padding: var(--space-3);
-  border: 1px dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
-  text-align: left;
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
 }
 
-.cliente-pos:hover {
+.cliente-pos__etiqueta {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+.cliente-pos__fila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cliente-pos__escoger {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: left;
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.cliente-pos__escoger:hover {
   border-color: var(--color-primary);
-  background: var(--color-primary-soft);
+  box-shadow: var(--shadow-glow);
 }
 
 .cliente-pos__icono {
@@ -43,6 +68,11 @@
   color: var(--color-warning);
 }
 
+.cliente-pos__flecha {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
 .cliente-pos__tecla {
   display: none;
   padding: var(--space-1) var(--space-2);
@@ -52,6 +82,19 @@
   color: var(--color-text-subtle);
 }
 
+/* Tablet: el buscador y "Nuevo cliente" en la misma fila */
+@media (min-width: 768px) {
+  .cliente-pos__fila {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .cliente-pos__nuevo {
+    flex-shrink: 0;
+  }
+}
+
+/* Laptop */
 @media (min-width: 1024px) {
   .cliente-pos__tecla {
     display: inline-block;

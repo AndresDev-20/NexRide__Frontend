@@ -1,0 +1,79 @@
+.presentaciones-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.presentaciones-editor__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Móvil: nombre y quitar arriba; unidades y precio lado a lado; código a lo ancho */
+.presentaciones-editor__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.presentaciones-editor__nombre {
+  grid-column: 1 / 3;
+}
+
+.presentaciones-editor__quitar {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.presentaciones-editor__quitar:hover:not(:disabled) {
+  color: var(--color-danger);
+}
+
+.presentaciones-editor__codigo,
+.presentaciones-editor__pie {
+  grid-column: 1 / -1;
+}
+
+.presentaciones-editor__margen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.presentaciones-editor__margen strong {
+  color: var(--color-success);
+}
+
+.presentaciones-editor__margen--pierde,
+.presentaciones-editor__margen--pierde strong {
+  color: var(--color-danger);
+}
+
+.presentaciones-editor__agregar {
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .presentaciones-editor__fila {
+    grid-template-columns: 1.1fr 0.9fr 1.2fr 1.2fr auto;
+  }
+
+  .presentaciones-editor__nombre,
+  .presentaciones-editor__codigo {
+    grid-column: auto;
+  }
+
+  .presentaciones-editor__quitar {
+    grid-column: 5;
+    grid-row: 1;
+  }
+}

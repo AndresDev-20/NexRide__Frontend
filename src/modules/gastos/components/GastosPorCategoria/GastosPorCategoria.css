@@ -1,0 +1,27 @@
+.gastos-categoria__totales {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.gastos-categoria__totales dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.gastos-categoria__totales dd {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+}
+
+.gastos-categoria__pagado {
+  color: var(--color-success);
+}
+
+.gastos-categoria__pendiente {
+  color: var(--color-warning);
+}

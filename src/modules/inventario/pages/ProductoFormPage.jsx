@@ -8,6 +8,8 @@ import Input from '../../../components/Input/Input';
 import Select from '../../../components/Select/Select';
 import Textarea from '../../../components/Textarea/Textarea';
 import MoneyInput from '../../../components/MoneyInput/MoneyInput';
+import SegmentedControl from '../../../components/SegmentedControl/SegmentedControl';
+import Switch from '../../../components/Switch/Switch';
 import Button from '../../../components/Button/Button';
 import Icon from '../../../components/Icon/Icon';
 import ImageUpload from '../../../components/ImageUpload/ImageUpload';
@@ -16,6 +18,8 @@ import EmptyState from '../../../components/EmptyState/EmptyState';
 import SelectCategoria from '../components/SelectCategoria/SelectCategoria';
 import CompatibilidadesEditor from '../components/CompatibilidadesEditor/CompatibilidadesEditor';
 import MarcaModal from '../components/MarcaModal/MarcaModal';
+import PresentacionesEditor from '../components/PresentacionesEditor/PresentacionesEditor';
+import { PRESENTACION_VACIA, plural } from '../utils/presentaciones';
 import {
   obtenerProducto, crearProducto, actualizarProducto, guardarCompatibilidades, subirImagenProducto, quitarImagenProducto
 } from '../services/productos.service';
@@ -36,16 +40,23 @@ const PASOS = ['Datos', 'Precios', 'Stock', 'Motos e imagen'];
 // Campos que se validan al pasar de cada paso al siguiente
 const CAMPOS_POR_PASO = [
   ['referencia', 'codigoBarras', 'nombre', 'descripcion', 'categoriaId', 'marcaId', 'proveedorPrincipalId', 'unidad', 'ubicacion'],
-  ['precioVenta', 'costoInicial', 'iva'],
-  ['stockInicial', 'stockMinimo'],
+  ['comoCompra', 'presentaciones', 'costoCaja', 'vendePorUnidad', 'precioVenta', 'costoInicial', 'iva'],
+  ['stockInicial', 'stockCajas', 'stockSueltas', 'stockMinimo'],
   ['compatibilidades']
 ];
 
 const VACIO = {
   referencia: '', codigoBarras: '', nombre: '', descripcion: '', categoriaId: '', marcaId: '', proveedorPrincipalId: '',
   unidad: 'und', ubicacion: '', costoInicial: null, precioVenta: null, iva: '', stockInicial: '', stockMinimo: '',
-  compatibilidades: []
+  compatibilidades: [],
+  // Caja o paquete: 'unidad' = se compra suelto; 'caja' = viene en presentaciones
+  comoCompra: 'unidad', presentaciones: [], vendePorUnidad: true, costoCaja: null, stockCajas: '', stockSueltas: ''
 };
+
+const OPCIONES_COMPRA = [
+  { valor: 'unidad', etiqueta: 'Por unidad', icono: 'box' },
+  { valor: 'caja', etiqueta: 'En caja o paquete', icono: 'layers' }
+];
 
 // Producto de la API → valores del formulario
 const valoresDe = (p) => ({
@@ -62,6 +73,11 @@ const valoresDe = (p) => ({
   precioVenta: p.precioVenta,
   iva: String(p.iva),
   stockMinimo: String(p.stockMinimo),
+  comoCompra: p.presentaciones?.length ? 'caja' : 'unidad',
+  vendePorUnidad: p.vendePorUnidad ?? true,
+  presentaciones: (p.presentaciones || []).map((c) => ({
+    nombre: c.nombre, unidades: String(c.unidades), precioVenta: c.precioVenta, codigoBarras: c.codigoBarras ?? ''
+  })),
   compatibilidades: (p.compatibilidades || []).map((c) => ({
     marcaMoto: c.marcaMoto, modelo: c.modelo, anioDesde: c.anioDesde ?? '', anioHasta: c.anioHasta ?? ''
   }))
@@ -85,12 +101,28 @@ const aDatos = (v, creando, conProveedor) => {
     iva: numero(v.iva),
     stockMinimo: numero(v.stockMinimo)
   };
+
+  // Caja o paquete: el costo y el stock se escriben por caja y aquí se pasan a unidades
+  const enCaja = v.comoCompra === 'caja';
+  datos.presentaciones = enCaja
+    ? v.presentaciones.map((c) => ({ nombre: c.nombre.trim(), unidades: Number(c.unidades), precioVenta: c.precioVenta ?? 0, codigoBarras: c.codigoBarras || null }))
+    : [];
+  datos.vendePorUnidad = !enCaja || v.vendePorUnidad;
+  const primera = datos.presentaciones[0];
+  // Si no se vende suelto, el precio por unidad queda como referencia: el de la caja repartido
+  if (enCaja && !v.vendePorUnidad && primera) datos.precioVenta = Math.round(primera.precioVenta / primera.unidades);
+
   const compatibilidades = v.compatibilidades.map((c) => ({
     marcaMoto: c.marcaMoto, modelo: c.modelo, anioDesde: numero(c.anioDesde) ?? null, anioHasta: numero(c.anioHasta) ?? null
   }));
   if (creando) {
-    datos.stockInicial = numero(v.stockInicial) ?? 0;
-    if (v.costoInicial !== null && v.costoInicial !== undefined) datos.costoInicial = v.costoInicial;
+    if (enCaja && primera) {
+      datos.stockInicial = (numero(v.stockCajas) ?? 0) * primera.unidades + (numero(v.stockSueltas) ?? 0);
+      if (v.costoCaja !== null && v.costoCaja !== undefined) datos.costoInicial = Math.round((v.costoCaja / primera.unidades) * 100) / 100;
+    } else {
+      datos.stockInicial = numero(v.stockInicial) ?? 0;
+      if (v.costoInicial !== null && v.costoInicial !== undefined) datos.costoInicial = v.costoInicial;
+    }
     datos.compatibilidades = compatibilidades;
   }
   return { datos, compatibilidades };
@@ -124,7 +156,13 @@ function ProductoFormPage() {
 
   const formulario = useForm({ defaultValues: VACIO, mode: 'onTouched' });
   const { register, control, handleSubmit, trigger, reset, setValue, setError, formState: { errors, isSubmitting, isDirty } } = formulario;
-  const [precioVenta, costoInicial] = useWatch({ control, name: ['precioVenta', 'costoInicial'] });
+  const [precioVenta, costoInicial, comoCompra, vendePorUnidad, presentaciones, costoCaja, stockCajas, stockSueltas] = useWatch({
+    control,
+    name: ['precioVenta', 'costoInicial', 'comoCompra', 'vendePorUnidad', 'presentaciones', 'costoCaja', 'stockCajas', 'stockSueltas']
+  });
+  const enCaja = comoCompra === 'caja';
+  const primera = enCaja ? presentaciones?.[0] : null;
+  const unidadesCaja = Number(primera?.unidades) >= 2 ? Number(primera.unidades) : null;
 
   useEffect(() => {
     let vigente = true;
@@ -151,8 +189,12 @@ function ProductoFormPage() {
 
   const { cargando, error, producto } = carga;
 
-  // Costo para calcular el margen: al crear, el que escriben; al editar, el promedio actual
-  const costo = creando ? costoInicial : producto?.costoPromedio;
+  // Costo de cada unidad para calcular el margen: al crear, el que escriben (o el de la caja
+  // repartido entre lo que trae); al editar, el promedio actual
+  const costoCreando = enCaja ? (costoCaja > 0 && unidadesCaja ? costoCaja / unidadesCaja : null) : costoInicial;
+  const costo = creando ? costoCreando : producto?.costoPromedio;
+  const muestraMargenUnidad = !enCaja || vendePorUnidad;
+  const stockTotalCajas = (Number(stockCajas) || 0) * (unidadesCaja ?? 0) + (Number(stockSueltas) || 0);
   const hayCosto = costo !== null && costo !== undefined && costo > 0;
   const margen = hayCosto && precioVenta > 0 ? ((precioVenta - costo) / precioVenta) * 100 : null;
   const pierde = hayCosto && precioVenta !== null && precioVenta < costo;
@@ -163,10 +205,15 @@ function ProductoFormPage() {
     setPaso((p) => Math.min(p + 1, PASOS.length - 1));
   };
 
-  // Si la API devuelve un error de un campo, se va al paso donde está ese campo
+  // Si la API devuelve un error de un campo, se va al paso donde está ese campo.
+  // La API dice "presentaciones[0].codigoBarras" y el formulario "presentaciones.0.codigoBarras"
   const mostrarErrorApi = (err) => {
-    if (aplicarErroresApi(err, setError, CAMPOS_POR_PASO.flat())) {
-      const campo = err.errors[0]?.campo?.split(/[.[]/)[0];
+    const raiz = (campo) => campo?.split(/[.[]/)[0];
+    const errores = (err.errors || [])
+      .map((e) => ({ ...e, campo: e.campo?.replace(/\[(\d+)\]/g, '.$1') }))
+      .filter((e) => CAMPOS_POR_PASO.flat().includes(raiz(e.campo)));
+    if (aplicarErroresApi({ errors: errores }, setError)) {
+      const campo = raiz(errores[0]?.campo);
       const pasoConError = CAMPOS_POR_PASO.findIndex((campos) => campos.includes(campo));
       if (pasoConError >= 0) setPaso(pasoConError);
     } else {
@@ -330,10 +377,58 @@ function ProductoFormPage() {
               </div>
             </section>
 
-            {/* Paso 2: precios */}
+            {/* Paso 2: precios. Primero cómo se compra: suelto o en caja (con su precio completa) */}
             <section className="producto-form__paso" hidden={paso !== 1}>
+              <Controller
+                name="comoCompra"
+                control={control}
+                render={({ field }) => (
+                  <div className="producto-form__como">
+                  <span className="producto-form__como-titulo">¿Cómo lo compras al proveedor?</span>
+                  <SegmentedControl
+                    etiqueta="¿Cómo lo compras?"
+                    opciones={OPCIONES_COMPRA}
+                    valor={field.value}
+                    onCambiar={(valor) => {
+                      field.onChange(valor);
+                      if (valor === 'caja' && !presentaciones?.length) setValue('presentaciones', [PRESENTACION_VACIA], { shouldDirty: true });
+                    }}
+                  />
+                  </div>
+                )}
+              />
+
+              {enCaja && (
+                <div className="producto-form__caja">
+                  <p className="producto-form__explica">
+                    <Icon nombre="layers" tamano={16} />
+                    <span>El stock se cuenta por <strong>unidad</strong>. Vender una caja de 20 descuenta 20; vender una suelta, 1.</span>
+                  </p>
+                  <PresentacionesEditor control={control} register={register} errors={errors} costoUnidad={(creando || puedeVerCostos) ? costo : null} />
+                  {creando && (
+                    <Controller
+                      name="costoCaja"
+                      control={control}
+                      render={({ field }) => (
+                        <MoneyInput
+                          etiqueta={primera?.nombre ? `Costo de la ${primera.nombre.toLowerCase()}${unidadesCaja ? ` x ${unidadesCaja}` : ''}` : 'Costo de la caja'}
+                          ayuda={costo > 0 ? `Lo que te costó completa: ${formatoMoneda(costo)} por unidad` : 'Lo que te costó completa. El sistema calcula el costo por unidad'}
+                          className="producto-form__costo-caja"
+                          {...field}
+                        />
+                      )}
+                    />
+                  )}
+                  <Switch
+                    etiqueta="También se vende suelto (por unidad)"
+                    descripcion="Apágalo si solo se vende la caja completa"
+                    {...register('vendePorUnidad')}
+                  />
+                </div>
+              )}
+
               <div className="producto-form__grid">
-                {creando ? (
+                {!enCaja && (creando ? (
                   <Controller
                     name="costoInicial"
                     control={control}
@@ -347,15 +442,30 @@ function ProductoFormPage() {
                     <strong className="tabular">{formatoMoneda(producto?.costoPromedio)}</strong>
                     <small>Se actualiza solo con las compras y los ajustes de entrada</small>
                   </div>
+                ))}
+                {enCaja && !creando && puedeVerCostos && (
+                  <div className="producto-form__dato">
+                    <span>Costo promedio por unidad</span>
+                    <strong className="tabular">{formatoMoneda(producto?.costoPromedio)}</strong>
+                    <small>Se actualiza solo con las compras y los ajustes de entrada</small>
+                  </div>
                 )}
-                <Controller
-                  name="precioVenta"
-                  control={control}
-                  rules={{ validate: (v) => (v !== null && v >= 0) || 'Escribe el precio de venta' }}
-                  render={({ field, fieldState }) => (
-                    <MoneyInput etiqueta="Precio de venta" requerido ayuda="Precio final al público (IVA incluido)" error={fieldState.error?.message} {...field} />
-                  )}
-                />
+                {muestraMargenUnidad && (
+                  <Controller
+                    name="precioVenta"
+                    control={control}
+                    rules={{ validate: (v) => !muestraMargenUnidad || (v !== null && v >= 0) || 'Escribe el precio de venta' }}
+                    render={({ field, fieldState }) => (
+                      <MoneyInput
+                        etiqueta={enCaja ? 'Precio de venta por unidad' : 'Precio de venta'}
+                        requerido
+                        ayuda={enCaja ? 'Lo que cuesta una suelta (IVA incluido)' : 'Precio final al público (IVA incluido)'}
+                        error={fieldState.error?.message}
+                        {...field}
+                      />
+                    )}
+                  />
+                )}
                 <Input
                   etiqueta="IVA"
                   type="number"
@@ -368,11 +478,11 @@ function ProductoFormPage() {
                 />
               </div>
 
-              {(creando || puedeVerCostos) && (
+              {muestraMargenUnidad && (creando || puedeVerCostos) && (
                 <div className={cx('producto-form__margen', pierde && 'producto-form__margen--pierde')} aria-live="polite">
                   {hayCosto && precioVenta > 0 ? (
                     <>
-                      <span>Margen <strong className="tabular">{formatoPorcentaje(margen)}</strong></span>
+                      <span>Margen{enCaja ? ' por unidad' : ''} <strong className="tabular">{formatoPorcentaje(margen)}</strong></span>
                       <span>Ganancia por unidad <strong className="tabular">{formatoMoneda(precioVenta - costo)}</strong></span>
                       {pierde && <span className="producto-form__alerta"><Icon nombre="alert-triangle" tamano={16} /> El precio está por debajo del costo</span>}
                     </>
@@ -404,10 +514,36 @@ function ProductoFormPage() {
               )}
             </section>
 
-            {/* Paso 3: stock */}
+            {/* Paso 3: stock. Con caja se escribe en cajas completas + sueltas */}
             <section className="producto-form__paso" hidden={paso !== 2}>
               <div className="producto-form__grid">
-                {creando ? (
+                {creando && enCaja && unidadesCaja ? (
+                  <>
+                    <Input
+                      etiqueta={`${plural(primera.nombre || 'Caja')} completas`}
+                      type="number"
+                      min={0}
+                      placeholder="0"
+                      sufijo={`x ${unidadesCaja}`}
+                      error={errors.stockCajas?.message}
+                      {...register('stockCajas', { min: { value: 0, message: 'Debe ser 0 o más' }, validate: (v) => !v || Number.isInteger(Number(v)) || 'Debe ser un número entero' })}
+                    />
+                    <Input
+                      etiqueta="Unidades sueltas"
+                      type="number"
+                      min={0}
+                      placeholder="0"
+                      ayuda="Las que hay fuera de las cajas cerradas"
+                      error={errors.stockSueltas?.message}
+                      {...register('stockSueltas', { min: { value: 0, message: 'Debe ser 0 o más' }, validate: (v) => !v || Number.isInteger(Number(v)) || 'Debe ser un número entero' })}
+                    />
+                    <div className="producto-form__dato producto-form__full" aria-live="polite">
+                      <span>Stock inicial</span>
+                      <strong className="tabular">{formatoNumero(stockTotalCajas)} unidades</strong>
+                      <small>Queda registrado como movimiento de inventario</small>
+                    </div>
+                  </>
+                ) : creando ? (
                   <Input
                     etiqueta="Stock inicial"
                     type="number"
@@ -429,7 +565,7 @@ function ProductoFormPage() {
                   type="number"
                   min={0}
                   placeholder="El del negocio"
-                  ayuda="Con esta cantidad o menos, el producto aparece en las alertas"
+                  ayuda={enCaja ? 'En unidades. Con esta cantidad o menos, aparece en las alertas' : 'Con esta cantidad o menos, el producto aparece en las alertas'}
                   error={errors.stockMinimo?.message}
                   {...register('stockMinimo', { min: { value: 0, message: 'Debe ser 0 o más' }, validate: (v) => !v || Number.isInteger(Number(v)) || 'Debe ser un número entero' })}
                 />

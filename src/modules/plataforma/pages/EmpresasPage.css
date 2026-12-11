@@ -1,0 +1,81 @@
+/* Base: móvil (< 768px) */
+.empresas-nexoon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.empresas-nexoon__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.empresas-nexoon__almacen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.empresas-nexoon__logo {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.empresas-nexoon__logo--icono {
+  display: grid;
+  place-items: center;
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+}
+
+.empresas-nexoon__nombre {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.empresas-nexoon__nombre small,
+.empresas-nexoon__muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.empresas-nexoon__menu {
+  display: inline-flex;
+}
+
+/* Uso en una línea: "2/3 usu. · 1/1 cajas · 140 prod. · 3,9 MB" */
+.uso-texto {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.uso-texto__parte:not(:last-child)::after {
+  content: ' ·';
+}
+
+.uso-texto__parte--lleno {
+  color: var(--color-danger);
+  font-weight: var(--font-semibold);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .empresas-nexoon__filtros {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .empresas-nexoon__buscar {
+    flex: 1;
+  }
+}

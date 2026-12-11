@@ -1,0 +1,63 @@
+/* Cada tarjeta entra en cascada (el componente pone --stagger-index) y se eleva al pasar */
+.tarjeta-informe {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: transform var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  animation: slide-up var(--duration-slow) var(--ease-out) backwards;
+  animation-delay: calc(min(var(--stagger-index, 0), 12) * 50ms);
+}
+
+.tarjeta-informe:hover,
+.tarjeta-informe:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.tarjeta-informe__icono {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand-soft);
+  color: var(--color-accent);
+}
+
+.tarjeta-informe__texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.tarjeta-informe__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+.tarjeta-informe__descripcion {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.tarjeta-informe__flecha {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.tarjeta-informe:hover .tarjeta-informe__flecha {
+  transform: translateX(4px);
+  color: var(--color-primary);
+}

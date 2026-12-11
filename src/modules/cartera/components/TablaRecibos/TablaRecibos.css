@@ -1,0 +1,19 @@
+.tabla-recibos__numero {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.tabla-recibos__numero small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.tabla-recibos__valor {
+  color: var(--color-success);
+}
+
+.tabla-recibos__tachado {
+  text-decoration: line-through;
+  color: var(--color-text-subtle);
+}

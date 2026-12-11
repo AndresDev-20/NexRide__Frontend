@@ -7,15 +7,17 @@ import TabFormulario from '../TabFormulario/TabFormulario';
 import LineaHorarioCaja from '../LineaHorarioCaja/LineaHorarioCaja';
 import { actualizarConfiguracion } from '../../services/configuracion.service';
 import { useToast } from '../../../../hooks/useToast';
+import { avisarCambioPedidos } from '../../../pedidos/services/pedidos.service';
 import { aplicarErroresApi } from '../../../../utils/erroresFormulario';
 import './CajaTab.css';
 
-const CAMPOS = ['montoInicialCaja', 'aperturaAutomatica', 'horaApertura', 'cierreAutomatico', 'horaCierre'];
+const CAMPOS = ['montoInicialCaja', 'aperturaAutomatica', 'horaApertura', 'cierreAutomatico', 'horaCierre', 'usarPedidosCaja'];
 
 const valoresDe = (config) => Object.fromEntries(CAMPOS.map((campo) => [campo, config[campo]]));
 
 /**
- * Pestaña Caja: monto con el que abre cada turno y horarios de apertura y cierre automáticos.
+ * Pestaña Caja: monto con el que abre cada turno, horarios de apertura y cierre automáticos y si
+ * los vendedores envían sus pedidos a la caja para que el cajero cobre.
  * Los horarios los usarán los cron jobs del módulo de caja (Fase 5).
  */
 function CajaTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
@@ -34,6 +36,7 @@ function CajaTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
       const nueva = await actualizarConfiguracion(valores);
       reset(valoresDe(nueva));
       onGuardado(nueva);
+      avisarCambioPedidos();
       toast.exito('Configuración de caja guardada');
     } catch (error) {
       if (!aplicarErroresApi(error, setError, CAMPOS)) toast.error(error.message);
@@ -126,6 +129,26 @@ function CajaTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
           aperturaAutomatica={aperturaAutomatica}
           cierreAutomatico={cierreAutomatico}
         />
+      </section>
+
+      <section className="config-seccion">
+        <h3 className="config-seccion__title">Pedidos a caja</h3>
+        <Controller
+          name="usarPedidosCaja"
+          control={control}
+          render={({ field }) => (
+            <Switch
+              etiqueta="Los vendedores envían el pedido a la caja"
+              descripcion="El vendedor arma el carrito y lo envía; el cajero lo abre, ajusta descuentos y cobra (contado, crédito o financiera). La venta queda a nombre del vendedor."
+              checked={field.value}
+              onChange={(e) => field.onChange(e.target.checked)}
+            />
+          )}
+        />
+        <p className="config-seccion__note">
+          <Icon nombre="info" tamano={18} />
+          <span>Quién envía y quién cobra se define con los permisos del rol: "Enviar pedidos a la caja" y "Cobrar pedidos" (Administración → Roles).</span>
+        </p>
       </section>
     </TabFormulario>
   );

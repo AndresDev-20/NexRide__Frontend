@@ -11,7 +11,8 @@ import { formatoMoneda } from '../../../../utils/formatoMoneda';
 import './ClientePos.css';
 
 /**
- * Cliente de la venta en el punto de venta. Sin cliente = "Consumidor final".
+ * Cliente de la venta (punto de venta, pedido a caja y cobro de pedidos), en su recuadro con
+ * "Nuevo cliente" al lado (con permiso). Sin cliente = "Consumidor final".
  * El botón (o F4, que maneja el padre con `abierto`) abre un buscador; si no existe, se
  * registra rápido con el mismo formulario de clientes (con el documento que se buscó).
  */
@@ -33,17 +34,24 @@ function ClientePos({ cliente, abierto, onAbrir, onCerrar, onCambiar }) {
 
   return (
     <>
-      <button type="button" className="cliente-pos" onClick={onAbrir}>
-        <Icon nombre={cliente ? 'user' : 'users'} tamano={20} className="cliente-pos__icono" />
-        <span className="cliente-pos__texto">
-          <span className="cliente-pos__nombre">{cliente ? cliente.nombre : 'Consumidor final'}</span>
-          <span className="cliente-pos__detalle">
-            {cliente ? `${cliente.tipoDocumento} ${cliente.documento}` : 'Toca para escoger el cliente'}
-            {cliente?.saldoPendiente > 0 && <span className="cliente-pos__deuda"> · debe {formatoMoneda(cliente.saldoPendiente)}</span>}
-          </span>
-        </span>
-        <kbd className="cliente-pos__tecla">F4</kbd>
-      </button>
+      <div className="cliente-pos">
+        <span className="cliente-pos__etiqueta">Cliente</span>
+        <div className="cliente-pos__fila">
+          <button type="button" className="cliente-pos__escoger" onClick={onAbrir}>
+            <Icon nombre={cliente ? 'user' : 'users'} tamano={20} className="cliente-pos__icono" />
+            <span className="cliente-pos__texto">
+              <span className="cliente-pos__nombre">{cliente ? cliente.nombre : 'Consumidor final'}</span>
+              <span className="cliente-pos__detalle">
+                {cliente ? `${cliente.tipoDocumento} ${cliente.documento}` : 'Toca para buscar el cliente'}
+                {cliente?.saldoPendiente > 0 && <span className="cliente-pos__deuda"> · debe {formatoMoneda(cliente.saldoPendiente)}</span>}
+              </span>
+            </span>
+            <kbd className="cliente-pos__tecla">F4</kbd>
+            <Icon nombre="chevron-down" tamano={18} className="cliente-pos__flecha" />
+          </button>
+          {puedeCrear && <Button variante="secondary" icono="user-plus" onClick={registrar} className="cliente-pos__nuevo">Nuevo cliente</Button>}
+        </div>
+      </div>
 
       <Modal
         abierto={abierto}

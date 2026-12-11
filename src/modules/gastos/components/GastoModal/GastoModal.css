@@ -1,0 +1,31 @@
+.gasto-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.gasto-modal__fila {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.gasto-modal__atajos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: calc(var(--space-2) * -1);
+}
+
+/* Los campos del pago aparecen debajo de "Ya está pagado" */
+.gasto-modal__pago {
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  animation: slide-down var(--duration-fast) var(--ease-out);
+}
+
+@media (min-width: 768px) {
+  .gasto-modal__fila {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

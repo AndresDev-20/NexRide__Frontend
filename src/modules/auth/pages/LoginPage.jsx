@@ -7,7 +7,6 @@ import Button from '../../../components/Button/Button';
 import Icon from '../../../components/Icon/Icon';
 import LoginMoto from '../components/LoginMoto/LoginMoto';
 import { useAuth } from '../../../hooks/useAuth';
-import { useNegocio } from '../../../hooks/useNegocio';
 import { cx } from '../../../utils/clases';
 import './LoginPage.css';
 
@@ -23,10 +22,11 @@ const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
  * Inicio de sesión. La moto acompaña cada paso:
  * escribir → typing, enviar → loading, entrar → success (caballito) y error → choque.
  * Al entrar, GuestRoute la lleva a la página que intentaba abrir (si venía de una).
+ * Multiempresa: el login es de NexRide (todavía no se sabe de qué empresa es la persona). El
+ * nombre y el logo de su empresa aparecen después de entrar.
  */
 function LoginPage() {
   const { autenticar, establecerSesion } = useAuth();
-  const { nombreNegocio, logo } = useNegocio();
   const [estado, setEstado] = useState('idle');
   const [mensajeError, setMensajeError] = useState('');
   // Cada tecla suma uno: reinicia la espera para volver a reposo
@@ -99,9 +99,8 @@ function LoginPage() {
           noValidate
         >
           <header className="login-form__header">
-            {logo && <img src={logo} alt="" className="login-form__logo" />}
             <h1 className="login-form__title">Bienvenido de nuevo</h1>
-            <p className="login-form__subtitle">Ingresa para gestionar <strong>{nombreNegocio}</strong></p>
+            <p className="login-form__subtitle">Ingresa para gestionar <strong>tu almacén</strong></p>
           </header>
 
           {mensajeError && (

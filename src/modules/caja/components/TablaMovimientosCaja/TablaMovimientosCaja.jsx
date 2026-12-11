@@ -12,12 +12,23 @@ const ORIGENES = {
   venta: 'Venta',
   anulacion_venta: 'Venta anulada',
   abono_cliente: 'Abono de cliente',
+  anulacion_abono: 'Abono anulado',
+  prestamo_cliente: 'Préstamo a cliente',
+  anulacion_deuda: 'Préstamo anulado',
+  gasto: 'Gasto',
+  anulacion_gasto: 'Gasto anulado',
   pago_proveedor: 'Pago a proveedor'
+};
+
+// Movimientos que vienen de un documento: el concepto enlaza a él
+const ENLACES = {
+  venta: (id) => `/ventas/${id}`,
+  gasto: (id) => `/gastos/${id}`
 };
 
 /**
  * Movimientos de efectivo de un turno: entradas en verde (+), salidas en rojo (−).
- * Los que vienen de una venta enlazan a ella. Con `onAnular` aparece el botón para anular
+ * Los que vienen de una venta o de un gasto enlazan a él. Con `onAnular` aparece el botón para anular
  * los manuales que sigan activos.
  */
 function TablaMovimientosCaja({ movimientos, cargando, onAnular }) {
@@ -29,8 +40,8 @@ function TablaMovimientosCaja({ movimientos, cargando, onAnular }) {
       principal: true,
       render: (m) => (
         <span className="tabla-mov-caja__concepto">
-          {m.documentoTipo === 'venta' && m.documentoId
-            ? <Link to={`/ventas/${m.documentoId}`} onClick={(e) => e.stopPropagation()}>{m.concepto}</Link>
+          {ENLACES[m.documentoTipo] && m.documentoId
+            ? <Link to={ENLACES[m.documentoTipo](m.documentoId)} onClick={(e) => e.stopPropagation()}>{m.concepto}</Link>
             : <span className={cx(m.estado === 'anulado' && 'tabla-mov-caja__anulado')}>{m.concepto}</span>}
           <small>{ORIGENES[m.origen] ?? m.origen}{m.usuario ? ` · ${m.usuario.nombre}` : ''}</small>
           {m.estado === 'anulado' && <small className="tabla-mov-caja__motivo">Anulado: {m.motivoAnulacion}</small>}

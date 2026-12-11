@@ -5,13 +5,14 @@ import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import AuthLayout from '../layouts/AuthLayout/AuthLayout';
 import DashboardLayout from '../layouts/DashboardLayout/DashboardLayout';
+import PlataformaLayout from '../layouts/PlataformaLayout/PlataformaLayout';
 import ProtectedRoute from '../routes/ProtectedRoute';
 import PermissionRoute from '../routes/PermissionRoute';
 import GuestRoute from '../routes/GuestRoute';
 import LoginPage from '../modules/auth/pages/LoginPage';
 import InicioPage from '../modules/dashboard/pages/InicioPage';
 import NoEncontradoPage from '../modules/sistema/pages/NoEncontradoPage';
-import { PERMISOS } from '../utils/permisos';
+import { PERMISOS, PERMISOS_INFORMES } from '../utils/permisos';
 
 /**
  * Todas las rutas de la app.
@@ -25,6 +26,7 @@ const PerfilPage = lazy(() => import('../modules/auth/pages/PerfilPage'));
 const UsuariosPage = lazy(() => import('../modules/administracion/pages/UsuariosPage'));
 const RolesPage = lazy(() => import('../modules/administracion/pages/RolesPage'));
 const RolFormPage = lazy(() => import('../modules/administracion/pages/RolFormPage'));
+const AuditoriaPage = lazy(() => import('../modules/administracion/pages/AuditoriaPage'));
 const ConfiguracionPage = lazy(() => import('../modules/configuracion/pages/ConfiguracionPage'));
 const ProductosPage = lazy(() => import('../modules/inventario/pages/ProductosPage'));
 const ProductoFormPage = lazy(() => import('../modules/inventario/pages/ProductoFormPage'));
@@ -34,6 +36,8 @@ const EtiquetasPage = lazy(() => import('../modules/inventario/pages/EtiquetasPa
 const ImportarPage = lazy(() => import('../modules/inventario/pages/ImportarPage'));
 const CategoriasPage = lazy(() => import('../modules/inventario/pages/CategoriasPage'));
 const MarcasPage = lazy(() => import('../modules/inventario/pages/MarcasPage'));
+const ConteosPage = lazy(() => import('../modules/inventario/pages/ConteosPage'));
+const ConteoPage = lazy(() => import('../modules/inventario/pages/ConteoPage'));
 const ComprasPage = lazy(() => import('../modules/compras/pages/ComprasPage'));
 const NuevaCompraPage = lazy(() => import('../modules/compras/pages/NuevaCompraPage'));
 const CompraDetallePage = lazy(() => import('../modules/compras/pages/CompraDetallePage'));
@@ -49,6 +53,26 @@ const ClienteDetallePage = lazy(() => import('../modules/ventas/pages/ClienteDet
 const PosPage = lazy(() => import('../modules/ventas/pages/PosPage'));
 const VentasPage = lazy(() => import('../modules/ventas/pages/VentasPage'));
 const VentaDetallePage = lazy(() => import('../modules/ventas/pages/VentaDetallePage'));
+const CarteraPage = lazy(() => import('../modules/cartera/pages/CarteraPage'));
+const EstadoCuentaPage = lazy(() => import('../modules/cartera/pages/EstadoCuentaPage'));
+const CuentaCobrarPage = lazy(() => import('../modules/cartera/pages/CuentaCobrarPage'));
+const RecibosPage = lazy(() => import('../modules/cartera/pages/RecibosPage'));
+const FinancierasPage = lazy(() => import('../modules/financieras/pages/FinancierasPage'));
+const CobrosFinancierasPage = lazy(() => import('../modules/financieras/pages/CobrosFinancierasPage'));
+const PedidosPage = lazy(() => import('../modules/pedidos/pages/PedidosPage'));
+const NuevoPedidoPage = lazy(() => import('../modules/pedidos/pages/NuevoPedidoPage'));
+const CobrarPedidosPage = lazy(() => import('../modules/pedidos/pages/CobrarPedidosPage'));
+const GastosPage = lazy(() => import('../modules/gastos/pages/GastosPage'));
+const GastoDetallePage = lazy(() => import('../modules/gastos/pages/GastoDetallePage'));
+const CategoriasGastoPage = lazy(() => import('../modules/gastos/pages/CategoriasGastoPage'));
+const InformesPage = lazy(() => import('../modules/informes/pages/InformesPage'));
+const InformePage = lazy(() => import('../modules/informes/pages/InformePage'));
+const TableroPage = lazy(() => import('../modules/plataforma/pages/TableroPage'));
+const EmpresasPage = lazy(() => import('../modules/plataforma/pages/EmpresasPage'));
+const EmpresaDetallePage = lazy(() => import('../modules/plataforma/pages/EmpresaDetallePage'));
+const SoportePage = lazy(() => import('../modules/plataforma/pages/SoportePage'));
+const ServidorPage = lazy(() => import('../modules/plataforma/pages/ServidorPage'));
+const PlanesPage = lazy(() => import('../modules/plataforma/pages/PlanesPage'));
 
 // El catálogo de componentes no existe en producción: Vite elimina este import al compilar
 const ComponentesPage = import.meta.env.DEV
@@ -73,6 +97,10 @@ const rutasPanel = [
           { path: 'nuevo', element: <PermissionRoute permiso={PERMISOS.ROLES_CREAR}><RolFormPage /></PermissionRoute> },
           { path: ':id', element: <RolFormPage /> }
         ]
+      },
+      {
+        path: 'auditoria',
+        element: <PermissionRoute permiso={PERMISOS.AUDITORIA_VER}><AuditoriaPage /></PermissionRoute>
       }
     ]
   },
@@ -92,6 +120,14 @@ const rutasPanel = [
       { path: 'movimientos', element: <PermissionRoute permiso={PERMISOS.MOVIMIENTOS_VER}><MovimientosPage /></PermissionRoute> },
       { path: 'etiquetas', element: <PermissionRoute permiso={PERMISOS.ETIQUETAS_IMPRIMIR}><EtiquetasPage /></PermissionRoute> },
       { path: 'importar', element: <PermissionRoute permiso={PERMISOS.PRODUCTOS_IMPORTAR}><ImportarPage /></PermissionRoute> },
+      {
+        path: 'conteos',
+        element: <PermissionRoute permiso={[PERMISOS.CONTEOS_CONTAR, PERMISOS.CONTEOS_APLICAR]} />,
+        children: [
+          { index: true, element: <ConteosPage /> },
+          { path: ':id', element: <ConteoPage /> }
+        ]
+      },
       { path: 'categorias', element: <PermissionRoute permiso={[PERMISOS.PRODUCTOS_VER, PERMISOS.CATEGORIAS_GESTIONAR]}><CategoriasPage /></PermissionRoute> },
       { path: 'marcas', element: <PermissionRoute permiso={[PERMISOS.PRODUCTOS_VER, PERMISOS.MARCAS_GESTIONAR]}><MarcasPage /></PermissionRoute> }
     ]
@@ -146,10 +182,63 @@ const rutasPanel = [
     ]
   },
   {
+    path: 'cartera',
+    element: <PermissionRoute permiso={PERMISOS.CARTERA_VER} />,
+    children: [
+      { index: true, element: <CarteraPage /> },
+      { path: 'recibos', element: <RecibosPage /> },
+      { path: 'clientes/:id', element: <EstadoCuentaPage /> },
+      { path: 'cuentas/:id', element: <CuentaCobrarPage /> }
+    ]
+  },
+  {
+    path: 'pedidos',
+    children: [
+      { index: true, element: <PermissionRoute permiso={[PERMISOS.PEDIDOS_CREAR, PERMISOS.PEDIDOS_COBRAR, PERMISOS.PEDIDOS_VER_TODOS]}><PedidosPage /></PermissionRoute> },
+      { path: 'nuevo', element: <PermissionRoute permiso={PERMISOS.PEDIDOS_CREAR}><NuevoPedidoPage /></PermissionRoute> },
+      { path: 'cobrar', element: <PermissionRoute permiso={PERMISOS.PEDIDOS_COBRAR}><CobrarPedidosPage /></PermissionRoute> }
+    ]
+  },
+  {
+    path: 'financieras',
+    children: [
+      { index: true, element: <PermissionRoute permiso={[PERMISOS.FINANCIERAS_VER, PERMISOS.FINANCIERAS_GESTIONAR]}><FinancierasPage /></PermissionRoute> },
+      { path: 'cobros', element: <PermissionRoute permiso={[PERMISOS.FINANCIERAS_VER, PERMISOS.FINANCIERAS_COBROS]}><CobrosFinancierasPage /></PermissionRoute> }
+    ]
+  },
+  {
+    path: 'gastos',
+    element: <PermissionRoute permiso={PERMISOS.GASTOS_VER} />,
+    children: [
+      { index: true, element: <GastosPage /> },
+      { path: 'categorias', element: <CategoriasGastoPage /> },
+      { path: ':id', element: <GastoDetallePage /> }
+    ]
+  },
+  {
+    path: 'informes',
+    element: <PermissionRoute permiso={PERMISOS_INFORMES} />,
+    children: [
+      { index: true, element: <InformesPage /> },
+      { path: ':tipo', element: <InformePage /> }
+    ]
+  },
+  {
     path: 'configuracion',
     element: <PermissionRoute permiso={PERMISOS.CONFIGURACION_VER}><ConfiguracionPage /></PermissionRoute>
   },
   ...(ComponentesPage ? [{ path: 'dev/componentes', element: <ComponentesPage /> }] : []),
+  { path: '*', element: <NoEncontradoPage /> }
+];
+
+// Panel de Nexoon: solo el superadmin (ProtectedRoute lo manda aquí y saca a los demás)
+const rutasPlataforma = [
+  { index: true, element: <TableroPage /> },
+  { path: 'empresas', element: <EmpresasPage /> },
+  { path: 'empresas/:uuid', element: <EmpresaDetallePage /> },
+  { path: 'servidor', element: <ServidorPage /> },
+  { path: 'planes', element: <PlanesPage /> },
+  { path: 'soporte', element: <SoportePage /> },
   { path: '*', element: <NoEncontradoPage /> }
 ];
 
@@ -163,10 +252,17 @@ export const router = createBrowserRouter([
   },
   {
     element: <ProtectedRoute />,
-    children: [{
-      path: '/',
-      element: <DashboardLayout />,
-      children: rutasPanel
-    }]
+    children: [
+      {
+        path: '/plataforma',
+        element: <PlataformaLayout />,
+        children: rutasPlataforma
+      },
+      {
+        path: '/',
+        element: <DashboardLayout />,
+        children: rutasPanel
+      }
+    ]
   }
 ]);

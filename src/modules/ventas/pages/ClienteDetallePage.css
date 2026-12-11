@@ -72,3 +72,15 @@
     grid-column: auto;
   }
 }
+
+/* Cuenta abierta: número (venta o deuda) y, si es deuda manual, su concepto */
+.cliente-detalle__cuenta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cliente-detalle__cuenta small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,48 @@
+# ── NexRide · frontend en Netlify ────────────────────────────────────────────
+# El backend vive en el VPS de Nexoon (Docker + Caddy): https://nexride-api.nexoondev.io
+# Netlify hace de proxy para /api y /uploads: el navegador ve un solo sitio, así la cookie de
+# sesión (SameSite=Strict, ruta /api/v1/auth) y las imágenes funcionan sin cambiar código.
+# No se define VITE_API_URL: la app usa /api/v1 por defecto (src/api/axiosClient.js).
+# Va en la raíz del repositorio del frontend.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# API → backend en el VPS
+[[redirects]]
+  from = "/api/*"
+  to = "https://nexride-api.nexoondev.io/api/:splat"
+  status = 200
+  force = true
+
+# Imágenes subidas (logos y productos) → backend en el VPS
+[[redirects]]
+  from = "/uploads/*"
+  to = "https://nexride-api.nexoondev.io/uploads/:splat"
+  status = 200
+  force = true
+
+# React Router: cualquier otra ruta carga la app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Seguridad básica
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+
+# Archivos con hash en el nombre: caché de un año
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

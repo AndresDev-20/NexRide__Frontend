@@ -1,0 +1,106 @@
+/* Financieras. Base: móvil */
+.financieras-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.financieras-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.financieras-page__resumen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Las tarjetas llevan a los cobros */
+.financieras-page__tarjeta {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.financieras-page__tarjeta:hover {
+  transform: translateY(-2px);
+}
+
+.financieras-page__tarjeta:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.financieras-page__tarjeta .stat-card {
+  height: 100%;
+}
+
+.financieras-page__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.financieras-page__nombre {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: left;
+}
+
+.financieras-page__nombre small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.financieras-page__deuda {
+  color: var(--color-warning);
+}
+
+.financieras-page__muted {
+  color: var(--color-text-subtle);
+}
+
+.financieras-page__acciones {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .financieras-page__resumen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .financieras-page__filtros {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .financieras-page__filtros .search-bar {
+    flex: 1;
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .financieras-page__resumen {
+    gap: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .financieras-page__tarjeta {
+    transition: none;
+  }
+}

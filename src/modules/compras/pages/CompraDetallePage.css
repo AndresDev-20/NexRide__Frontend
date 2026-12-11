@@ -134,6 +134,19 @@
   font-size: var(--text-sm);
 }
 
+/* Cantidad: en cajas si se hizo por caja, con las unidades debajo */
+.compra-detalle__cantidad {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.compra-detalle__cantidad small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
 @media (min-width: 768px) {
   .compra-detalle__datos {
     grid-template-columns: repeat(4, 1fr);

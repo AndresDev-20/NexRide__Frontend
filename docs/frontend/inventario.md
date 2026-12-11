@@ -14,6 +14,7 @@ Todo consume la API de la Fase 3A (ver `Backend/docs/backend/inventario.md`).
 | `/inventario/movimientos` | `MovimientosPage` | `inventario.movimientos.ver` |
 | `/inventario/etiquetas` | `EtiquetasPage` | `inventario.etiquetas.imprimir` |
 | `/inventario/importar` | `ImportarPage` | `inventario.productos.importar` |
+| `/inventario/conteos` y `/inventario/conteos/:id` | `ConteosPage`, `ConteoPage` | `inventario.conteos.contar` o `.aplicar` (ver `conteos.md`) |
 | `/inventario/categorias` | `CategoriasPage` | `inventario.productos.ver` o `inventario.categorias.gestionar` |
 | `/inventario/marcas` | `MarcasPage` | `inventario.productos.ver` o `inventario.marcas.gestionar` |
 
@@ -34,11 +35,22 @@ Sin `inventario.productos.ver_costos` el backend no manda costos ni márgenes, y
 - **Marca:** se puede crear una marca sin salir del formulario (queda seleccionada).
 - **Precios:** el margen se calcula en vivo; si el precio es menor que el costo sale una alerta. "Calcular precio" propone un precio para el margen deseado, redondeado a la centena.
 - **Inventario:** al crear se pide el stock inicial y su costo (queda como movimiento `inicial`). Al editar el stock **no se toca**: se cambia con "Ajustar stock".
+- **Cajas y paquetes** (paso Precios). Arriba dice "¿Cómo lo compras al proveedor?", con dos opciones: **Por unidad** o **En caja o paquete**.
+  - **En caja** abre `PresentacionesEditor`. Cada caja lleva: "Viene en" (Caja, Paquete…), cuántas unidades trae, su precio de venta y su código de barras (opcional). Se pueden agregar hasta 5.
+  - Cada caja muestra en vivo cuánto cuesta, el margen y la ganancia.
+  - Al crear se pide el **costo de la caja**, y la pantalla muestra "$ 500 por unidad".
+  - **"También se vende suelto"**: si se apaga, no se pide el precio por unidad (se calcula del de la caja) y en el punto de venta solo sale la caja.
+  - **Stock inicial** (al crear): "Cajas completas" + "Unidades sueltas", y se ve el total en unidades.
+  - Lo que se guarda siempre va en unidades (ver `docs/backend/inventario.md`).
 - **Imagen:** al crear se guarda después del producto; al editar se sube al instante.
 - **Compatibilidades:** marca, modelo, cilindraje y rango de años, con sugerencias de lo ya registrado.
 
 ### Detalle (`/inventario/productos/:id`)
 Imagen, código de barras, precios, margen, stock con su estado, motos compatibles, gráfica de stock (recharts) y kardex.
+Si viene en caja:
+- El stock dice también "2 cajas + 5 sueltas".
+- La tarjeta **Cajas y paquetes** muestra cada caja con su código, su precio, lo que sale cada unidad y su margen. Indica si también se vende suelto.
+- En el listado, la columna de stock trae el mismo desglose.
 Botones (según permisos): Editar, Ajustar stock, Etiquetas, Activar/Desactivar y Eliminar (solo con stock 0).
 
 **Ajustar stock** (`AjusteStockModal`): entrada o salida, cantidad, costo (solo entradas) y motivo con chips rápidos.
@@ -52,11 +64,12 @@ Kardex general con filtros por tipo, producto y fechas.
 - Copias por producto, tamaño (50×25 o 60×40 mm) y qué mostrar (nombre, referencia, precio).
 - **Imprimir** usa `window.print()`: con `@media print` solo sale la hoja de etiquetas.
 - Códigos internos (prefijo `20`) salen en EAN-13; los demás en CODE128.
+- **Cajas:** si el producto tiene una caja con código propio, aparece el botón "Etiqueta de la caja x 20". Esa etiqueta lleva el código y el precio de la caja. Escanear el código de una caja agrega la etiqueta de la caja.
 
 ### Importar (`/inventario/importar`)
-1. Descargar la plantilla (columnas, ejemplo e instrucciones).
+1. Descargar la plantilla: instrucciones, la hoja Productos vacía, una hoja de ejemplos y listas desplegables.
 2. Subir el Excel (`FileDrop`, solo `.xlsx`, máx. 5 MB).
-3. Resultado: creados, actualizados, categorías y marcas nuevas.
+3. Resultado: creados, actualizados, categorías y marcas nuevas. Si NexRide asignó referencias (`NR-…`) a productos que venían sin ella, lo dice. La espera máxima es de 5 minutos (5.000 productos ≈ 40 s).
    Si alguna fila tiene error **no se importa nada** y se muestra la tabla "Dónde / Qué corregir".
 
 ### Categorías y marcas
@@ -84,6 +97,10 @@ Kardex general con filtros por tipo, producto y fechas.
 | `components/CompatibilidadesEditor` y `FilaCompatibilidad` | Lista editable de motos |
 | `components/EtiquetaProducto` | Una etiqueta con tamaño en mm |
 
+## Cajas: archivos
+- `utils/presentaciones.js`: `etiquetaPresentacion` ("Caja x 20"), `desgloseStock` ("2 cajas + 5 sueltas"), `presentacionDetalle` y `cantidadDetalle` (para los detalles de venta y compra), `plural` y `margenDe`.
+- `components/PresentacionesEditor/`: el editor de cajas del formulario (`useFieldArray`).
+
 ## Componentes compartidos nuevos
 Ver la tabla en `fundamentos.md`: `Stepper`, `Autocomplete`, `CodigoBarras`, `LectorCodigo`, `FileDrop` y `SegmentedControl`.
 
@@ -93,5 +110,5 @@ Ver la tabla en `fundamentos.md`: `Stepper`, `Autocomplete`, `CodigoBarras`, `Le
 3. En el detalle: **Ajustar stock** con una entrada con costo distinto y revisa el nuevo costo promedio y el kardex.
 4. Busca `nombre moto año` en la lista (por ejemplo `pastillas nkd 2020`).
 5. **Etiquetas:** agrega el producto, cambia copias y tamaño, e imprime (vista previa del navegador).
-6. **Importar:** descarga la plantilla, súbela sin cambios (crea el producto de ejemplo) y luego sube un archivo dañado.
+6. **Importar:** descarga la plantilla y súbela vacía (dice que no hay productos). Copia filas de la hoja Ejemplos a la hoja Productos y súbela. Luego sube un archivo dañado.
 7. Entra como vendedor: no ve costos ni botones de edición, y Movimientos da 403.

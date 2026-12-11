@@ -1,0 +1,67 @@
+.informe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.informe .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.informe__filtros .card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.informe__rango {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.informe__cargando,
+.informe__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Mientras llega el informe con los filtros nuevos, el anterior se atenúa */
+.informe__contenido {
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.informe__contenido--actualizando {
+  opacity: 0.55;
+}
+
+.informe__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.informe__donas {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .informe__resumen {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .informe__donas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .informe__donas--una {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .informe__resumen {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

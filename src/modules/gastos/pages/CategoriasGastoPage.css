@@ -1,0 +1,20 @@
+.categorias-gasto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.categorias-gasto .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.categorias-gasto__nombre {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.categorias-gasto__nombre small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

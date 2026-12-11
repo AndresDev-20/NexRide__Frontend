@@ -3,13 +3,15 @@ import Icon from '../../components/Icon/Icon';
 import Avatar from '../../components/Avatar/Avatar';
 import Dropdown from '../../components/Dropdown/Dropdown';
 import ThemeToggle from '../../components/ThemeToggle/ThemeToggle';
+import CampanaAlertas from '../../modules/alertas/components/CampanaAlertas/CampanaAlertas';
+import SelectorEmpresa from './SelectorEmpresa';
 import { useAuth } from '../../hooks/useAuth';
 import { useToast } from '../../hooks/useToast';
 import './Topbar.css';
 
 /**
- * Barra superior: botón de menú (móvil), título de la página, cambio de tema
- * y el menú del usuario (Mi perfil, Cerrar sesión).
+ * Barra superior: botón de menú (móvil), título de la página, selector de empresa (si tiene
+ * varias), campana de alertas, cambio de tema y el menú del usuario (Mi perfil, Cerrar sesión).
  */
 function Topbar({ titulo, onAbrirMenu, mostrarBotonMenu }) {
   const { usuario, cerrarSesion } = useAuth();
@@ -33,6 +35,8 @@ function Topbar({ titulo, onAbrirMenu, mostrarBotonMenu }) {
       </div>
 
       <div className="topbar__end">
+        <SelectorEmpresa />
+        <CampanaAlertas />
         <ThemeToggle />
         <Dropdown
           disparador={(props) => (
@@ -40,7 +44,7 @@ function Topbar({ titulo, onAbrirMenu, mostrarBotonMenu }) {
               <Avatar nombre={usuario?.nombre} />
               <span className="topbar__user-text">
                 <span className="topbar__user-name">{usuario?.nombre}</span>
-                <span className="topbar__user-role">{usuario?.rol.nombre}</span>
+                <span className="topbar__user-role">{usuario?.rol?.nombre}</span>
               </span>
               <Icon nombre="chevron-down" tamano={16} className="topbar__chevron" />
             </button>

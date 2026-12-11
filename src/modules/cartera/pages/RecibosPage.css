@@ -1,0 +1,37 @@
+.recibos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.recibos .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.recibos__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.recibos__fechas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .recibos__filtros {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .recibos__filtros .search-bar {
+    flex: 1 1 16rem;
+  }
+
+  .recibos__fechas {
+    grid-template-columns: repeat(2, 10rem);
+  }
+}

@@ -1,0 +1,47 @@
+/* Dona de ventas por categoría o medio de pago. Base: móvil */
+.dona-ventas {
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.45s backwards;
+}
+
+.dona-ventas__vistas {
+  margin-bottom: var(--space-4);
+}
+
+.dona-ventas__contenido {
+  display: grid;
+  place-items: center stretch;
+  min-height: 14rem;
+}
+
+/* La dona gira un poco al aparecer */
+.dona-ventas .grafica-dona__grafica {
+  animation: dona-entrar 0.9s var(--ease-spring) backwards;
+}
+
+@keyframes dona-entrar {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.85); }
+  to { opacity: 1; transform: rotate(0) scale(1); }
+}
+
+/* Tablet en adelante: dona y leyenda lado a lado si hay espacio */
+@media (min-width: 768px) {
+  .dona-ventas .grafica-dona {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+  }
+}
+
+/* Laptop: la tarjeta va angosta junto a la gráfica grande; dona arriba, leyenda abajo */
+@media (min-width: 1024px) {
+  .dona-ventas .grafica-dona {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dona-ventas,
+  .dona-ventas .grafica-dona__grafica {
+    animation: none;
+  }
+}

@@ -10,8 +10,10 @@ import './LectorCodigo.css';
  * - `onCodigo` devuelve una promesa: si falla, el campo tiembla y muestra el mensaje.
  * - Al terminar bien se limpia y queda listo para el siguiente escaneo.
  * - `tamano="lg"` para el punto de venta.
+ * - `accionError({ codigo, error, limpiar })`: algo para mostrar junto al error (por ejemplo,
+ *   "Crear producto" cuando el código no existe). `limpiar()` deja el campo listo otra vez.
  */
-function LectorCodigo({ onCodigo, placeholder = 'Escanea o escribe el código y presiona Enter', tamano = 'md', autoFocus = false, className }) {
+function LectorCodigo({ onCodigo, accionError, placeholder = 'Escanea o escribe el código y presiona Enter', tamano = 'md', autoFocus = false, className }) {
   const campo = useRef(null);
   const [valor, setValor] = useState('');
   const [estado, setEstado] = useState({ tipo: 'idle', mensaje: '' });
@@ -25,7 +27,7 @@ function LectorCodigo({ onCodigo, placeholder = 'Escanea o escribe el código y 
       setValor('');
       setEstado({ tipo: 'ok', mensaje: '' });
     } catch (error) {
-      setEstado({ tipo: 'error', mensaje: error.message || 'No se encontró el código' });
+      setEstado({ tipo: 'error', mensaje: error.message || 'No se encontró el código', codigo, error });
       campo.current?.select();
     }
   };
@@ -58,7 +60,19 @@ function LectorCodigo({ onCodigo, placeholder = 'Escanea o escribe el código y 
         />
         <span className="lector-codigo__pulse" aria-hidden="true" />
       </div>
-      {estado.tipo === 'error' && <p className="lector-codigo__error" role="alert">{estado.mensaje}</p>}
+      {estado.tipo === 'error' && (
+        <p className="lector-codigo__error" role="alert">
+          <span>{estado.mensaje}</span>
+          {accionError?.({
+            codigo: estado.codigo,
+            error: estado.error,
+            limpiar: () => {
+              setValor('');
+              setEstado({ tipo: 'idle', mensaje: '' });
+            }
+          })}
+        </p>
+      )}
     </div>
   );
 }

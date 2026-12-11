@@ -1,0 +1,268 @@
+.conteo-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.conteo-page__cargando {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.conteo-page__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.conteo-page__info > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.conteo-page__nota {
+  margin: 0;
+  padding: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+.conteo-page__alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  font-size: var(--text-sm);
+  animation: slide-up var(--duration-base) var(--ease-out);
+}
+
+.conteo-page__alerta svg {
+  flex-shrink: 0;
+  color: var(--color-warning);
+}
+
+.conteo-page__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Panel para contar: lector, modo, tarjeta de cantidad y Excel */
+.conteo-page__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+.conteo-page__ayuda {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.conteo-page__ultimo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-lg);
+  background: var(--color-success-soft);
+  animation: slide-down var(--duration-base) var(--ease-out);
+}
+
+.conteo-page__ultimo-icono {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background: var(--color-success);
+  color: var(--color-text-inverse);
+  animation: bounce-in var(--duration-slow) var(--ease-spring);
+}
+
+.conteo-page__ultimo-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.conteo-page__ultimo-texto small {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.conteo-page__papel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.conteo-page__papel-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Lista de productos del conteo */
+.conteo-page__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.conteo-page__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.conteo-page__producto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.conteo-page__producto small {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.conteo-page__nada {
+  color: var(--color-text-subtle);
+}
+
+.conteo-page__acciones-fila {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Aplicar y cancelar: al final, fijos abajo en móvil para tenerlos siempre a mano */
+.conteo-page__cierre {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+}
+
+.conteo-page__confirmar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.conteo-page__confirmar li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.conteo-page__advertencia {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .conteo-page__filtros {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .conteo-page__buscador {
+    flex: 0 1 20rem;
+  }
+
+  .conteo-page__papel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .conteo-page__cierre {
+    position: static;
+    justify-content: flex-end;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}
+
+/* Laptop: panel de contar a la izquierda (fijo al hacer scroll) y la lista a la derecha */
+@media (min-width: 1024px) {
+  .conteo-page__cuerpo--contando {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .conteo-page__cuerpo--contando .conteo-page__panel {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-4));
+  }
+
+  .conteo-page__papel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .conteo-page__filtros {
+    flex-wrap: wrap;
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .conteo-page__cuerpo--contando {
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conteo-page__alerta,
+  .conteo-page__ultimo,
+  .conteo-page__ultimo-icono {
+    animation: none;
+  }
+}

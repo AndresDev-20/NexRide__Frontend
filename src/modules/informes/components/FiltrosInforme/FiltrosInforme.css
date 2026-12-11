@@ -1,0 +1,26 @@
+.filtros-informe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.filtros-informe__campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .filtros-informe__campos {
+    grid-template-columns: repeat(4, minmax(0, 12rem));
+  }
+}
+
+@media (min-width: 1024px) {
+  .filtros-informe {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}

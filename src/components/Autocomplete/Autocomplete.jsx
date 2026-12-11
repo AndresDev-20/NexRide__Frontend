@@ -18,6 +18,8 @@ import './Autocomplete.css';
  *   />
  * Teclado: flechas para moverse, Enter para elegir, Esc para cerrar.
  * Con `minimo` caracteres o más empieza a buscar (por defecto 1).
+ * `renderVacio(texto, cerrar)`: lo que se muestra si no hay resultados (por ejemplo, un botón
+ * "Crear «texto»"). Sin él dice "Sin resultados".
  */
 function Autocomplete({
   etiqueta,
@@ -30,6 +32,7 @@ function Autocomplete({
   renderOpcion,
   claveOpcion = (opcion, i) => i,
   onSeleccionar,
+  renderVacio,
   placeholder,
   icono = 'search',
   minimo = 1,
@@ -123,7 +126,9 @@ function Autocomplete({
         {mostrar && !cargando && (
           <ul id={`${id}-lista`} role="listbox" className="autocomplete__list">
             {opciones.length === 0 ? (
-              <li className="autocomplete__empty">Sin resultados</li>
+              <li className="autocomplete__empty">
+                {renderVacio ? renderVacio(valor.trim(), () => setAbierto(false)) : 'Sin resultados'}
+              </li>
             ) : opciones.map((opcion, i) => (
               <li
                 key={claveOpcion(opcion, i)}

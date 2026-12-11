@@ -10,7 +10,7 @@ const ICONOS = {
 };
 
 // Una notificación. Se crea con useToast(); este componente solo la dibuja.
-function Toast({ tipo, titulo, mensaje, duracion, saliendo, onClose }) {
+function Toast({ tipo, titulo, mensaje, duracion, accion, saliendo, onClose }) {
   return (
     <div
       className={cx('toast', `toast--${tipo}`, saliendo && 'toast--leaving')}
@@ -20,6 +20,18 @@ function Toast({ tipo, titulo, mensaje, duracion, saliendo, onClose }) {
       <div className="toast__content">
         {titulo && <p className="toast__title">{titulo}</p>}
         <p className="toast__message">{mensaje}</p>
+        {accion && (
+          <button
+            type="button"
+            className="toast__accion"
+            onClick={() => {
+              accion.onClick();
+              onClose();
+            }}
+          >
+            {accion.texto}
+          </button>
+        )}
       </div>
       <button type="button" className="toast__close" onClick={onClose} aria-label="Cerrar notificación">
         <Icon nombre="close" tamano={16} />

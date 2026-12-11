@@ -1,5 +1,7 @@
-/* Cada línea entra deslizando desde abajo */
+/* Cada línea entra deslizando desde abajo. Es un contenedor: los campos se acomodan al ancho
+   de la tarjeta (en laptop la columna de líneas es angosta por el resumen de al lado) */
 .linea-compra {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -15,6 +17,12 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.linea-compra__botones {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
 }
 
 .linea-compra__producto {
@@ -37,7 +45,7 @@
   color: var(--color-success);
 }
 
-/* Campos: 2 columnas en móvil, 4 desde tablet */
+/* Campos: 2 columnas; 4 cuando la tarjeta es ancha */
 .linea-compra__campos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -129,7 +137,8 @@
   border-color: var(--color-warning);
 }
 
-@media (min-width: 768px) {
+/* Tarjeta ancha (no depende de la pantalla sino del espacio que tiene la línea) */
+@container (min-width: 40rem) {
   .linea-compra__campos {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -143,4 +152,14 @@
   .linea-compra__alerta {
     grid-column: 1 / -1;
   }
+}
+
+/* Producto que viene en caja: llegó por unidad o por caja */
+.linea-compra__como {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }

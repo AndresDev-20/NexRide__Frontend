@@ -10,9 +10,10 @@ import './GraficaArea.css';
  *     series={[{ clave: 'hoy', nombre: 'Hoy' }, { clave: 'ayer', nombre: 'Ayer', tipo: 'linea', punteada: true }]} />
  * - `series`: { clave, nombre, color?, tipo: 'area' | 'linea', punteada? }
  * - `formatoValor` para el tooltip (por defecto pesos) y `formatoEjeY` para el eje (pesos cortos).
+ * - `formatoEtiqueta` para el título del tooltip (por defecto, el mismo del eje X).
  * Los valores null no se dibujan (por ejemplo, las horas que aún no llegan).
  */
-function GraficaArea({ datos, series, ejeX, formatoEjeX, formatoValor = formatoMoneda, formatoEjeY = pesosCortos, alto = 260, leyenda = true, etiqueta }) {
+function GraficaArea({ datos, series, ejeX, formatoEjeX, formatoEtiqueta, formatoValor = formatoMoneda, formatoEjeY = pesosCortos, alto = 260, leyenda = true, etiqueta }) {
   const id = useId().replace(/:/g, '');
   const animar = !sinAnimacion();
 
@@ -31,7 +32,7 @@ function GraficaArea({ datos, series, ejeX, formatoEjeX, formatoValor = formatoM
           <CartesianGrid stroke="var(--color-border)" strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey={ejeX} tickFormatter={formatoEjeX} {...EJE} minTickGap={16} />
           <YAxis tickFormatter={formatoEjeY} {...EJE} width={52} allowDecimals={false} />
-          <Tooltip {...ESTILO_TOOLTIP} labelFormatter={formatoEjeX} formatter={(valor, nombre) => [formatoValor(valor), nombre]} />
+          <Tooltip {...ESTILO_TOOLTIP} labelFormatter={formatoEtiqueta ?? formatoEjeX} formatter={(valor, nombre) => [formatoValor(valor), nombre]} />
           {leyenda && series.length > 1 && <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 12, color: 'var(--color-text-muted)' }} />}
           {series.map((s, i) => (s.tipo === 'linea' ? (
             <Line

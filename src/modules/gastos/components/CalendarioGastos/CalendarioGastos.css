@@ -1,0 +1,216 @@
+.calendario-gastos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.calendario-gastos__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.calendario-gastos__mes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.calendario-gastos__mes h3 {
+  min-width: 10rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.calendario-gastos__total {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.calendario-gastos__total strong {
+  color: var(--color-text);
+}
+
+.calendario-gastos__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.calendario-gastos__leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.calendario-gastos__punto {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+}
+
+/* Colores por estado: mismos tonos para el punto de la leyenda y para el gasto */
+.calendario-gastos__punto--vencido { background: var(--color-danger); }
+.calendario-gastos__punto--pronto { background: var(--color-warning); }
+.calendario-gastos__punto--pendiente { background: var(--color-primary); }
+.calendario-gastos__punto--pagado { background: var(--color-success); }
+
+/* Móvil: lista por día; la cuadrícula aparece desde tablet */
+.calendario-gastos__grilla {
+  display: none;
+}
+
+.calendario-gastos__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.calendario-gastos__grupo h4 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-muted);
+}
+
+.calendario-gastos__grupo--hoy h4 {
+  color: var(--color-accent);
+}
+
+.calendario-gastos__chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.calendario-gastos__chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  font-size: var(--text-sm);
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.calendario-gastos__chip:hover {
+  transform: translateX(2px);
+}
+
+.calendario-gastos__chip--vencido {
+  border-left-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.calendario-gastos__chip--pronto {
+  border-left-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.calendario-gastos__chip--pagado {
+  border-left-color: var(--color-success);
+  background: var(--color-success-soft);
+  color: var(--color-text-muted);
+}
+
+.calendario-gastos__chip-texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calendario-gastos__chip-monto {
+  flex-shrink: 0;
+  font-weight: var(--font-semibold);
+}
+
+.calendario-gastos__mas {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .calendario-gastos__lista {
+    display: none;
+  }
+
+  .calendario-gastos__grilla {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-border);
+  }
+
+  .calendario-gastos__dia-semana {
+    padding: var(--space-2);
+    background: var(--color-surface-sunken);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* Los días entran en cascada al cambiar de mes */
+  .calendario-gastos__celda {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-height: 6.5rem;
+    min-width: 0;
+    padding: var(--space-1);
+    background: var(--color-surface);
+    animation: fade-in var(--duration-base) var(--ease-out) both;
+    animation-delay: calc(min(var(--i), 34) * 8ms);
+  }
+
+  .calendario-gastos__celda--fuera {
+    background: var(--color-surface-sunken);
+  }
+
+  .calendario-gastos__celda--fuera .calendario-gastos__numero {
+    color: var(--color-text-subtle);
+  }
+
+  .calendario-gastos__numero {
+    align-self: flex-end;
+    padding: 0 var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    color: var(--color-text-muted);
+  }
+
+  .calendario-gastos__celda--hoy .calendario-gastos__numero {
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    color: var(--color-text-inverse);
+  }
+
+  /* En la cuadrícula el gasto va compacto: descripción arriba, monto abajo */
+  .calendario-gastos__celda .calendario-gastos__chip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 2px var(--space-1);
+    font-size: var(--text-xs);
+  }
+
+  .calendario-gastos__celda .calendario-gastos__chip-texto {
+    max-width: 100%;
+  }
+}

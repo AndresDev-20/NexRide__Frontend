@@ -1,0 +1,41 @@
+/* Base: móvil (< 768px) */
+.aviso-plan {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  animation: fade-in var(--duration-base) var(--ease-out);
+}
+
+.aviso-plan .icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.aviso-plan--cerca {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+}
+
+.aviso-plan--lleno {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-text);
+}
+
+.aviso-plan--lleno .icon {
+  color: var(--color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso-plan {
+    animation: none;
+  }
+}

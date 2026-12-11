@@ -1,0 +1,125 @@
+.conteo-captura {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-glow);
+  animation: scale-in var(--duration-base) var(--ease-spring);
+}
+
+.conteo-captura__cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.conteo-captura__producto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.conteo-captura__nombre {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
+}
+
+.conteo-captura__detalle {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.conteo-captura__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.conteo-captura__aviso {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-warning-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.conteo-captura__pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.conteo-captura__etiqueta,
+.conteo-captura__unidad {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.conteo-captura__valor {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-bold);
+  text-align: center;
+}
+
+.conteo-captura__valor:focus {
+  outline: none;
+}
+
+.conteo-captura__acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .conteo-captura__acciones {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .conteo-captura__guardar {
+    min-width: 10rem;
+  }
+}
+
+/* Producto de otra categoría o ubicación: solo informa, se puede contar */
+.conteo-captura__nota {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-info-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conteo-captura {
+    animation: none;
+  }
+}

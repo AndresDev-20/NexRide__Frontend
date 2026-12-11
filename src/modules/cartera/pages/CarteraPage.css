@@ -1,0 +1,143 @@
+.cartera {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cartera .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.cartera__resumen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Las tarjetas filtran: la activa se resalta con el borde */
+.cartera__tarjeta {
+  display: block;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.cartera__tarjeta:hover {
+  transform: translateY(-2px);
+}
+
+.cartera__tarjeta .stat-card {
+  height: 100%;
+}
+
+.cartera__tarjeta--activa .stat-card {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.cartera__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cartera__filtro-edad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  animation: slide-down var(--duration-fast) var(--ease-out);
+}
+
+.cartera__filtro-edad strong {
+  color: var(--color-text);
+}
+
+.cartera__nombre {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.cartera__nombre small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cartera__vencido {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  color: var(--color-danger);
+}
+
+.cartera__saldo {
+  font-size: var(--text-base);
+}
+
+.cartera__vence {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.cartera__vence small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cartera__saldo-venta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.cartera__saldo-venta small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cartera__nombre strong {
+  white-space: nowrap;
+}
+
+.cartera__progreso {
+  display: block;
+  min-width: 6rem;
+}
+
+@media (min-width: 768px) {
+  .cartera__resumen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cartera__filtros {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cartera__filtros .search-bar {
+    flex: 1 1 16rem;
+  }
+}
+
+/* Las 4 tarjetas en una fila solo caben con el menú abierto desde monitor */
+@media (min-width: 1440px) {
+  .cartera__resumen {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Concepto de una deuda manual, junto a su número */
+.cartera__concepto {
+  font-style: normal;
+  color: var(--color-text-subtle);
+}

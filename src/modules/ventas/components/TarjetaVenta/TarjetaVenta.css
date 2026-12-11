@@ -1,0 +1,89 @@
+/* Tarjeta del punto de venta, del pedido a caja y del cobro de pedidos. Base: móvil */
+.tarjeta-venta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  animation: slide-up var(--duration-slow) var(--ease-out) both;
+}
+
+.tarjeta-venta__cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tarjeta-venta__icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.tarjeta-venta__textos {
+  flex: 1;
+  min-width: 0;
+}
+
+.tarjeta-venta__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  line-height: 1.2;
+}
+
+.tarjeta-venta__descripcion {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Cuántos productos lleva */
+.tarjeta-venta__contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  color: var(--color-text-muted);
+}
+
+.tarjeta-venta__contador--lleno {
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  animation: bounce-in 0.35s var(--ease-spring);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .tarjeta-venta {
+    padding: var(--space-5);
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .tarjeta-venta {
+    padding: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-venta,
+  .tarjeta-venta__contador--lleno {
+    animation: none;
+  }
+}

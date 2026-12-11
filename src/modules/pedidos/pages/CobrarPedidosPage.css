@@ -1,0 +1,176 @@
+/* Cobrar pedidos (cajero). Base: móvil */
+.cobrar-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---------------------------------------------------------------- resumen */
+
+.cobrar-pedidos__resumen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cobrar-pedidos__dato {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  animation: slide-up var(--duration-base) var(--ease-out) backwards;
+}
+
+.cobrar-pedidos__dato:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.cobrar-pedidos__dato:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.cobrar-pedidos__dato > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cobrar-pedidos__dato small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cobrar-pedidos__dato strong {
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cobrar-pedidos__dato-icono {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-accent);
+}
+
+/* Hay pedidos esperando: el ícono late */
+.cobrar-pedidos__dato--alerta .cobrar-pedidos__dato-icono {
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-glow);
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+.cobrar-pedidos__dato--abierta strong {
+  color: var(--color-success);
+}
+
+.cobrar-pedidos__dato--abierta .cobrar-pedidos__dato-icono {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.cobrar-pedidos__dato--cerrada {
+  border-color: var(--color-warning);
+}
+
+.cobrar-pedidos__dato--cerrada strong {
+  color: var(--color-warning);
+}
+
+.cobrar-pedidos__dato--cerrada .cobrar-pedidos__dato-icono {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.cobrar-pedidos__abrir {
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- tarjetas */
+
+.cobrar-pedidos__grilla {
+  display: grid;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+.cobrar-pedidos__vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-10) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand-soft);
+  color: var(--color-text-muted);
+  text-align: center;
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}
+
+.cobrar-pedidos__vacio-icono {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  animation: bounce-in 0.6s var(--ease-spring);
+}
+
+.cobrar-pedidos__vacio-titulo {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+/* Tablet: resumen en tres y tarjetas en dos columnas */
+@media (min-width: 768px) {
+  .cobrar-pedidos__resumen {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cobrar-pedidos__grilla {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .cobrar-pedidos__grilla {
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .cobrar-pedidos__grilla {
+    gap: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cobrar-pedidos__dato,
+  .cobrar-pedidos__dato--alerta .cobrar-pedidos__dato-icono,
+  .cobrar-pedidos__vacio,
+  .cobrar-pedidos__vacio-icono {
+    animation: none;
+  }
+}

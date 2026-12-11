@@ -10,13 +10,18 @@ import Table from '../../../components/Table/Table';
 import Skeleton from '../../../components/Skeleton/Skeleton';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import ClienteModal from '../components/ClienteModal/ClienteModal';
+import FlujoAbono from '../../cartera/components/FlujoAbono/FlujoAbono';
 import SemaforoCuenta from '../../compras/components/SemaforoCuenta/SemaforoCuenta';
 import { obtenerCliente } from '../services/clientes.service';
+import { useAbono } from '../../cartera/hooks/useAbono';
 import { useAuth } from '../../../hooks/useAuth';
 import { PERMISOS } from '../../../utils/permisos';
 import { formatoMoneda } from '../../../utils/formatoMoneda';
 import { formatearFecha, formatearFechaHora } from '../../../utils/fechas';
 import './ClienteDetallePage.css';
+import { nombreCuenta } from '../../cartera/utils/origenCuenta';
+import AgregarDeudaModal from '../../cartera/components/AgregarDeudaModal/AgregarDeudaModal';
+import { useToast } from '../../../hooks/useToast';
 
 /**
  * Detalle de un cliente: contacto, cuánto ha comprado, cuánto debe, últimas compras y
@@ -27,11 +32,19 @@ function ClienteDetallePage() {
   const { id } = useParams();
   const navegar = useNavigate();
   const { tienePermiso } = useAuth();
-  const puede = { editar: tienePermiso(PERMISOS.CLIENTES_EDITAR), verVentas: tienePermiso([PERMISOS.VENTAS_VER, PERMISOS.VENTAS_VER_TODAS]) };
+  const puede = {
+    editar: tienePermiso(PERMISOS.CLIENTES_EDITAR),
+    verVentas: tienePermiso([PERMISOS.VENTAS_VER, PERMISOS.VENTAS_VER_TODAS]),
+    verCartera: tienePermiso(PERMISOS.CARTERA_VER),
+    abonar: tienePermiso(PERMISOS.CARTERA_ABONAR),
+    agregarDeuda: tienePermiso(PERMISOS.CARTERA_AGREGAR_DEUDA)
+  };
 
   const [carga, setCarga] = useState({ cargando: true, cliente: null, error: null });
   const [version, setVersion] = useState(0);
   const [modal, setModal] = useState({ abierto: false, apertura: 0 });
+  const [deuda, setDeuda] = useState({ abierto: false, apertura: 0 });
+  const toast = useToast();
 
   useEffect(() => {
     let vigente = true;
@@ -43,6 +56,7 @@ function ClienteDetallePage() {
     };
   }, [id, version]);
 
+  const abono = useAbono({ onRegistrado: () => setVersion((v) => v + 1) });
   const { cargando, cliente, error } = carga;
 
   if (error) {
@@ -73,7 +87,7 @@ function ClienteDetallePage() {
   ];
 
   const columnasCuentas = [
-    { clave: 'venta', titulo: 'Venta', principal: true, render: (c) => <strong>{c.venta?.numero}</strong> },
+    { clave: 'venta', titulo: 'Venta o deuda', principal: true, render: (c) => <span className="cliente-detalle__cuenta"><strong>{nombreCuenta(c)}</strong>{c.concepto && <small>{c.concepto}</small>}</span> },
     { clave: 'vence', titulo: 'Vence', render: (c) => formatearFecha(c.fechaVencimiento) },
     { clave: 'semaforo', titulo: 'Estado', render: (c) => <SemaforoCuenta cuenta={c} /> },
     { clave: 'saldo', titulo: 'Saldo', alinear: 'derecha', render: (c) => <strong className="tabular">{formatoMoneda(c.saldo)}</strong> }
@@ -85,8 +99,21 @@ function ClienteDetallePage() {
         titulo={cliente.nombre}
         descripcion={`${cliente.tipoDocumento} ${cliente.documento}`}
         volverA="/clientes"
-        acciones={puede.editar && !cliente.esSistema && (
-          <Button variante="secondary" icono="edit" onClick={() => setModal((m) => ({ abierto: true, apertura: m.apertura + 1 }))}>Editar</Button>
+        acciones={(
+          <>
+            {puede.verCartera && !cliente.esSistema && (
+              <Button variante="secondary" icono="file" onClick={() => navegar(`/cartera/clientes/${cliente.id}`)}>Estado de cuenta</Button>
+            )}
+            {puede.editar && !cliente.esSistema && (
+              <Button variante="secondary" icono="edit" onClick={() => setModal((m) => ({ abierto: true, apertura: m.apertura + 1 }))}>Editar</Button>
+            )}
+            {puede.agregarDeuda && !cliente.esSistema && cliente.activo && (
+              <Button variante="secondary" icono="plus" onClick={() => setDeuda((d) => ({ abierto: true, apertura: d.apertura + 1 }))}>Agregar deuda</Button>
+            )}
+            {puede.abonar && cliente.saldoPendiente > 0 && (
+              <Button icono="wallet" onClick={() => abono.abrir({ cliente: { id: cliente.id, nombre: cliente.nombre } })}>Abonar</Button>
+            )}
+          </>
         )}
       />
 
@@ -109,7 +136,7 @@ function ClienteDetallePage() {
 
       {cliente.cuentas.length > 0 && (
         <Card titulo="Cuentas por cobrar abiertas" sinPadding>
-          <Table columnas={columnasCuentas} datos={cliente.cuentas} />
+          <Table columnas={columnasCuentas} datos={cliente.cuentas} onFilaClick={puede.verCartera ? (c) => navegar(`/cartera/cuentas/${c.id}`) : undefined} />
         </Card>
       )}
 
@@ -121,6 +148,20 @@ function ClienteDetallePage() {
           vacio={{ icono: 'cart', titulo: 'Sin compras', descripcion: 'Este cliente todavía no tiene ventas registradas' }}
         />
       </Card>
+
+      <FlujoAbono abono={abono} />
+
+      <AgregarDeudaModal
+        key={`deuda-${deuda.apertura}`}
+        abierto={deuda.abierto}
+        cliente={cliente}
+        onClose={() => setDeuda((d) => ({ ...d, abierto: false }))}
+        onAgregada={(_, mensaje) => {
+          toast.exito(mensaje, { titulo: 'Deuda agregada' });
+          setDeuda((d) => ({ ...d, abierto: false }));
+          setVersion((v) => v + 1);
+        }}
+      />
 
       <ClienteModal
         key={modal.apertura}

@@ -1,0 +1,11 @@
+.tabla-informe {
+  min-width: 0;
+}
+
+.tabla-informe__negativo {
+  color: var(--color-danger);
+}
+
+.tabla-informe__total {
+  font-weight: var(--font-bold);
+}

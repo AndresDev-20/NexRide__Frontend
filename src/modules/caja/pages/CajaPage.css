@@ -15,6 +15,12 @@
   gap: var(--space-3);
 }
 
+/* Los montos nunca se parten; la letra crece solo cuando hay espacio (monitor) */
+.caja-page__tarjetas .stat-card__value {
+  font-size: var(--text-xl);
+  white-space: nowrap;
+}
+
 .caja-page__esperado {
   grid-column: 1 / -1;
   border-color: var(--color-primary);
@@ -87,9 +93,15 @@
   }
 }
 
-@media (min-width: 1024px) {
+/* Las 5 tarjetas en una fila solo caben con el menú abierto desde monitor; antes, "Debe haber
+   en caja" ocupa la fila de abajo (a 1024 px los montos de millones se partían en dos renglones) */
+@media (min-width: 1440px) {
   .caja-page__tarjetas {
     grid-template-columns: repeat(5, 1fr);
+  }
+
+  .caja-page__tarjetas .stat-card__value {
+    font-size: var(--text-2xl);
   }
 
   .caja-page__esperado {

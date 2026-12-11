@@ -1,0 +1,32 @@
+.pago-gasto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pago-gasto__monto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.pago-gasto__monto > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.pago-gasto__monto small {
+  font-size: var(--text-xs);
+}
+
+.pago-gasto__monto strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-text);
+}

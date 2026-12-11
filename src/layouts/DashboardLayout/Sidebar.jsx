@@ -1,29 +1,44 @@
-import { useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Icon from '../../components/Icon/Icon';
 import Logo from '../../components/Logo/Logo';
-import Badge from '../../components/Badge/Badge';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useBloquearScroll } from '../../hooks/useBloquearScroll';
 import { useAuth } from '../../hooks/useAuth';
 import { useNegocio } from '../../hooks/useNegocio';
 import Avatar from '../../components/Avatar/Avatar';
 import { cx } from '../../utils/clases';
-import { menuSegunPermisos, itemActivo } from './menu';
+import { PERMISOS } from '../../utils/permisos';
+import SidebarGrupo from './SidebarGrupo';
+import { menuSegunPermisos, grupoDeRuta } from './menu';
 import './Sidebar.css';
 
 /**
- * Menú lateral.
- * - Laptop en adelante: fijo a la izquierda y colapsable (solo íconos).
+ * Menú lateral, en grupos que se abren y se cierran (solo uno abierto a la vez, para que sea corto).
+ * El grupo de la página actual se abre solo al navegar.
+ * - Laptop en adelante: fijo a la izquierda y colapsable (solo íconos; cada grupo abre una
+ *   ventanita flotante al pasar el mouse).
  * - Móvil y tablet: drawer que entra desde la izquierda con fondo oscuro.
  */
-function Sidebar({ colapsado, onAlternarColapso, abiertoMovil, onCerrarMovil, esEscritorio }) {
+function Sidebar({ colapsado, onAlternarColapso, abiertoMovil, onCerrarMovil, esEscritorio, pedidos }) {
   const { pathname } = useLocation();
   const panel = useRef(null);
   const { tienePermiso } = useAuth();
   const { nombreNegocio, logo } = useNegocio();
-  const menu = menuSegunPermisos(tienePermiso);
+  // Con pedidos activos: aparecen los ítems de pedidos y, quien no cobra pedidos, deja de ver el punto de venta
+  const soloPedidos = pedidos.activo && !tienePermiso(PERMISOS.PEDIDOS_COBRAR);
+  const menu = menuSegunPermisos(tienePermiso, (i) => (!i.pedidos || pedidos.activo) && !(i.sinPedidos && soloPedidos));
   const drawerActivo = abiertoMovil && !esEscritorio;
+
+  // Grupo abierto: al cambiar de página se abre el grupo de esa página (sin efecto: se ajusta al renderizar)
+  const grupoActual = grupoDeRuta(menu, pathname);
+  const [abierto, setAbierto] = useState(grupoActual);
+  const [rutaVista, setRutaVista] = useState(pathname);
+  if (rutaVista !== pathname) {
+    setRutaVista(pathname);
+    if (grupoActual) setAbierto(grupoActual);
+  }
+  const alternarGrupo = useCallback((id) => setAbierto((actual) => (actual === id ? null : id)), []);
 
   useFocusTrap(panel, drawerActivo);
   useBloquearScroll(drawerActivo);
@@ -72,39 +87,20 @@ function Sidebar({ colapsado, onAlternarColapso, abiertoMovil, onCerrarMovil, es
         </div>
 
         <nav className="sidebar__nav">
-          {menu.map(({ seccion, items }) => (
-            <div key={seccion} className="sidebar__section">
-              <p className="sidebar__section-title">{seccion}</p>
-              <ul className="sidebar__list">
-                {items.map((item) => (
-                  <li key={item.ruta}>
-                    {item.pronto ? (
-                      <span
-                        className="sidebar__link sidebar__link--disabled"
-                        title={mostrarCompacto ? `${item.titulo} (próximamente)` : 'Próximamente'}
-                        aria-disabled="true"
-                      >
-                        <Icon nombre={item.icono} tamano={20} className="sidebar__icon" />
-                        <span className="sidebar__label">{item.titulo}</span>
-                        <Badge className="sidebar__soon">Pronto</Badge>
-                      </span>
-                    ) : (
-                      <NavLink
-                        to={item.ruta}
-                        end={item.ruta === '/'}
-                        className={({ isActive }) => cx('sidebar__link', itemActivo(item, isActive, pathname) && 'sidebar__link--active')}
-                        title={mostrarCompacto ? item.titulo : undefined}
-                        onClick={onCerrarMovil}
-                      >
-                        <Icon nombre={item.icono} tamano={20} className="sidebar__icon" />
-                        <span className="sidebar__label">{item.titulo}</span>
-                      </NavLink>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <ul className="sidebar__groups">
+            {menu.map((grupo) => (
+              <SidebarGrupo
+                key={grupo.id}
+                grupo={grupo}
+                abierto={abierto === grupo.id}
+                onAlternar={alternarGrupo}
+                compacto={mostrarCompacto}
+                pathname={pathname}
+                pendientes={pedidos.pendientes}
+                onNavegar={onCerrarMovil}
+              />
+            ))}
+          </ul>
         </nav>
 
         {esEscritorio && (

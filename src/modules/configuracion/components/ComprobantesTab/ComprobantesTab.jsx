@@ -9,20 +9,24 @@ import { useToast } from '../../../../hooks/useToast';
 import { aplicarErroresApi } from '../../../../utils/erroresFormulario';
 import './ComprobantesTab.css';
 
-const CAMPOS = ['prefijoComprobante', 'consecutivoComprobante', 'mensajeComprobante', 'formatoComprobante', 'ivaPorDefecto', 'stockMinimoPorDefecto'];
+const CAMPOS = ['prefijoComprobante', 'consecutivoComprobante', 'prefijoRecibo', 'consecutivoRecibo', 'mensajeComprobante', 'leyendasComprobante', 'formatoComprobante', 'ivaPorDefecto', 'stockMinimoPorDefecto'];
 const MAX_MENSAJE = 500;
+const MAX_LEYENDAS = 600;
 
 const valoresDe = (config) => ({
   prefijoComprobante: config.prefijoComprobante,
   consecutivoComprobante: String(config.consecutivoComprobante),
+  prefijoRecibo: config.prefijoRecibo ?? 'RC',
+  consecutivoRecibo: String(config.consecutivoRecibo ?? 1),
   mensajeComprobante: config.mensajeComprobante ?? '',
+  leyendasComprobante: config.leyendasComprobante ?? '',
   formatoComprobante: config.formatoComprobante,
   ivaPorDefecto: String(config.ivaPorDefecto),
   stockMinimoPorDefecto: String(config.stockMinimoPorDefecto)
 });
 
 /**
- * Pestaña Comprobantes: numeración y pie del comprobante de venta, formato de impresión,
+ * Pestaña Comprobantes: numeración, pie y leyendas legales del comprobante de venta, formato de impresión,
  * y los valores por defecto de ventas e inventario (IVA y stock mínimo).
  */
 function ComprobantesTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
@@ -31,14 +35,20 @@ function ComprobantesTab({ configuracion, soloLectura, onGuardado, onPendiente }
     defaultValues: valoresDe(configuracion)
   });
 
-  const [prefijo, consecutivo, mensaje] = useWatch({ control, name: ['prefijoComprobante', 'consecutivoComprobante', 'mensajeComprobante'] });
-  const numeroEjemplo = `${(prefijo || 'CV').toUpperCase()}-${String(Number(consecutivo) || 1).padStart(6, '0')}`;
+  const [prefijo, consecutivo, mensaje, prefijoRec, consecutivoRec, leyendas] = useWatch({
+    control,
+    name: ['prefijoComprobante', 'consecutivoComprobante', 'mensajeComprobante', 'prefijoRecibo', 'consecutivoRecibo', 'leyendasComprobante']
+  });
+  const ejemplo = (p, n, porDefecto) => `${(p || porDefecto).toUpperCase()}-${String(Number(n) || 1).padStart(6, '0')}`;
+  const numeroEjemplo = ejemplo(prefijo, consecutivo, 'CV');
+  const reciboEjemplo = ejemplo(prefijoRec, consecutivoRec, 'RC');
 
   const guardar = async (valores) => {
     try {
       const nueva = await actualizarConfiguracion({
         ...valores,
         consecutivoComprobante: Number(valores.consecutivoComprobante),
+        consecutivoRecibo: Number(valores.consecutivoRecibo),
         ivaPorDefecto: Number(valores.ivaPorDefecto),
         stockMinimoPorDefecto: Number(valores.stockMinimoPorDefecto)
       });
@@ -61,7 +71,7 @@ function ComprobantesTab({ configuracion, soloLectura, onGuardado, onPendiente }
     >
       <p className="config-seccion__note">
         <Icon nombre="info" tamano={18} />
-        <span>El comprobante de venta <strong>no es factura electrónica DIAN</strong>. La numeración queda lista para integrarla en el futuro.</span>
+        <span>El comprobante de venta <strong>no es factura electrónica DIAN</strong> y así lo dice al final. Lleva los datos del negocio, el detalle del IVA y las leyendas de abajo. La numeración queda lista para integrar la DIAN en el futuro.</span>
       </p>
 
       <section className="config-seccion config-seccion--2">
@@ -95,6 +105,37 @@ function ComprobantesTab({ configuracion, soloLectura, onGuardado, onPendiente }
         </div>
       </section>
 
+      <section className="config-seccion config-seccion--2">
+        <h3 className="config-seccion__title config-seccion__full">Recibos de abono (cartera)</h3>
+        <Input
+          etiqueta="Prefijo del recibo"
+          requerido
+          maxLength={10}
+          error={errors.prefijoRecibo?.message}
+          {...register('prefijoRecibo', {
+            required: 'El prefijo es obligatorio',
+            pattern: { value: /^[A-Za-z0-9-]{1,10}$/, message: 'De 1 a 10 letras, números o guion (sin espacios)' }
+          })}
+        />
+        <Input
+          etiqueta="Siguiente número de recibo"
+          requerido
+          type="number"
+          min={1}
+          ayuda="El próximo abono de un cliente usará este número"
+          error={errors.consecutivoRecibo?.message}
+          {...register('consecutivoRecibo', {
+            required: 'El consecutivo es obligatorio',
+            min: { value: 1, message: 'Debe ser 1 o más' },
+            validate: (v) => Number.isInteger(Number(v)) || 'Debe ser un número entero'
+          })}
+        />
+        <div className="comprobantes-tab__numero config-seccion__full" aria-live="polite">
+          <span>Así se verá el próximo recibo</span>
+          <strong className="tabular">{reciboEjemplo}</strong>
+        </div>
+      </section>
+
       <section className="config-seccion">
         <h3 className="config-seccion__title">Pie del comprobante</h3>
         <Textarea
@@ -104,6 +145,15 @@ function ComprobantesTab({ configuracion, soloLectura, onGuardado, onPendiente }
           ayuda={`${(mensaje || '').length} de ${MAX_MENSAJE} caracteres`}
           error={errors.mensajeComprobante?.message}
           {...register('mensajeComprobante', { maxLength: { value: MAX_MENSAJE, message: `Máximo ${MAX_MENSAJE} caracteres` } })}
+        />
+        <Textarea
+          etiqueta="Leyendas legales"
+          filas={4}
+          maxLength={MAX_LEYENDAS}
+          placeholder="No somos agentes retenedores de IVA."
+          ayuda={`Una por renglón; salen en letra pequeña al final. ${(leyendas || '').length} de ${MAX_LEYENDAS} caracteres`}
+          error={errors.leyendasComprobante?.message}
+          {...register('leyendasComprobante', { maxLength: { value: MAX_LEYENDAS, message: `Máximo ${MAX_LEYENDAS} caracteres` } })}
         />
       </section>
 

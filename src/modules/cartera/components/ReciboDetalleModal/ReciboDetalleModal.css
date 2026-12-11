@@ -1,0 +1,100 @@
+.recibo-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.recibo-detalle__anulado {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+  animation: shake 0.4s var(--ease-out);
+}
+
+.recibo-detalle__motivo {
+  display: flex;
+  flex-direction: column;
+}
+
+.recibo-detalle__anulado small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.recibo-detalle__datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.recibo-detalle__datos dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.recibo-detalle__datos dd {
+  font-weight: var(--font-semibold);
+}
+
+.recibo-detalle__valor {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-success);
+}
+
+.recibo-detalle__valor--anulado {
+  text-decoration: line-through;
+  color: var(--color-text-subtle);
+}
+
+.recibo-detalle__notas {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.recibo-detalle__ventas {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-sm);
+}
+
+.recibo-detalle__ventas li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recibo-detalle__ventas li > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.recibo-detalle__ventas small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.recibo-detalle__ventas a,
+.recibo-detalle__enlace a {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+.recibo-detalle__enlace {
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 768px) {
+  .recibo-detalle__datos {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

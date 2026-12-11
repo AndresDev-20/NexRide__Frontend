@@ -6,12 +6,16 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { cx } from '../../utils/clases';
 import './Modal.css';
 
+// Modales abiertos, del de abajo al de arriba
+const pila = [];
+
 /**
  * Ventana modal. Escala al abrir y en móvil sube desde abajo (hoja).
  *   <Modal abierto={abierto} onClose={cerrar} titulo="Nuevo usuario" pie={<Button>Guardar</Button>}>
  *     ...formulario...
  *   </Modal>
- * Se cierra con Esc, con la X o al tocar el fondo (cerrarAlTocarFondo).
+ * Se cierra con Esc, con la X o al tocar el fondo (cerrarAlTocarFondo). Si hay un modal sobre
+ * otro (por ejemplo, buscar el cliente dentro del cobro), Esc cierra solo el de encima.
  * Tamaños: sm, md, lg.
  */
 function Modal({
@@ -41,14 +45,24 @@ function Modal({
   useBloquearScroll(visible);
   useFocusTrap(ventana, abierto);
 
+  // Esc cierra solo el modal de encima (puede haber uno abierto sobre otro)
+  const alCerrar = useRef(onClose);
+  useEffect(() => {
+    alCerrar.current = onClose;
+  });
   useEffect(() => {
     if (!abierto) return undefined;
+    const yo = Symbol('modal');
+    pila.push(yo);
     const alPresionar = (evento) => {
-      if (evento.key === 'Escape') onClose?.();
+      if (evento.key === 'Escape' && pila[pila.length - 1] === yo) alCerrar.current?.();
     };
     document.addEventListener('keydown', alPresionar);
-    return () => document.removeEventListener('keydown', alPresionar);
-  }, [abierto, onClose]);
+    return () => {
+      pila.splice(pila.indexOf(yo), 1);
+      document.removeEventListener('keydown', alPresionar);
+    };
+  }, [abierto]);
 
   if (!visible) return null;
 

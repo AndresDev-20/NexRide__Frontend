@@ -25,9 +25,9 @@
 
 | Pestaña | Detalle |
 |---|---|
-| Negocio | El **logo se guarda al instante** con `ImageUpload`; los datos, con Guardar. El nombre y el logo se actualizan en todo el sistema sin recargar (`actualizarNegocio`) |
-| Comprobantes | Prefijo, siguiente número (vista previa `RP-000125`), mensaje con contador, formato tirilla o carta (`OptionCard`), IVA y stock mínimo por defecto |
-| Caja | Monto inicial con `MoneyInput`, switches de apertura y cierre automáticos con sus horas (validación: apertura antes del cierre), `LineaHorarioCaja` |
+| Negocio | Nombre, propietario o razón social, NIT, régimen de IVA, contacto y página web (todo sale en el comprobante). El **logo se guarda al instante** con `ImageUpload` (en el comprobante sale si es PNG o JPG); los datos, con Guardar. El nombre y el logo se actualizan en todo el sistema sin recargar (`actualizarNegocio`) |
+| Comprobantes | Prefijo, siguiente número (vista previa `RP-000125`), mensaje con contador, leyendas legales (una por renglón), formato tirilla o carta (`OptionCard`), IVA y stock mínimo por defecto |
+| Caja | Monto inicial con `MoneyInput`, switches de apertura y cierre automáticos con sus horas (validación: apertura antes del cierre), `LineaHorarioCaja` y el switch **Pedidos a caja** |
 | Métodos de pago | Switch al instante (efectivo bloqueado), flechas para el orden (intercambia con el vecino), modal para crear o editar |
 | Apariencia | `AparienciaAjustes`: es del equipo, no del negocio (localStorage) |
 

@@ -3,7 +3,9 @@ import Input from '../../../../components/Input/Input';
 import MoneyInput from '../../../../components/MoneyInput/MoneyInput';
 import Button from '../../../../components/Button/Button';
 import Icon from '../../../../components/Icon/Icon';
-import { calcularLinea, costoPromedioNuevo, margen, precioSugerido, MARGEN_MINIMO } from '../../utils/calculosCompra';
+import SegmentedControl from '../../../../components/SegmentedControl/SegmentedControl';
+import { calcularLinea, costoPromedioNuevo, margen, precioSugerido, presentacionDe, MARGEN_MINIMO } from '../../utils/calculosCompra';
+import { etiquetaPresentacion } from '../../../inventario/utils/presentaciones';
 import { formatoMoneda, formatoNumero, formatoPorcentaje } from '../../../../utils/formatoMoneda';
 import { cx } from '../../../../utils/clases';
 import './LineaCompra.css';
@@ -13,12 +15,18 @@ import './LineaCompra.css';
  * costo neto, el costo promedio que va a quedar y el precio de venta sugerido (mantiene el
  * margen actual). Se puede escribir un precio de venta nuevo.
  * `producto` trae stock, costoPromedio y precioVenta (el costo solo llega con permiso de costos).
+ * Si el producto viene en caja, se escoge si llegó por caja o por unidad: por caja, la cantidad
+ * y el costo son de la caja, y se muestra en cuántas unidades queda y a cuánto cada una.
+ * `onCambiarPresentacion(presentacion)`: la página ajusta el costo de referencia.
+ * `onEditar` (opcional): abre el formulario rápido para corregir el producto.
  */
-function LineaCompra({ indice, producto, control, register, errores, onQuitar, onUsarPrecio }) {
+function LineaCompra({ indice, producto, control, register, errores, onQuitar, onEditar, onUsarPrecio, onCambiarPresentacion }) {
   const linea = useWatch({ control, name: `lineas.${indice}` }) ?? {};
-  const c = calcularLinea(linea);
-  const cantidad = Number(linea.cantidad) || 0;
+  const c = calcularLinea({ ...linea, producto });
+  const caja = presentacionDe({ ...linea, producto });
+  const cantidad = c.unidades;
   const conCostos = producto.costoPromedio !== undefined;
+  const presentaciones = producto.presentaciones ?? [];
 
   const promedioNuevo = conCostos ? costoPromedioNuevo(producto, cantidad, c.costoNeto) : null;
   const sugerido = conCostos && c.costoNeto > 0 ? precioSugerido(producto.precioVenta, producto.costoPromedio, promedioNuevo) : null;
@@ -34,17 +42,42 @@ function LineaCompra({ indice, producto, control, register, errores, onQuitar, o
           <strong>{producto.nombre}</strong>
           <small>Ref. {producto.referencia} · Stock {formatoNumero(producto.stock)} → <b>{formatoNumero(producto.stock + cantidad)}</b></small>
         </span>
-        <Button variante="ghost" tamano="sm" icono="trash" soloIcono aria-label={`Quitar ${producto.nombre}`} onClick={onQuitar} />
+        <span className="linea-compra__botones">
+          {onEditar && <Button variante="ghost" tamano="sm" icono="edit" soloIcono aria-label={`Editar ${producto.nombre}`} title="Editar producto" onClick={onEditar} />}
+          <Button variante="ghost" tamano="sm" icono="trash" soloIcono aria-label={`Quitar ${producto.nombre}`} onClick={onQuitar} />
+        </span>
       </header>
+
+      {presentaciones.length > 0 && (
+        <Controller
+          name={`lineas.${indice}.presentacionId`}
+          control={control}
+          render={({ field }) => (
+            <div className="linea-compra__como">
+              <span>Llegó por</span>
+              <SegmentedControl
+                tamano="sm"
+                etiqueta="Llegó por"
+                opciones={[{ valor: '', etiqueta: 'Unidad' }, ...presentaciones.map((p) => ({ valor: String(p.id), etiqueta: etiquetaPresentacion(p) }))]}
+                valor={field.value ?? ''}
+                onCambiar={(valor) => {
+                  field.onChange(valor);
+                  onCambiarPresentacion(presentaciones.find((p) => String(p.id) === valor) ?? null);
+                }}
+              />
+            </div>
+          )}
+        />
+      )}
 
       <div className="linea-compra__campos">
         <Input
-          etiqueta="Cantidad"
+          etiqueta={caja ? `Cantidad de ${caja.nombre.toLowerCase()}s` : 'Cantidad'}
           type="number"
           inputMode="numeric"
           min={1}
           requerido
-          sufijo={producto.unidad || 'und'}
+          sufijo={caja ? `x ${caja.unidades}` : (producto.unidad || 'und')}
           error={e.cantidad?.message}
           {...register(`lineas.${indice}.cantidad`, {
             required: 'Escribe la cantidad',
@@ -57,7 +90,7 @@ function LineaCompra({ indice, producto, control, register, errores, onQuitar, o
           control={control}
           rules={{ validate: (v) => (v !== null && v !== undefined) || 'Escribe el costo' }}
           render={({ field, fieldState }) => (
-            <MoneyInput etiqueta="Costo unitario" requerido error={fieldState.error?.message} {...field} />
+            <MoneyInput etiqueta={caja ? `Costo de la ${caja.nombre.toLowerCase()}` : 'Costo unitario'} requerido error={fieldState.error?.message} {...field} />
           )}
         />
         <Controller
@@ -85,8 +118,14 @@ function LineaCompra({ indice, producto, control, register, errores, onQuitar, o
       </div>
 
       <dl className="linea-compra__calculos">
+        {caja && (
+          <div>
+            <dt>Entran</dt>
+            <dd className="tabular"><b>{formatoNumero(c.unidades)}</b> unidades</dd>
+          </div>
+        )}
         <div>
-          <dt>Costo neto</dt>
+          <dt>{caja ? 'Costo por unidad' : 'Costo neto'}</dt>
           <dd className="tabular">{formatoMoneda(c.costoNeto)}</dd>
         </div>
         {conCostos && (
@@ -106,7 +145,7 @@ function LineaCompra({ indice, producto, control, register, errores, onQuitar, o
       <div className={cx('linea-compra__precio', margenBajo && 'linea-compra__precio--alerta')}>
         <div className="linea-compra__precio-info">
           <span>
-            Precio de venta <b className="tabular">{formatoMoneda(producto.precioVenta)}</b>
+            Precio de venta{caja ? ' por unidad' : ''} <b className="tabular">{formatoMoneda(producto.precioVenta)}</b>
             {margenFinal !== null && <> · margen con el costo nuevo <b className="tabular">{formatoPorcentaje(margenFinal)}</b></>}
           </span>
           {/* Solo se sugiere subir el precio, y si la diferencia pasa del 1 % (no por redondeos) */}
@@ -120,7 +159,7 @@ function LineaCompra({ indice, producto, control, register, errores, onQuitar, o
           name={`lineas.${indice}.precioVentaNuevo`}
           control={control}
           render={({ field }) => (
-            <MoneyInput etiqueta="Precio de venta nuevo" ayuda="Déjalo vacío para no cambiarlo" tamano="sm" {...field} />
+            <MoneyInput etiqueta={caja ? 'Precio por unidad nuevo' : 'Precio de venta nuevo'} ayuda={caja ? 'El de la caja se cambia en el producto. Vacío = no cambia' : 'Déjalo vacío para no cambiarlo'} tamano="sm" {...field} />
           )}
         />
         {margenBajo && (

@@ -1,0 +1,28 @@
+/* Ranking de vendedores del inicio */
+.ranking-vendedores {
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.5s backwards;
+}
+
+.ranking-vendedores__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.ranking-vendedores__ver:hover {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ranking-vendedores {
+    animation: none;
+  }
+
+  .ranking-vendedores__ver:hover {
+    transform: none;
+  }
+}

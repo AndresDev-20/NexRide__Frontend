@@ -1,0 +1,120 @@
+/* Pedidos a caja. Base: móvil */
+.pedidos-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pedidos-page .page-header {
+  margin-bottom: var(--space-2);
+}
+
+/* Cuántos esperan: se ilumina cuando hay pedidos */
+.pedidos-page__cola {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.pedidos-page__cola strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+}
+
+.pedidos-page__cola--hay {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.pedidos-page__cola--hay strong {
+  color: var(--color-accent);
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+.pedidos-page__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pedidos-page__pedido,
+.pedidos-page__total,
+.pedidos-page__estado {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pedidos-page__pedido {
+  text-align: left;
+}
+
+.pedidos-page__total {
+  align-items: flex-end;
+}
+
+.pedidos-page__pedido small,
+.pedidos-page__total small,
+.pedidos-page__estado small {
+  overflow: hidden;
+  max-width: 14rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pedidos-page__muted {
+  color: var(--color-text-subtle);
+}
+
+.pedidos-page__acciones {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+.pedidos-page__enlace {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .pedidos-page__filtros {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .pedidos-page__filtros .search-bar {
+    flex: 1;
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .pedidos-page__cola {
+    padding: var(--space-4) var(--space-5);
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .pedidos-page__pedido small,
+  .pedidos-page__estado small {
+    max-width: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pedidos-page__cola--hay strong {
+    animation: none;
+  }
+}

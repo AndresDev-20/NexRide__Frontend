@@ -41,5 +41,29 @@ export const formatearFechaHora = (valor) => {
   return fecha ? `${fmtFecha.format(fecha)} ${fmtHora.format(fecha)}` : '—';
 };
 
+// "hace 5 min", "hace 2 h", o la fecha y hora si pasó más de un día
+export const haceCuanto = (valor) => {
+  const fecha = aFecha(valor);
+  if (!fecha) return '—';
+  const minutos = Math.floor((Date.now() - fecha.getTime()) / 60000);
+  if (minutos < 1) return 'ahora';
+  if (minutos < 60) return `hace ${minutos} min`;
+  if (minutos < 24 * 60) return `hace ${Math.floor(minutos / 60)} h`;
+  return formatearFechaHora(fecha);
+};
+
 // Fecha de hoy en Colombia como 'AAAA-MM-DD' (para filtros y campos type="date")
 export const hoyBogota = () => new Date().toLocaleDateString('sv-SE', { timeZone: ZONA_HORARIA });
+
+// 'AAAA-MM-DD' + n días → 'AAAA-MM-DD' (al mediodía UTC para no tropezar con la zona horaria)
+export const sumarDias = (fecha, dias) => {
+  const d = new Date(`${fecha}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+};
+
+// Último día del mes de una fecha 'AAAA-MM-DD' → 'AAAA-MM-DD'
+export const finDeMes = (fecha) => {
+  const [anio, mes] = fecha.split('-').map(Number);
+  return new Date(Date.UTC(anio, mes, 0)).toISOString().slice(0, 10);
+};

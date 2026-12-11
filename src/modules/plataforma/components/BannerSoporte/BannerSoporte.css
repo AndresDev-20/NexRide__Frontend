@@ -1,0 +1,73 @@
+/* Aviso fijo del modo soporte */
+
+/* Base: móvil (< 768px) */
+.banner-soporte {
+  position: sticky;
+  top: 0;
+  z-index: calc(var(--z-topbar) + 1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--alto-banner-soporte, 3rem);
+  padding: 0 var(--space-4);
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  font-size: var(--text-sm);
+  animation: slide-down var(--duration-base) var(--ease-out);
+}
+
+.banner-soporte__texto {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.banner-soporte__texto > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.banner-soporte__motivo {
+  display: none;
+  opacity: 0.85;
+}
+
+.banner-soporte__fin {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--space-2);
+}
+
+.banner-soporte__reloj {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--font-semibold);
+}
+
+.banner-soporte--pocos {
+  background: var(--color-warning);
+  color: var(--nx-night-950);
+}
+
+.banner-soporte--pocos .banner-soporte__reloj {
+  animation: pulse 1.2s var(--ease-in-out) infinite;
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .banner-soporte__motivo {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-soporte,
+  .banner-soporte--pocos .banner-soporte__reloj {
+    animation: none;
+  }
+}

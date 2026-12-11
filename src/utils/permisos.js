@@ -12,6 +12,7 @@ export const PERMISOS = {
   USUARIOS_ELIMINAR: 'administracion.usuarios.eliminar',
 
   ROLES_VER: 'administracion.roles.ver',
+  AUDITORIA_VER: 'administracion.auditoria.ver',
   ROLES_CREAR: 'administracion.roles.crear',
   ROLES_EDITAR: 'administracion.roles.editar',
   ROLES_ELIMINAR: 'administracion.roles.eliminar',
@@ -31,12 +32,22 @@ export const PERMISOS = {
   MOVIMIENTOS_VER: 'inventario.movimientos.ver',
   ETIQUETAS_IMPRIMIR: 'inventario.etiquetas.imprimir',
   VALORIZADO_VER: 'inventario.valorizado.ver',
+  CONTEOS_CONTAR: 'inventario.conteos.contar',
+  CONTEOS_APLICAR: 'inventario.conteos.aplicar',
   VENTAS_CREAR: 'ventas.crear',
   VENTAS_VER: 'ventas.ver',
   VENTAS_VER_TODAS: 'ventas.ver_todas',
   VENTAS_ANULAR: 'ventas.anular',
   VENTAS_DESCUENTOS: 'ventas.descuentos',
   VENTAS_CREDITO: 'ventas.credito',
+  VENTAS_FINANCIERA: 'ventas.financiera',
+  FINANCIERAS_VER: 'financieras.ver',
+  FINANCIERAS_GESTIONAR: 'financieras.gestionar',
+  FINANCIERAS_COBROS: 'financieras.cobros',
+  PEDIDOS_CREAR: 'pedidos.crear',
+  PEDIDOS_COBRAR: 'pedidos.cobrar',
+  PEDIDOS_CANCELAR: 'pedidos.cancelar',
+  PEDIDOS_VER_TODOS: 'pedidos.ver_todos',
   CLIENTES_VER: 'ventas.clientes.ver',
   CLIENTES_CREAR: 'ventas.clientes.crear',
   CLIENTES_EDITAR: 'ventas.clientes.editar',
@@ -57,6 +68,48 @@ export const PERMISOS = {
   CUENTAS_PAGAR_VER: 'compras.cuentas_pagar.ver',
   CUENTAS_PAGAR_ABONAR: 'compras.cuentas_pagar.abonar',
   CARTERA_VER: 'cartera.ver',
+  CARTERA_ABONAR: 'cartera.abonar',
+  CARTERA_ANULAR_ABONO: 'cartera.anular_abono',
+  CARTERA_AGREGAR_DEUDA: 'cartera.agregar_deuda',
+  CARTERA_ANULAR_DEUDA: 'cartera.anular_deuda',
   GASTOS_VER: 'gastos.ver',
-  INFORMES_VENTAS: 'informes.ventas'
+  GASTOS_CREAR: 'gastos.crear',
+  GASTOS_EDITAR: 'gastos.editar',
+  GASTOS_ELIMINAR: 'gastos.eliminar',
+  GASTOS_PAGAR: 'gastos.pagar',
+  INFORMES_VENTAS: 'informes.ventas',
+  INFORMES_GANANCIAS: 'informes.ganancias',
+  INFORMES_INVENTARIO: 'informes.inventario',
+  INFORMES_COMPRAS: 'informes.compras',
+  INFORMES_CARTERA: 'informes.cartera',
+  INFORMES_CAJA: 'informes.caja',
+  INFORMES_EXPORTAR: 'informes.exportar'
+};
+
+// Con cualquiera de estos se entra al centro de informes (cada informe exige el suyo)
+export const PERMISOS_INFORMES = [
+  PERMISOS.INFORMES_VENTAS, PERMISOS.INFORMES_GANANCIAS, PERMISOS.INFORMES_INVENTARIO,
+  PERMISOS.INFORMES_COMPRAS, PERMISOS.INFORMES_CARTERA, PERMISOS.INFORMES_CAJA
+];
+
+// Módulos que dependen del plan del almacén (el resto va en todos los planes)
+const MODULOS_DE_PLAN = {
+  compras: 'Compras',
+  cartera: 'Cartera',
+  financieras: 'Financieras',
+  pedidos: 'Pedidos a caja',
+  gastos: 'Gastos',
+  informes: 'Informes'
+};
+
+/**
+ * Si un permiso falta porque el plan no incluye su módulo, devuelve el nombre del módulo
+ * ("Cartera"); si no (falta por el rol), null. `permiso` puede ser un código o una lista.
+ * El código empieza por el módulo: 'cartera.ver' → cartera.
+ */
+export const moduloFueraDelPlan = (permiso, plan) => {
+  if (!plan?.modulos) return null;
+  const codigos = Array.isArray(permiso) ? permiso : [permiso];
+  const modulo = codigos.map((c) => c.split('.')[0]).find((m) => MODULOS_DE_PLAN[m] && !plan.modulos.includes(m));
+  return modulo ? MODULOS_DE_PLAN[modulo] : null;
 };

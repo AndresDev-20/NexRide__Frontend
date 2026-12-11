@@ -1,0 +1,203 @@
+/* Página de auditoría. Base: móvil */
+.auditoria {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auditoria .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.auditoria__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Las tarjetas filtran al tocarlas: la activa se resalta */
+.auditoria__tarjeta {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.auditoria__tarjeta:hover {
+  transform: translateY(-2px);
+}
+
+.auditoria__tarjeta:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.auditoria__tarjeta .stat-card {
+  height: 100%;
+}
+
+.auditoria__tarjeta--activa .stat-card {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.auditoria__graficas {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.auditoria__grafica {
+  min-width: 0;
+}
+
+/* Filtros */
+.auditoria__principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.auditoria__historial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  font-size: var(--text-sm);
+  color: var(--color-primary);
+  animation: slide-down var(--duration-base) var(--ease-out) both;
+}
+
+.auditoria__historial span {
+  flex: 1;
+  color: var(--color-text);
+}
+
+.auditoria__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auditoria__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.auditoria__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Leyenda de colores de la línea de tiempo */
+.auditoria__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.auditoria__color {
+  --tono: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.auditoria__color::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--tono);
+}
+
+.auditoria__color--crear { --tono: var(--color-success); }
+.auditoria__color--peligro { --tono: var(--color-danger); }
+.auditoria__color--dinero { --tono: var(--color-warning); }
+.auditoria__color--seguridad { --tono: var(--color-security); }
+
+.auditoria__total {
+  margin-left: auto;
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .auditoria__resumen {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .auditoria__graficas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .auditoria__grafica--ancha {
+    grid-column: 1 / -1;
+  }
+
+  .auditoria__filtros {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .auditoria__campos,
+  .auditoria__opciones {
+    grid-column: 1 / -1;
+  }
+
+  .auditoria__campos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+  .auditoria__campos {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Monitor: actividad ancha, módulo y usuarios al lado */
+@media (min-width: 1440px) {
+  .auditoria__graficas {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .auditoria__grafica--ancha {
+    grid-column: auto;
+  }
+
+  .auditoria__resumen,
+  .auditoria__graficas {
+    gap: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auditoria__tarjeta,
+  .auditoria__historial {
+    transition: none;
+    animation: none;
+  }
+}

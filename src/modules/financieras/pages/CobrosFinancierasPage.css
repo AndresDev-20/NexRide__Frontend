@@ -1,0 +1,89 @@
+/* Cobros a financieras. Base: móvil */
+.cobros-fin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.cobros-fin .page-header {
+  margin-bottom: var(--space-2);
+}
+
+.cobros-fin__resumen {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.cobros-fin__filtros {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cobros-fin__campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Búsqueda y financiera a lo ancho en móvil */
+.cobros-fin__campos .search-bar,
+.cobros-fin__financiera {
+  grid-column: 1 / -1;
+}
+
+.cobros-fin__venta,
+.cobros-fin__valor,
+.cobros-fin__estado {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cobros-fin__venta {
+  text-align: left;
+}
+
+.cobros-fin__valor {
+  align-items: flex-end;
+}
+
+.cobros-fin__venta small,
+.cobros-fin__valor small,
+.cobros-fin__estado small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.cobros-fin__acciones {
+  display: inline-flex;
+  gap: var(--space-1);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .cobros-fin__resumen {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Laptop: filtros en una fila */
+@media (min-width: 1024px) {
+  .cobros-fin__campos {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .cobros-fin__campos .search-bar,
+  .cobros-fin__financiera {
+    grid-column: auto;
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .cobros-fin__resumen {
+    gap: var(--space-4);
+  }
+}

@@ -1,0 +1,137 @@
+/* La campana de alertas en la barra superior. Base: móvil */
+.campana-alertas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.campana-alertas:hover,
+.campana-alertas--abierta {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.campana-alertas:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.campana-alertas--pendientes {
+  color: var(--color-text);
+}
+
+.campana-alertas__icono {
+  display: grid;
+  place-items: center;
+  /* Gira desde arriba, como una campana colgada */
+  transform-origin: 50% 8%;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.campana-alertas:hover .campana-alertas__icono {
+  transform: rotate(12deg) scale(1.08);
+}
+
+/* Llegó algo nuevo: la campana se balancea */
+.campana-alertas__icono--timbrando {
+  animation: campana-timbre 1.1s var(--ease-out);
+}
+
+/* Críticas sin leer: además se mueve un poquito cada cierto tiempo */
+.campana-alertas--critica .campana-alertas__icono {
+  color: var(--color-danger);
+  animation: campana-recordar 4s var(--ease-in-out) 1.2s infinite;
+}
+
+.campana-alertas--critica .campana-alertas__icono--timbrando {
+  animation: campana-timbre 1.1s var(--ease-out), campana-recordar 4s var(--ease-in-out) 1.2s infinite;
+}
+
+/* El número de alertas sin leer: aparece con rebote cada vez que cambia */
+.campana-alertas__numero {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding-inline: 0.3rem;
+  border: 2px solid var(--color-bg);
+  border-radius: var(--radius-full);
+  background: var(--color-warning);
+  color: var(--color-on-primary);
+  font-size: 0.65rem;
+  font-weight: var(--font-bold);
+  line-height: 1;
+  animation: bounce-in 0.5s var(--ease-spring);
+}
+
+.campana-alertas--critica .campana-alertas__numero {
+  background: var(--color-danger-solid);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-danger) 60%, transparent);
+}
+
+/* Ondas rojas que salen de la campana mientras haya críticas sin leer */
+.campana-alertas__onda {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  pointer-events: none;
+  animation: campana-onda 2.4s var(--ease-out) infinite;
+}
+
+.campana-alertas__onda--segunda {
+  animation-delay: 1.2s;
+}
+
+@keyframes campana-timbre {
+  0% { transform: rotate(0); }
+  12% { transform: rotate(24deg) scale(1.12); }
+  26% { transform: rotate(-20deg) scale(1.12); }
+  40% { transform: rotate(14deg) scale(1.08); }
+  54% { transform: rotate(-9deg) scale(1.04); }
+  68% { transform: rotate(5deg); }
+  82% { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes campana-recordar {
+  0%, 84%, 100% { transform: rotate(0); }
+  87% { transform: rotate(14deg); }
+  90% { transform: rotate(-12deg); }
+  93% { transform: rotate(8deg); }
+  96% { transform: rotate(-4deg); }
+}
+
+@keyframes campana-onda {
+  0% { opacity: 0.55; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .campana-alertas {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campana-alertas__icono,
+  .campana-alertas__onda,
+  .campana-alertas__numero {
+    animation: none !important;
+  }
+
+  .campana-alertas__onda {
+    display: none;
+  }
+}

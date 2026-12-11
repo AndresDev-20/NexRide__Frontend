@@ -1,0 +1,130 @@
+/* Distribución de las pantallas de venta. Base: móvil (una columna y barra fija abajo) */
+.disposicion-venta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  /* Espacio para la barra fija de abajo */
+  padding-bottom: 5rem;
+}
+
+.disposicion-venta__lateral,
+.disposicion-venta__principal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* Al bajar con la barra, lo de arriba no queda tapado por la barra superior */
+.disposicion-venta__principal [id] {
+  scroll-margin-top: calc(var(--topbar-height) + var(--space-4));
+}
+
+.disposicion-venta__barra {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+}
+
+.disposicion-venta__ver {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.disposicion-venta__ver-icono {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-accent);
+}
+
+.disposicion-venta__burbuja {
+  position: absolute;
+  top: -0.375rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  font-size: var(--text-xs);
+  font-weight: var(--font-bold);
+  color: var(--color-on-primary);
+  animation: bounce-in 0.35s var(--ease-spring);
+}
+
+.disposicion-venta__ver > span:not(.disposicion-venta__ver-icono) {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.disposicion-venta__ver strong {
+  margin-left: auto;
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  color: var(--color-accent);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .disposicion-venta__barra {
+    padding-inline: var(--space-6);
+  }
+}
+
+/* Laptop: dos columnas; la izquierda queda fija al bajar */
+@media (min-width: 1024px) {
+  .disposicion-venta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: start;
+    padding-bottom: 0;
+  }
+
+  .disposicion-venta__lateral {
+    position: sticky;
+    top: calc(var(--topbar-height) + var(--space-4));
+    max-height: calc(100dvh - var(--topbar-height) - var(--space-8));
+    overflow-y: auto;
+    /* Para que la sombra de las tarjetas no se corte */
+    padding: 2px;
+    margin: -2px;
+  }
+
+  .disposicion-venta__barra {
+    display: none;
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .disposicion-venta {
+    gap: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disposicion-venta__burbuja {
+    animation: none;
+  }
+}

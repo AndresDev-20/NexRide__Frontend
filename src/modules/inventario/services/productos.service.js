@@ -82,8 +82,8 @@ export const importarProductos = async (archivo, alProgresar) => {
   const formulario = new FormData();
   formulario.append('archivo', archivo);
   const { data } = await axiosClient.post(ENDPOINTS.productosImportar, formulario, {
-    // Importar muchos productos puede tardar
-    timeout: 120000,
+    // Importar muchos productos puede tardar (5.000 productos ≈ 40 segundos o más según el servidor)
+    timeout: 300000,
     onUploadProgress: (e) => e.total && alProgresar?.(Math.round((e.loaded / e.total) * 100))
   });
   return data.data;

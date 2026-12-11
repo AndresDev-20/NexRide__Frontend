@@ -1,0 +1,34 @@
+/* Base: móvil (< 768px) */
+.empresa-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.empresa-form__titulo {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.empresa-form__nota {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .empresa-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .empresa-form__titulo,
+  .empresa-form__nota,
+  .empresa-form__completo {
+    grid-column: 1 / -1;
+  }
+}

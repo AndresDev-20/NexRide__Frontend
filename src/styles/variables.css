@@ -43,7 +43,10 @@
   --nx-red-400: #f87171;
   --nx-red-500: #ef4444;
   --nx-red-600: #dc2626;
-  --nx-violet-400: #a78bfa; /* solo para gráficas */
+  --nx-orange-500: #f97316; /* solo para las edades de cartera */
+  --nx-red-800: #991b1b;
+  --nx-violet-400: #a78bfa; /* gráficas y acciones de seguridad (auditoría) */
+  --nx-violet-600: #7c3aed;
 
   --nx-white: #ffffff;
   --nx-black: #000000;
@@ -59,6 +62,13 @@
   --chart-4: var(--nx-amber-500);
   --chart-5: var(--nx-violet-400);
   --chart-6: var(--nx-silver-400);
+
+  /* Edades de cartera: de verde (sin vencer) a rojo oscuro (más de 90 días) */
+  --edad-corriente: var(--nx-green-500);
+  --edad-30: var(--nx-amber-500);
+  --edad-60: var(--nx-orange-500);
+  --edad-90: var(--nx-red-500);
+  --edad-mas-90: var(--nx-red-800);
   --gradient-silver: linear-gradient(180deg, var(--nx-silver-50) 0%, var(--nx-silver-300) 100%);
 
   /* ---- Tipografía ---- */

@@ -62,12 +62,15 @@ function KardexTabla({ movimientos, cargando, error, onReintentar, mostrarProduc
       titulo: 'Costo unit.',
       alinear: 'derecha',
       ocultarEnMovil: true,
+      // En el kardex general (con la columna del producto) no cabe en laptop
+      soloMonitor: mostrarProducto,
       render: (m) => <span className="tabular">{formatoMoneda(m.costoUnitario)}</span>
     }] : []),
     {
       clave: 'usuario',
       titulo: 'Usuario',
       ocultarEnMovil: true,
+      soloMonitor: true,
       render: (m) => m.usuario?.nombre || 'Sistema'
     },
     {

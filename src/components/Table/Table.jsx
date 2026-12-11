@@ -16,7 +16,9 @@ import './Table.css';
  *          vacio={{ titulo: 'No hay productos' }} />
  *
  * Opciones de columna: principal (título de la tarjeta en móvil), alinear ('derecha' | 'centro'),
- * acciones (sin etiqueta, al final), ocultarEnMovil, ancho.
+ * acciones (sin etiqueta, al final), ocultarEnMovil, soloMonitor (se oculta antes de 1440 px, para
+ * columnas secundarias de tablas anchas), ancho.
+ * `compacta`: celdas angostas también en monitor (tablas con muchas columnas en una columna estrecha).
  */
 function Table({
   columnas,
@@ -28,6 +30,7 @@ function Table({
   claveFila = 'id',
   onFilaClick,
   filasSkeleton = 5,
+  compacta = false,
   className
 }) {
   const clasesCelda = (columna) => cx(
@@ -35,7 +38,8 @@ function Table({
     columna.alinear && `table__cell--${columna.alinear}`,
     columna.principal && 'table__cell--primary',
     columna.acciones && 'table__cell--actions',
-    columna.ocultarEnMovil && 'table__cell--hide-mobile'
+    columna.ocultarEnMovil && 'table__cell--hide-mobile',
+    columna.soloMonitor && 'table__cell--monitor'
   );
 
   if (error && !cargando) {
@@ -55,7 +59,7 @@ function Table({
   }
 
   return (
-    <div className={cx('table', className)}>
+    <div className={cx('table', compacta && 'table--compacta', className)}>
       <table className="table__element">
         <thead className="table__head">
           <tr>

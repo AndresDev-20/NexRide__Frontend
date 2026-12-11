@@ -1,40 +1,49 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../../../components/Button/Button';
 import Icon from '../../../components/Icon/Icon';
-import Input from '../../../components/Input/Input';
+import Textarea from '../../../components/Textarea/Textarea';
+import PageHeader from '../../../components/PageHeader/PageHeader';
 import EmptyState from '../../../components/EmptyState/EmptyState';
 import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import CheckExito from '../../../components/CheckExito/CheckExito';
 import BuscadorPos from '../components/BuscadorPos/BuscadorPos';
-import LineaCarrito from '../components/LineaCarrito/LineaCarrito';
+import CarritoLineas from '../components/CarritoLineas/CarritoLineas';
 import ClientePos from '../components/ClientePos/ClientePos';
-import CobroModal from '../components/CobroModal/CobroModal';
+import PanelCobro from '../components/PanelCobro/PanelCobro';
 import VentaExitosa from '../components/VentaExitosa/VentaExitosa';
+import TarjetaVenta from '../components/TarjetaVenta/TarjetaVenta';
+import CajaVendedor from '../components/CajaVendedor/CajaVendedor';
+import DisposicionVenta from '../components/DisposicionVenta/DisposicionVenta';
 import { useCarrito } from '../hooks/useCarrito';
 import { useMetodosPago } from '../../compras/hooks/useMetodosPago';
+import { useFinancieras } from '../../financieras/hooks/useFinancieras';
+import { useEstadoCaja } from '../../caja/hooks/useEstadoCaja';
+import { usePedidosCaja } from '../../pedidos/hooks/usePedidosCaja';
 import { registrarVenta } from '../services/ventas.service';
-import { obtenerEstadoCaja } from '../../caja/services/caja.service';
-import { calcularCarrito } from '../utils/calculosVenta';
+import { calcularCarrito, itemsDeCarrito, unidadesPorProducto } from '../utils/calculosVenta';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import { useAtajos } from '../../../hooks/useAtajos';
-import { useContador } from '../../../hooks/useContador';
 import { PERMISOS } from '../../../utils/permisos';
 import { formatoMoneda, formatoNumero } from '../../../utils/formatoMoneda';
-import { cx } from '../../../utils/clases';
 import './PosPage.css';
 
 // Lo que se ve el check antes de mostrar el comprobante
 const DURACION_CHECK = 1300;
 
 /**
- * Punto de venta (pensado para tablet):
- * - Izquierda: buscador grande con foco automático (lector de código o texto) y resultados.
- * - Derecha: cliente (opcional), carrito con cantidades y total en vivo, y Cobrar.
- *   En celular el carrito se abre desde una barra fija abajo.
- * - Cobro: efectivo con cambio, pago mixto o crédito. Al terminar: check animado y comprobante
- *   para imprimir o enviar. El carrito se guarda en el navegador por si se recarga la página.
+ * Punto de venta (pensado para tablet), sin ventanas para cobrar:
+ * - Arriba: la caja (abierta o cerrada) y el vendedor (quien está en sesión).
+ * - "Buscar o escanear": campo grande con foco automático (lector de código o texto) y resultados.
+ *   En computador queda fijo mientras se baja por la venta.
+ * - "Venta": productos con cantidades, precio y descuento por línea, cliente y el cobro (PanelCobro):
+ *   total, forma de pago, medio y valor, notas, "Cancelar venta" y "Cobrar" (o F8).
+ *   En celular y tablet va debajo del buscador y una barra fija con el total lleva al cobro.
+ * - Si los pedidos a caja están activos, quien no cobra pedidos no vende aquí: se le indica que
+ *   use "Pedido a caja" (el backend también lo exige). El cajero ve cuántos pedidos esperan.
+ * Al terminar: check animado y comprobante para imprimir o enviar. El carrito se guarda en el
+ * navegador por si se recarga la página.
  * Atajos: F2 buscar, F4 cliente, F8 cobrar, Supr quitar la última línea.
  */
 function PosPage() {
@@ -43,86 +52,66 @@ function PosPage() {
   const puede = {
     descuentos: tienePermiso(PERMISOS.VENTAS_DESCUENTOS),
     credito: tienePermiso(PERMISOS.VENTAS_CREDITO),
-    abrirCaja: tienePermiso(PERMISOS.CAJA_ABRIR)
+    financiera: tienePermiso(PERMISOS.VENTAS_FINANCIERA),
+    abrirCaja: tienePermiso(PERMISOS.CAJA_ABRIR),
+    enviarPedido: tienePermiso(PERMISOS.PEDIDOS_CREAR),
+    cobrarPedido: tienePermiso(PERMISOS.PEDIDOS_COBRAR)
   };
-  const carrito = useCarrito(usuario?.id);
+  const carrito = useCarrito(usuario?.id, 'pos');
   const metodos = useMetodosPago();
+  const financieras = useFinancieras(puede.financiera);
+  const caja = useEstadoCaja();
+  const pedidos = usePedidosCaja(puede.enviarPedido || puede.cobrarPedido);
   const buscador = useRef(null);
 
-  const [caja, setCaja] = useState({ cargando: true, abierta: false });
-  const [versionCaja, setVersionCaja] = useState(0);
+  const [versionCobro, setVersionCobro] = useState(0);
   const [clienteAbierto, setClienteAbierto] = useState(false);
-  const [cobro, setCobro] = useState({ abierto: false, tipoInicial: 'contado', apertura: 0, volverCredito: false });
   const [vaciando, setVaciando] = useState(false);
-  const [carritoMovil, setCarritoMovil] = useState(false);
   const [check, setCheck] = useState(null);
   const [vendida, setVendida] = useState(null);
 
-  // Estado de la caja: decide si se puede recibir efectivo
-  useEffect(() => {
-    let vigente = true;
-    obtenerEstadoCaja()
-      .then((e) => vigente && setCaja({ cargando: false, abierta: Boolean(e.turno) }))
-      .catch(() => vigente && setCaja({ cargando: false, abierta: false }));
-    return () => {
-      vigente = false;
-    };
-  }, [versionCaja]);
+  // Con pedidos activos, quien no cobra pedidos arma el pedido en "Pedido a caja"
+  const soloPedidos = pedidos.activo && !puede.cobrarPedido;
 
   const totales = calcularCarrito(carrito.lineas);
-  const totalAnimado = useContador(totales.total, 350);
-  const cantidadEnCarrito = useCallback((id) => carrito.lineas.find((l) => l.producto.id === id)?.cantidad ?? 0, [carrito.lineas]);
+  const unidadesEnCarrito = useCallback((id) => unidadesPorProducto(carrito.lineas).get(id) ?? 0, [carrito.lineas]);
+  const conPropuestas = carrito.lineas.some((l) => l.descuento > 0 || l.precioUnitario !== null);
+  const cantidadLineas = carrito.lineas.length;
 
   const enfocarBuscador = () => buscador.current?.focus();
 
-  const agregar = (producto) => {
-    carrito.agregar(producto);
+  const agregar = (producto, presentacion = null) => {
+    carrito.agregar(producto, presentacion);
     enfocarBuscador();
   };
 
-  const abrirCobro = (tipoInicial = 'contado') => {
-    if (!carrito.lineas.length) {
-      toast.aviso('Agrega al menos un producto');
-      return;
-    }
-    if (totales.problemas) {
-      toast.error('Revisa las líneas marcadas en rojo antes de cobrar');
-      return;
-    }
-    setCarritoMovil(false);
-    setCobro((c) => ({ abierto: true, tipoInicial, apertura: c.apertura + 1, volverCredito: false }));
+  // Por qué todavía no se puede cobrar (el panel lo muestra y apaga "Cobrar")
+  const bloqueo = (() => {
+    if (!cantidadLineas) return 'Agrega productos para cobrar';
+    if (totales.problemas) return 'Revisa las líneas marcadas en rojo';
+    if (!puede.descuentos && conPropuestas) return 'No tienes permiso para cambiar precios ni dar descuentos';
+    return null;
+  })();
+
+  const vaciarTodo = () => {
+    carrito.vaciar();
+    setVersionCobro((v) => v + 1);
   };
 
-  // Crédito sin cliente: se cierra el cobro, se escoge el cliente y el cobro vuelve en crédito
-  const escogerClienteParaCredito = () => {
-    setCobro((c) => ({ ...c, abierto: false, volverCredito: true }));
-    setClienteAbierto(true);
-  };
-
-  const cambiarCliente = (cliente) => {
-    carrito.ponerCliente(cliente);
-    if (cobro.volverCredito && cliente) setCobro((c) => ({ abierto: true, tipoInicial: 'credito', apertura: c.apertura + 1, volverCredito: false }));
-  };
-
-  const cobrar = async ({ tipo, pagos, plazoDias }) => {
+  const cobrar = async ({ tipo, pagos, plazoDias, financiacion }) => {
     try {
       const { venta } = await registrarVenta({
         tipo,
         clienteId: carrito.cliente?.id,
         plazoDias,
+        financiacion,
         pagos,
         observaciones: carrito.observaciones.trim() || undefined,
-        items: carrito.lineas.map((l) => ({
-          productoId: l.producto.id,
-          cantidad: l.cantidad,
-          ...(l.precioUnitario !== null ? { precioUnitario: l.precioUnitario } : {}),
-          ...(l.descuento ? { descuento: l.descuento } : {})
-        }))
+        items: itemsDeCarrito(carrito.lineas)
       });
-      setCobro((c) => ({ ...c, abierto: false }));
-      carrito.vaciar();
-      setCheck(venta);
-      setVersionCaja((v) => v + 1);
+      vaciarTodo();
+      setCheck({ titulo: '¡Venta registrada!', detalle: venta.cambio > 0 ? `Cambio: ${formatoMoneda(venta.cambio)}` : `${venta.numero} · ${formatoMoneda(venta.totalCliente ?? venta.total)}` });
+      caja.recargar();
       setTimeout(() => {
         setCheck(null);
         setVendida(venta);
@@ -132,154 +121,126 @@ function PosPage() {
     }
   };
 
+  // Barra de abajo (celular y tablet): baja hasta el pago
+  const irAlCobro = () => document.getElementById('pos-cobro')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   const nuevaVenta = () => {
     setVendida(null);
     setTimeout(enfocarBuscador, 50);
   };
 
-  const hayModal = cobro.abierto || clienteAbierto || Boolean(check) || Boolean(vendida) || vaciando;
+  const hayModal = soloPedidos || clienteAbierto || Boolean(check) || Boolean(vendida) || vaciando;
   useAtajos({
     F2: enfocarBuscador,
     F4: () => setClienteAbierto(true),
-    F8: () => abrirCobro(),
-    Delete: () => carrito.lineas.length && carrito.quitarUltimo()
+    F8: () => document.getElementById('pos-cobro')?.requestSubmit(),
+    Delete: () => cantidadLineas && carrito.quitarUltimo()
   }, { activo: !hayModal });
+
+  if (soloPedidos) {
+    return (
+      <div className="pos">
+        <PageHeader titulo="Vender" />
+        <EmptyState
+          icono="send"
+          titulo="Los pedidos a caja están activos"
+          descripcion="Arma el pedido del cliente en Pedido a caja y la caja lo cobra."
+          accion={puede.enviarPedido && <Link to="/pedidos/nuevo"><Button icono="send">Ir a Pedido a caja</Button></Link>}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="pos">
-      {!caja.cargando && !caja.abierta && (
-        <div className="pos__aviso-caja" role="status">
-          <Icon nombre="lock" tamano={18} />
-          <span>La caja está cerrada: solo se puede cobrar por transferencia, Nequi u otros medios.</span>
-          {puede.abrirCaja && <Link to="/caja" className="pos__abrir-caja">Abrir caja</Link>}
-        </div>
-      )}
+      <PageHeader
+        titulo="Vender"
+        descripcion={caja.cargando ? 'Consultando la caja…' : caja.abierta ? `${caja.nombre || 'Caja'} · abierta` : 'Caja cerrada: solo transferencia, Nequi u otros medios'}
+      />
 
-      <div className="pos__layout">
-        <section className="pos__catalogo" aria-label="Productos">
-          <BuscadorPos ref={buscador} onAgregar={agregar} cantidadEnCarrito={cantidadEnCarrito} />
-          {!carrito.lineas.length && (
-            <div className="pos__bienvenida">
-              <Icon nombre="scan" tamano={40} />
-              <p>Escanea un producto o escribe para buscarlo</p>
-              <ul className="pos__atajos">
-                <li><kbd>F2</kbd> Buscar</li>
-                <li><kbd>F4</kbd> Cliente</li>
-                <li><kbd>F8</kbd> Cobrar</li>
-                <li><kbd>Supr</kbd> Quitar el último</li>
-              </ul>
-            </div>
-          )}
-        </section>
+      <CajaVendedor caja={caja} puedeAbrirCaja={puede.abrirCaja} vendedor={{ nombre: `${usuario?.nombre ?? ''} (tú)`, ayuda: 'La venta queda a tu nombre.' }}>
+        {puede.cobrarPedido && pedidos.activo && pedidos.pendientes > 0 && (
+          <Link to="/pedidos/cobrar" className="pos__pedidos" key={pedidos.pendientes}>
+            <Icon nombre="inbox" tamano={18} />
+            <span><strong>{pedidos.pendientes}</strong> {pedidos.pendientes === 1 ? 'pedido espera' : 'pedidos esperan'} en Cobrar pedidos</span>
+          </Link>
+        )}
+      </CajaVendedor>
 
-        <aside className={cx('pos__carrito', carritoMovil && 'pos__carrito--abierto')} aria-label="Carrito">
-          <div className="pos__carrito-cabecera">
-            <h2>Venta actual</h2>
-            <div className="pos__carrito-botones">
-              {carrito.lineas.length > 0 && <Button variante="ghost" tamano="sm" icono="trash" onClick={() => setVaciando(true)}>Vaciar</Button>}
-              <Button variante="ghost" tamano="sm" icono="close" soloIcono aria-label="Cerrar carrito" className="pos__cerrar-movil" onClick={() => setCarritoMovil(false)} />
-            </div>
-          </div>
+      <DisposicionVenta
+        lateral={(
+          <TarjetaVenta icono="search" titulo="Buscar o escanear" descripcion="Nombre, referencia, código de barras o moto.">
+            <BuscadorPos ref={buscador} onAgregar={agregar} unidadesEnCarrito={unidadesEnCarrito} />
+          </TarjetaVenta>
+        )}
+        barra={{
+          cantidad: cantidadLineas,
+          total: totales.total,
+          onVer: irAlCobro,
+          accion: <Button icono="wallet" onClick={irAlCobro} disabled={!cantidadLineas}>Cobrar</Button>
+        }}
+      >
+        <TarjetaVenta
+          icono="cart"
+          titulo="Venta"
+          descripcion={cantidadLineas ? `${cantidadLineas} producto(s) · ${formatoNumero(totales.unidades)} unidad(es)` : 'Aún no hay productos.'}
+          contador={cantidadLineas}
+        >
+          <CarritoLineas carrito={carrito} puedeDescuentos={puede.descuentos} textoVacio="Busca o escanea un producto para empezar la venta." />
 
           <ClientePos
             cliente={carrito.cliente}
             abierto={clienteAbierto}
             onAbrir={() => setClienteAbierto(true)}
             onCerrar={() => setClienteAbierto(false)}
-            onCambiar={cambiarCliente}
+            onCambiar={carrito.ponerCliente}
           />
 
-          {carrito.lineas.length === 0 ? (
-            <EmptyState compacto icono="cart" titulo="Carrito vacío" descripcion="Los productos que agregues aparecen aquí" />
-          ) : (
-            <ul className="pos__lineas">
-              {carrito.lineas.map((linea) => (
-                <LineaCarrito
-                  key={linea.producto.id}
-                  linea={linea}
-                  puedeDescuentos={puede.descuentos}
-                  onCambiar={(cambios) => carrito.cambiar(linea.producto.id, cambios)}
-                  onQuitar={() => carrito.quitar(linea.producto.id)}
-                />
-              ))}
-            </ul>
-          )}
-
-          {carrito.lineas.length > 0 && (
-            <Input placeholder="Nota para el comprobante (opcional)" aria-label="Nota de la venta" value={carrito.observaciones} onChange={(e) => carrito.ponerObservaciones(e.target.value)} maxLength={500} />
-          )}
-
-          <dl className="pos__totales">
-            <div>
-              <dt>{formatoNumero(totales.unidades)} unidad(es)</dt>
-              <dd className="tabular">{formatoMoneda(totales.subtotal)}</dd>
-            </div>
-            {totales.descuento > 0 && (
-              <div className="pos__descuento">
-                <dt>Descuento</dt>
-                <dd className="tabular">− {formatoMoneda(totales.descuento)}</dd>
-              </div>
+          <PanelCobro
+            key={versionCobro}
+            total={totales.total}
+            subtotal={totales.subtotal}
+            descuento={totales.descuento}
+            iva={totales.iva}
+            cliente={carrito.cliente}
+            metodos={metodos}
+            cajaAbierta={caja.abierta}
+            puedeCredito={puede.credito}
+            puedeFinanciera={puede.financiera}
+            financieras={financieras}
+            puedeDescuentos={puede.descuentos}
+            bloqueo={bloqueo}
+            notas={(
+              <Textarea
+                etiqueta="Notas"
+                placeholder="Opcional. Sale en el comprobante"
+                filas={2}
+                value={carrito.observaciones}
+                onChange={(e) => carrito.ponerObservaciones(e.target.value)}
+                maxLength={500}
+              />
             )}
-            {totales.iva > 0 && (
-              <div className="pos__iva">
-                <dt>IVA incluido</dt>
-                <dd className="tabular">{formatoMoneda(totales.iva)}</dd>
-              </div>
-            )}
-            <div className="pos__total">
-              <dt>Total</dt>
-              <dd className="tabular">{formatoMoneda(Math.round(totalAnimado))}</dd>
-            </div>
-          </dl>
-
-          <Button tamano="lg" icono="wallet" anchoCompleto onClick={() => abrirCobro()} disabled={!carrito.lineas.length || totales.problemas} className="pos__cobrar">
-            Cobrar <kbd>F8</kbd>
-          </Button>
-        </aside>
-
-        {/* Celular: barra fija con el total que abre el carrito */}
-        <div className="pos__barra-movil">
-          <button type="button" className="pos__ver-carrito" onClick={() => setCarritoMovil(true)}>
-            <Icon nombre="cart" tamano={20} />
-            <span>{carrito.lineas.length} producto(s)</span>
-            <strong className="tabular">{formatoMoneda(totales.total)}</strong>
-          </button>
-          <Button icono="wallet" onClick={() => abrirCobro()} disabled={!carrito.lineas.length || totales.problemas}>Cobrar</Button>
-        </div>
-      </div>
-
-      <CobroModal
-        key={cobro.apertura}
-        abierto={cobro.abierto}
-        tipoInicial={cobro.tipoInicial}
-        total={totales.total}
-        cliente={carrito.cliente}
-        metodos={metodos}
-        cajaAbierta={caja.abierta}
-        puedeCredito={puede.credito}
-        onEscogerCliente={escogerClienteParaCredito}
-        onClose={() => setCobro((c) => ({ ...c, abierto: false }))}
-        onCobrar={cobrar}
-      />
+            onEscogerCliente={() => setClienteAbierto(true)}
+            onCancelar={cantidadLineas ? () => setVaciando(true) : null}
+            onCobrar={cobrar}
+          />
+        </TarjetaVenta>
+      </DisposicionVenta>
 
       <ConfirmDialog
         abierto={vaciando}
-        titulo="¿Vaciar el carrito?"
+        titulo="¿Cancelar la venta?"
         mensaje="Se quitan todos los productos y el cliente de esta venta."
-        textoConfirmar="Sí, vaciar"
+        textoConfirmar="Sí, cancelar"
         onConfirm={() => {
-          carrito.vaciar();
+          vaciarTodo();
           setVaciando(false);
           enfocarBuscador();
         }}
         onCancel={() => setVaciando(false)}
       />
 
-      <CheckExito
-        visible={Boolean(check)}
-        titulo="¡Venta registrada!"
-        detalle={check && (check.cambio > 0 ? `Cambio: ${formatoMoneda(check.cambio)}` : `${check.numero} · ${formatoMoneda(check.total)}`)}
-      />
+      <CheckExito visible={Boolean(check)} titulo={check?.titulo} detalle={check?.detalle} />
       <VentaExitosa venta={vendida} formatoComprobante="tirilla" onNuevaVenta={nuevaVenta} />
     </div>
   );

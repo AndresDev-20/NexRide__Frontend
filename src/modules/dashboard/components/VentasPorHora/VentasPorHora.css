@@ -1,4 +1,0 @@
-.ventas-por-hora {
-  min-width: 0;
-  animation: slide-up var(--duration-slow) var(--ease-out) 0.1s backwards;
-}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import PageHeader from '../../../components/PageHeader/PageHeader';
 import Card from '../../../components/Card/Card';
@@ -7,6 +8,7 @@ import Button from '../../../components/Button/Button';
 import Avatar from '../../../components/Avatar/Avatar';
 import Badge from '../../../components/Badge/Badge';
 import AparienciaAjustes from '../../../components/AparienciaAjustes/AparienciaAjustes';
+import ConfirmDialog from '../../../components/ConfirmDialog/ConfirmDialog';
 import { actualizarPerfil, cambiarPassword } from '../services/auth.service';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
@@ -17,11 +19,26 @@ import './PerfilPage.css';
 
 /**
  * Mi perfil: ver y editar mis datos de contacto, y cambiar mi contraseña.
- * Al cambiar la contraseña las demás sesiones se cierran y esta sigue con el token nuevo.
+ * Al cambiar la contraseña las demás sesiones se cierran y esta sigue con la sesión nueva.
+ * "Cerrar sesión en todos los equipos" cierra todas, incluida esta (pide confirmación).
  */
 function PerfilPage() {
-  const { usuario, permisos, actualizarPerfil: aplicarPerfil, actualizarToken } = useAuth();
+  const { usuario, permisos, actualizarPerfil: aplicarPerfil, establecerSesion, cerrarTodasLasSesiones } = useAuth();
   const toast = useToast();
+  const [confirmarCierre, setConfirmarCierre] = useState(false);
+  const [cerrando, setCerrando] = useState(false);
+
+  const cerrarTodas = async () => {
+    setCerrando(true);
+    try {
+      await cerrarTodasLasSesiones();
+      toast.info('Se cerraron tus sesiones en todos los equipos');
+    } catch (error) {
+      toast.error(error.message);
+      setCerrando(false);
+      setConfirmarCierre(false);
+    }
+  };
 
   const datos = useForm({
     defaultValues: { nombre: usuario.nombre, email: usuario.email, telefono: usuario.telefono ?? '' }
@@ -46,8 +63,7 @@ function PerfilPage() {
 
   const guardarClave = async (valores) => {
     try {
-      const { token } = await cambiarPassword(valores);
-      actualizarToken(token);
+      establecerSesion(await cambiarPassword(valores));
       clave.reset();
       toast.exito('Tu contraseña se cambió. Las demás sesiones se cerraron');
     } catch (error) {
@@ -154,10 +170,33 @@ function PerfilPage() {
           </form>
         </Card>
 
+        <Card titulo="Sesiones" descripcion="Si usaste el sistema en un equipo ajeno o perdiste un celular">
+          <div className="perfil-page__form">
+            <p className="perfil-page__nota">
+              Cierra tu sesión en todos los equipos donde entraste, incluido este. Después tendrás que volver a entrar con tu contraseña.
+            </p>
+            <div className="perfil-page__actions">
+              <Button variante="danger" icono="logout" onClick={() => setConfirmarCierre(true)}>
+                Cerrar sesión en todos los equipos
+              </Button>
+            </div>
+          </div>
+        </Card>
+
         <Card titulo="Apariencia" descripcion="Se guarda solo en este equipo" className="perfil-page__apariencia">
           <AparienciaAjustes />
         </Card>
       </div>
+
+      <ConfirmDialog
+        abierto={confirmarCierre}
+        titulo="¿Cerrar sesión en todos los equipos?"
+        mensaje="Se cerrará tu sesión en todos los equipos, también en este."
+        textoConfirmar="Sí, cerrar todas"
+        cargando={cerrando}
+        onConfirm={cerrarTodas}
+        onCancel={() => setConfirmarCierre(false)}
+      />
     </div>
   );
 }

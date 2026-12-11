@@ -1,6 +1,6 @@
 .topbar {
   position: sticky;
-  top: 0;
+  top: var(--alto-banner-soporte, 0);
   z-index: var(--z-topbar);
   display: flex;
   align-items: center;

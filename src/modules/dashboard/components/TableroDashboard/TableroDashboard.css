@@ -1,65 +1,99 @@
-.tablero-dashboard {
+/* El dashboard del inicio. Base: móvil (una columna) */
+.tablero-dashboard,
+.tablero-dashboard__contenido {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
 }
 
-/* Móvil: una columna. Laptop: gráficas a la izquierda y columna lateral fija a la derecha */
-.tablero-dashboard__grid {
+/* Mientras llega el periodo nuevo, lo anterior se atenúa un poco */
+.tablero-dashboard__contenido {
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.tablero-dashboard--actualizando .tablero-dashboard__contenido {
+  opacity: 0.6;
+}
+
+.tablero-dashboard__kpis,
+.tablero-dashboard__operacion,
+.tablero-dashboard__graficas,
+.tablero-dashboard__rankings,
+.tablero-dashboard__final {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
-.tablero-dashboard__main,
-.tablero-dashboard__side {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
+.tablero-dashboard__graficas > *,
+.tablero-dashboard__rankings > *,
+.tablero-dashboard__final > * {
   min-width: 0;
 }
 
-/* Tendencia y medios de pago: uno debajo del otro en móvil, lado a lado desde tablet */
-.tablero-dashboard__fila {
-  display: grid;
-  gap: var(--space-4);
-}
-
+/* Tablet: indicadores y operación de a dos (o tres) */
 @media (min-width: 768px) {
-  .tablero-dashboard__fila {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-items: start;
+  .tablero-dashboard__kpis,
+  .tablero-dashboard__operacion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* En tablet la columna lateral pasa a dos columnas debajo de las gráficas */
-  .tablero-dashboard__side {
-    display: grid;
+  .tablero-dashboard__kpis--3,
+  .tablero-dashboard__kpis--6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tablero-dashboard__rankings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
-}
 
-@media (min-width: 1024px) {
-  .tablero-dashboard__grid {
-    grid-template-columns: minmax(0, 1fr) 21rem;
-    align-items: start;
-  }
-
-  .tablero-dashboard__side {
-    display: flex;
-    align-items: stretch;
-  }
-
-  .tablero-dashboard__fila {
+  .tablero-dashboard__rankings--uno {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (min-width: 1440px) {
-  .tablero-dashboard__grid {
-    grid-template-columns: minmax(0, 1fr) 24rem;
+/* Laptop: gráfica grande con la dona al lado; operación en una fila */
+@media (min-width: 1024px) {
+  .tablero-dashboard__operacion {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 
-  .tablero-dashboard__fila {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  .tablero-dashboard__graficas {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    align-items: stretch;
+  }
+
+  .tablero-dashboard__final {
+    grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+    align-items: start;
+  }
+
+  .tablero-dashboard__final > :only-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Monitor: los seis indicadores en una sola fila */
+@media (min-width: 1440px) {
+  .tablero-dashboard__kpis--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .tablero-dashboard__kpis--5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .tablero-dashboard__kpis--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tablero-dashboard__graficas {
+    grid-template-columns: minmax(0, 2.3fr) minmax(22rem, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tablero-dashboard__contenido {
+    transition: none;
   }
 }

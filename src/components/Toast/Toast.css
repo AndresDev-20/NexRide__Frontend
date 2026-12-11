@@ -47,6 +47,21 @@
   color: var(--color-text-muted);
 }
 
+.toast__accion {
+  margin-top: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-on-primary);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.toast__accion:active {
+  transform: scale(0.96);
+}
+
 .toast__close {
   display: grid;
   place-items: center;

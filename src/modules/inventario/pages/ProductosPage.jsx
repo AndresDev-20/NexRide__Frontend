@@ -18,6 +18,8 @@ import { listarProductos, buscarPorCodigo, exportarProductos } from '../services
 import { listarCategorias, listarMarcasParaSelect } from '../services/catalogos.service';
 import { obtenerAlertas, obtenerValorizado } from '../services/inventario.service';
 import { useListado } from '../../../hooks/useListado';
+import { useLimitePlan } from '../../../hooks/useLimitePlan';
+import AvisoPlan from '../../../components/AvisoPlan/AvisoPlan';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 import { PERMISOS } from '../../../utils/permisos';
@@ -55,6 +57,7 @@ function ProductosPage() {
   const [exportando, setExportando] = useState(false);
 
   const { datos, meta, cargando, error, recargar, reemplazar } = useListado(listarProductos, filtros);
+  const limite = useLimitePlan('productos', datos);
 
   useEffect(() => {
     Promise.all([listarCategorias({ arbol: true }), listarMarcasParaSelect()])
@@ -104,7 +107,7 @@ function ProductosPage() {
         </span>
       )
     },
-    { clave: 'codigoBarras', titulo: 'Código', ocultarEnMovil: true, render: (p) => <code className="productos-page__codigo">{p.codigoBarras}</code> },
+    { clave: 'codigoBarras', titulo: 'Código', ocultarEnMovil: true, soloMonitor: true, render: (p) => <code className="productos-page__codigo">{p.codigoBarras}</code> },
     { clave: 'categoria', titulo: 'Categoría', ocultarEnMovil: true, render: (p) => p.categoria?.nombre || <span className="productos-page__muted">—</span> },
     { clave: 'stock', titulo: 'Stock', render: (p) => <EstadoStock producto={p} /> },
     { clave: 'precioVenta', titulo: 'Precio', alinear: 'derecha', render: (p) => <strong className="tabular">{formatoMoneda(p.precioVenta)}</strong> },
@@ -115,6 +118,7 @@ function ProductosPage() {
         titulo: 'Margen',
         alinear: 'derecha',
         ocultarEnMovil: true,
+        soloMonitor: true,
         render: (p) => <span className={p.margen < 0 ? 'productos-page__margen--negativo tabular' : 'tabular'}>{formatoPorcentaje(p.margen)}</span>
       }
     ] : []),
@@ -148,10 +152,21 @@ function ProductosPage() {
             <Button variante="secondary" icono="scan" onClick={() => setEscaneando(true)}>Escanear</Button>
             {puede.exportar && <Button variante="secondary" icono="download" onClick={exportar} cargando={exportando}>Exportar</Button>}
             {puede.importar && <Button variante="secondary" icono="upload" onClick={() => navegar('/inventario/importar')}>Importar</Button>}
-            {puede.crear && <Button icono="plus" onClick={() => navegar('/inventario/productos/nuevo')}>Nuevo producto</Button>}
+            {puede.crear && (
+              <Button
+                icono="plus"
+                onClick={() => navegar('/inventario/productos/nuevo')}
+                disabled={limite?.lleno}
+                title={limite?.lleno ? 'Llegaste al tope de productos de tu plan' : undefined}
+              >
+                Nuevo producto
+              </Button>
+            )}
           </>
         )}
       />
+
+      <AvisoPlan tipo="productos" limite={limite} />
 
       <section className="productos-page__resumen" aria-label="Resumen del inventario">
         <StatCard titulo={hayFiltros ? 'Resultados' : 'Productos'} valor={meta?.total ?? 0} icono="box" cargando={!meta} />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import PageHeader from '../../../components/PageHeader/PageHeader';
+import BotonHistorial from '../../administracion/components/BotonHistorial/BotonHistorial';
 import Card from '../../../components/Card/Card';
 import Button from '../../../components/Button/Button';
 import Badge from '../../../components/Badge/Badge';
@@ -19,6 +20,7 @@ import { useToast } from '../../../hooks/useToast';
 import { PERMISOS } from '../../../utils/permisos';
 import { formatoMoneda, formatoNumero, formatoPorcentaje } from '../../../utils/formatoMoneda';
 import { formatearFecha, formatearFechaHora } from '../../../utils/fechas';
+import { cantidadDetalle, presentacionDetalle } from '../../inventario/utils/presentaciones';
 import './CompraDetallePage.css';
 
 /**
@@ -110,7 +112,12 @@ function CompraDetallePage() {
         </Link>
       )
     },
-    { clave: 'cantidad', titulo: 'Cant.', alinear: 'derecha', render: (d) => <span className="tabular">{formatoNumero(d.cantidad)}</span> },
+    { clave: 'cantidad', titulo: 'Cant.', alinear: 'derecha', render: (d) => (
+      <span className="tabular compra-detalle__cantidad">
+        {formatoNumero(cantidadDetalle(d))}
+        {presentacionDetalle(d) && <small>{presentacionDetalle(d)}</small>}
+      </span>
+    ) },
     { clave: 'costoUnitario', titulo: 'Costo', alinear: 'derecha', render: (d) => <span className="tabular">{formatoMoneda(d.costoUnitario)}</span> },
     { clave: 'descuento', titulo: 'Desc.', alinear: 'derecha', ocultarEnMovil: true, render: (d) => (d.descuento ? <span className="tabular">{formatoMoneda(d.descuento)}</span> : '—') },
     { clave: 'iva', titulo: 'IVA', alinear: 'derecha', ocultarEnMovil: true, render: (d) => (d.ivaPorcentaje ? formatoPorcentaje(d.ivaPorcentaje, 2) : '—') },
@@ -133,8 +140,13 @@ function CompraDetallePage() {
         titulo={`Compra ${compra.numero}`}
         descripcion={`${formatearFecha(compra.fecha)} · ${compra.proveedor?.nombre}`}
         volverA="/compras"
-        acciones={puede.anular && !anulada && (
-          <Button variante="danger" icono="close" onClick={() => setAnular((a) => ({ abierto: true, apertura: a.apertura + 1 }))}>Anular compra</Button>
+        acciones={(
+          <>
+            <BotonHistorial entidad="compras" id={compra.id} />
+            {puede.anular && !anulada && (
+              <Button variante="danger" icono="close" onClick={() => setAnular((a) => ({ abierto: true, apertura: a.apertura + 1 }))}>Anular compra</Button>
+            )}
+          </>
         )}
       />
 
@@ -194,7 +206,7 @@ function CompraDetallePage() {
 
       <div className="compra-detalle__grid">
         <Card titulo="Productos" sinPadding>
-          <Table columnas={columnas} datos={compra.detalles} />
+          <Table columnas={columnas} datos={compra.detalles} compacta />
         </Card>
 
         <div className="compra-detalle__lateral">

@@ -1,0 +1,28 @@
+.campos-pago-gasto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.campos-pago-gasto__caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.campos-pago-gasto__aviso {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-info-soft);
+  font-size: var(--text-sm);
+  color: var(--color-info);
+}
+
+.campos-pago-gasto__aviso--error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  animation: shake 0.4s var(--ease-out);
+}

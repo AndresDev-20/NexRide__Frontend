@@ -1,0 +1,31 @@
+.subir-conteo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.subir-conteo__texto {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.subir-conteo__error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 18rem;
+  overflow-y: auto;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  animation: slide-up var(--duration-base) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subir-conteo__error {
+    animation: none;
+  }
+}

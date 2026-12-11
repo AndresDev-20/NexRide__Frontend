@@ -13,13 +13,20 @@ const sumarDias = (fecha, dias) => {
   return d.toISOString().slice(0, 10);
 };
 
+// Caja escogida en la línea (null = por unidad)
+export const presentacionDe = (linea) => linea.producto?.presentaciones?.find((p) => String(p.id) === String(linea.presentacionId)) ?? null;
+
 /**
- * Una línea: { cantidad, costoUnitario, descuento, ivaPorcentaje }
+ * Una línea: { cantidad, costoUnitario, descuento, ivaPorcentaje } y, si va por caja, su
+ * presentación: cantidad y costo son por caja.
  * subtotal = cantidad × costo − descuento; IVA sobre el subtotal;
- * costoNeto = subtotal / cantidad (con descuento y SIN IVA): es el que entra al costo promedio.
+ * unidades = cantidad × unidades de la caja (lo que sube el stock);
+ * costoNeto = subtotal / unidades (con descuento y SIN IVA, por unidad): entra al costo promedio.
  */
-export const calcularLinea = ({ cantidad, costoUnitario, descuento, ivaPorcentaje }) => {
+export const calcularLinea = (linea) => {
+  const { cantidad, costoUnitario, descuento, ivaPorcentaje } = linea;
   const cant = Number(cantidad) || 0;
+  const unidades = cant * (presentacionDe(linea)?.unidades ?? 1);
   const bruto = redondear(cant * (Number(costoUnitario) || 0));
   const desc = redondear(Number(descuento) || 0);
   const subtotal = redondear(bruto - desc);
@@ -30,7 +37,8 @@ export const calcularLinea = ({ cantidad, costoUnitario, descuento, ivaPorcentaj
     subtotal,
     iva,
     total: redondear(subtotal + iva),
-    costoNeto: cant > 0 ? redondear(subtotal / cant) : 0,
+    unidades,
+    costoNeto: unidades > 0 ? redondear(subtotal / unidades) : 0,
     descuentoInvalido: desc > bruto
   };
 };

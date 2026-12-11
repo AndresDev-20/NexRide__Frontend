@@ -1,0 +1,75 @@
+/* Total de la venta o del pedido: azul noche con el valor en cian (igual en claro y oscuro). Base: móvil */
+.total-venta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--nx-night-900) 0%, var(--nx-night-700) 55%, var(--nx-blue-700) 100%);
+  color: var(--nx-silver-50);
+  box-shadow: var(--shadow-md);
+}
+
+/* Brillo cian en la esquina */
+.total-venta::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -15%;
+  width: 55%;
+  height: 200%;
+  background: radial-gradient(closest-side, rgb(34 211 238 / 0.25), transparent);
+  pointer-events: none;
+}
+
+.total-venta__desglose {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px dashed rgb(255 255 255 / 0.25);
+  font-size: var(--text-sm);
+}
+
+.total-venta__desglose div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--nx-silver-300);
+}
+
+.total-venta__desglose dd {
+  font-weight: var(--font-semibold);
+  color: var(--nx-silver-50);
+}
+
+.total-venta__fila {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-weight: var(--font-bold);
+}
+
+.total-venta__fila strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+  color: var(--nx-cyan-300);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .total-venta {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .total-venta__fila strong {
+    font-size: var(--text-4xl);
+  }
+}

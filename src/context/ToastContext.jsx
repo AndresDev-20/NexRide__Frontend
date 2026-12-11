@@ -6,6 +6,8 @@ import ToastContainer from '../components/Toast/ToastContainer';
  *   const toast = useToast();
  *   toast.exito('Venta registrada');
  *   toast.error('No hay stock suficiente', { titulo: 'No se pudo vender' });
+ *   toast.info('P-00012 de Juan', { titulo: 'Nuevo pedido', accion: { texto: 'Cobrar', onClick } });
+ * `accion` agrega un botón; al tocarlo se ejecuta y el toast se cierra.
  */
 
 const DURACION_POR_DEFECTO = 4000;
@@ -27,14 +29,14 @@ export function ToastProvider({ children }) {
     }, DURACION_SALIDA);
   }, []);
 
-  const mostrar = useCallback((tipo, mensaje, { titulo, duracion = DURACION_POR_DEFECTO } = {}) => {
+  const mostrar = useCallback((tipo, mensaje, { titulo, duracion = DURACION_POR_DEFECTO, accion } = {}) => {
     contador.current += 1;
     const id = contador.current;
     setToasts((lista) => {
       // Si el mismo mensaje ya está en pantalla no se repite (por ejemplo, el aviso de sesión
       // cerrada y el error de la petición que la detectó)
       if (lista.some((t) => t.mensaje === mensaje && !t.saliendo)) return lista;
-      return [...lista.slice(-(MAXIMO_VISIBLES - 1)), { id, tipo, mensaje, titulo, duracion }];
+      return [...lista.slice(-(MAXIMO_VISIBLES - 1)), { id, tipo, mensaje, titulo, duracion, accion }];
     });
     if (duracion > 0) setTimeout(() => cerrar(id), duracion);
     return id;

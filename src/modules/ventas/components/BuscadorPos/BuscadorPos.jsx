@@ -6,19 +6,24 @@ import { listarProductos, buscarPorCodigo } from '../../../inventario/services/p
 import { useDebounce } from '../../../../hooks/useDebounce';
 import { formatoMoneda, formatoNumero } from '../../../../utils/formatoMoneda';
 import { cx } from '../../../../utils/clases';
+import { cantidadDe, desgloseStock, etiquetaPresentacion } from '../../../inventario/utils/presentaciones';
 import './BuscadorPos.css';
 
 // Parece un código de barras o una referencia (sin espacios): primero se busca exacto
 const pareceCodigo = (texto) => /^[A-Za-z0-9-]{4,30}$/.test(texto);
 
 /**
- * Buscador del punto de venta: un solo campo grande para el lector de código de barras y para
- * buscar escribiendo (nombre, referencia o moto).
- * - Enter: si es un código, agrega ese producto; si no, agrega el primer resultado.
- * - Los resultados salen como tarjetas grandes (cómodas en tablet); agotados, deshabilitados.
- * - `ref` permite enfocar el campo desde afuera (atajo F2).
+ * "Buscar o escanear" del punto de venta: un solo campo grande para el lector de código de barras
+ * y para buscar escribiendo (nombre, referencia o moto).
+ * - Sin búsqueda muestra "Listo para vender".
+ * - Enter: si es un código, agrega ese producto; si no, agrega el único resultado.
+ * - Los resultados salen como filas grandes con foto, precio y stock (cómodas en tablet);
+ *   tocar una fila la agrega. Los agotados salen apagados.
+ * - Si el producto viene en caja, la fila trae un botón por opción ("Suelta", "Caja x 20")
+ *   con su precio. Escanear el código de la caja agrega la caja.
+ * - `ref` permite enfocar el campo desde afuera (atajo F2). `textoF8`: qué hace F8 (Cobrar o Enviar).
  */
-function BuscadorPos({ ref, onAgregar, cantidadEnCarrito }) {
+function BuscadorPos({ ref, onAgregar, unidadesEnCarrito, textoF8 = 'Cobrar' }) {
   const [texto, setTexto] = useState('');
   const [error, setError] = useState(null);
   const [resultado, setResultado] = useState({ clave: '', productos: [] });
@@ -27,7 +32,7 @@ function BuscadorPos({ ref, onAgregar, cantidadEnCarrito }) {
   useEffect(() => {
     if (busqueda.length < 2) return undefined;
     let vigente = true;
-    listarProductos({ q: busqueda, estado: 'activos', limit: 12 })
+    listarProductos({ q: busqueda, estado: 'activos', limit: 15 })
       .then(({ datos }) => vigente && setResultado({ clave: busqueda, productos: datos }))
       .catch(() => vigente && setResultado({ clave: busqueda, productos: [] }));
     return () => {
@@ -39,20 +44,29 @@ function BuscadorPos({ ref, onAgregar, cantidadEnCarrito }) {
   const cargando = hayBusqueda && resultado.clave !== busqueda;
   const productos = hayBusqueda && !cargando ? resultado.productos : [];
 
-  const agregar = (producto) => {
-    if (producto.stock - (cantidadEnCarrito(producto.id) || 0) <= 0) {
-      setError(`${producto.nombre} está agotado`);
-      return;
-    }
-    onAgregar(producto);
+  const limpiar = () => {
     setTexto('');
     setError(null);
   };
 
+  // Sin presentación escogida: suelto si se vende suelto; si no, su primera caja
+  const agregar = (producto, presentacion = producto.vendePorUnidad === false ? producto.presentaciones?.[0] : null) => {
+    const disponible = producto.stock - (unidadesEnCarrito(producto.id) || 0);
+    if (disponible <= 0) {
+      setError(`${producto.nombre} está agotado`);
+      return;
+    }
+    if (presentacion && disponible < presentacion.unidades) {
+      setError(`No alcanza para una ${etiquetaPresentacion(presentacion).toLowerCase()}: quedan ${formatoNumero(disponible)} unidades`);
+      return;
+    }
+    onAgregar(producto, presentacion ?? null);
+    limpiar();
+  };
+
   const alPresionar = async (evento) => {
     if (evento.key === 'Escape') {
-      setTexto('');
-      setError(null);
+      limpiar();
       return;
     }
     if (evento.key !== 'Enter') return;
@@ -61,7 +75,11 @@ function BuscadorPos({ ref, onAgregar, cantidadEnCarrito }) {
     if (!valor) return;
     if (pareceCodigo(valor)) {
       try {
-        agregar(await buscarPorCodigo(valor));
+        const encontrado = await buscarPorCodigo(valor);
+        // Si se escaneó el código de la caja, entra la caja
+        const caja = encontrado.presentaciones?.find((p) => p.id === encontrado.presentacionId);
+        if (caja) agregar(encontrado, caja);
+        else agregar(encontrado);
         return;
       } catch {
         // No es un código exacto: se intenta con los resultados de la búsqueda
@@ -71,15 +89,27 @@ function BuscadorPos({ ref, onAgregar, cantidadEnCarrito }) {
     else setError(productos.length ? 'Escoge el producto en la lista' : `No hay productos con "${valor}"`);
   };
 
+  // Stock que queda y su color
+  const stockDe = (p) => {
+    const disponible = p.stock - (unidadesEnCarrito(p.id) || 0);
+    return {
+      disponible,
+      clase: cx('buscador-pos__stock', disponible <= 0 && 'buscador-pos__stock--agotado', disponible > 0 && disponible <= p.stockMinimo && 'buscador-pos__stock--bajo'),
+      texto: disponible <= 0 ? 'Agotado' : `${formatoNumero(disponible)} und disp.`,
+      // Con cajas: "19 cajas + 97 sueltas"
+      desglose: disponible > 0 ? desgloseStock(disponible, p.presentaciones) : null
+    };
+  };
+
   return (
     <div className="buscador-pos">
       <div key={error ?? 'ok'} className={cx('buscador-pos__campo', error && 'buscador-pos__campo--error')}>
-        <Icon nombre="barcode" tamano={26} className="buscador-pos__icono" />
+        <Icon nombre="barcode" tamano={22} className="buscador-pos__icono" />
         <input
           ref={ref}
           type="search"
           className="buscador-pos__input"
-          placeholder="Escanea o busca un producto"
+          placeholder="Nombre, referencia, código de barras o moto y Enter"
           value={texto}
           onChange={(e) => { setTexto(e.target.value); setError(null); }}
           onKeyDown={alPresionar}
@@ -88,34 +118,84 @@ function BuscadorPos({ ref, onAgregar, cantidadEnCarrito }) {
           aria-label="Buscar producto o escanear código"
           aria-describedby="buscador-pos-ayuda"
         />
-        <kbd className="buscador-pos__tecla">F2</kbd>
+        {texto ? (
+          <button type="button" className="buscador-pos__limpiar" onClick={() => { limpiar(); ref?.current?.focus(); }} aria-label="Limpiar búsqueda">
+            <Icon nombre="close" tamano={18} />
+          </button>
+        ) : (
+          <kbd className="buscador-pos__tecla">F2</kbd>
+        )}
       </div>
-      <p id="buscador-pos-ayuda" className={cx('buscador-pos__ayuda', error && 'buscador-pos__ayuda--error')} role={error ? 'alert' : undefined}>
-        {error ?? 'Enter agrega el producto · Esc limpia'}
-      </p>
+      {error && <p id="buscador-pos-ayuda" className="buscador-pos__error" role="alert">{error}</p>}
+
+      {!hayBusqueda && (
+        <div className="buscador-pos__listo">
+          <span className="buscador-pos__listo-icono"><Icon nombre="barcode" tamano={30} /></span>
+          <p className="buscador-pos__listo-titulo">Listo para vender</p>
+          <p className="buscador-pos__listo-texto">Escribe para buscar o escanea el código de barras con el lector.</p>
+          <ul className="buscador-pos__atajos">
+            <li><kbd>F2</kbd> Buscar</li>
+            <li><kbd>F4</kbd> Cliente</li>
+            <li><kbd>F8</kbd> {textoF8}</li>
+            <li><kbd>Supr</kbd> Quitar el último</li>
+          </ul>
+        </div>
+      )}
 
       {cargando && (
-        <div className="buscador-pos__resultados">{Array.from({ length: 4 }, (_, i) => <Skeleton key={i} forma="rectangulo" alto="5.5rem" />)}</div>
+        <div className="buscador-pos__resultados" aria-busy="true">
+          {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} forma="rectangulo" alto="4.5rem" />)}
+        </div>
       )}
 
       {productos.length > 0 && (
         <ul className="buscador-pos__resultados" aria-label="Resultados">
           {productos.map((p, i) => {
-            const disponible = p.stock - (cantidadEnCarrito(p.id) || 0);
+            const stock = stockDe(p);
+            const info = (
+              <>
+                <ProductoMiniatura imagenUrl={p.imagenUrl} nombre={p.nombre} tamano="md" />
+                <span className="buscador-pos__info">
+                  <span className="buscador-pos__nombre">{p.nombre}</span>
+                  <span className="buscador-pos__ref">{p.referencia}{p.marca ? ` · ${p.marca.nombre}` : ''}</span>
+                  <span className={stock.clase}>
+                    {stock.texto}
+                    {stock.desglose && <span className="buscador-pos__desglose"> · {stock.desglose}</span>}
+                  </span>
+                </span>
+              </>
+            );
+
+            if (p.presentaciones?.length) {
+              return (
+                <li key={p.id} className="cascade-item" style={{ '--stagger-index': i }}>
+                  <div className={cx('buscador-pos__producto', 'buscador-pos__producto--opciones', stock.disponible <= 0 && 'buscador-pos__producto--agotado')}>
+                    {info}
+                    <span className="buscador-pos__opciones">
+                      {p.vendePorUnidad !== false && (
+                        <button type="button" className="buscador-pos__opcion" onClick={() => agregar(p, null)} disabled={stock.disponible <= 0}>
+                          <span>Suelta</span>
+                          <strong className="tabular">{formatoMoneda(p.precioVenta)}</strong>
+                        </button>
+                      )}
+                      {p.presentaciones.map((caja) => (
+                        <button key={caja.id} type="button" className="buscador-pos__opcion" onClick={() => agregar(p, caja)} disabled={stock.disponible < caja.unidades}>
+                          <span>{etiquetaPresentacion(caja)}</span>
+                          <strong className="tabular">{formatoMoneda(caja.precioVenta)}</strong>
+                          <small className="buscador-pos__opcion-stock tabular">{cantidadDe(Math.max(0, Math.floor(stock.disponible / caja.unidades)), caja)} disp.</small>
+                        </button>
+                      ))}
+                    </span>
+                  </div>
+                </li>
+              );
+            }
             return (
               <li key={p.id} className="cascade-item" style={{ '--stagger-index': i }}>
-                <button type="button" className={cx('buscador-pos__producto', disponible <= 0 && 'buscador-pos__producto--agotado')} onClick={() => agregar(p)} disabled={disponible <= 0}>
-                  <ProductoMiniatura imagenUrl={p.imagenUrl} nombre={p.nombre} />
-                  <span className="buscador-pos__info">
-                    <span className="buscador-pos__nombre">{p.nombre}</span>
-                    <span className="buscador-pos__ref">{p.referencia}{p.marca ? ` · ${p.marca.nombre}` : ''}</span>
-                    <span className="buscador-pos__pie">
-                      <strong className="tabular">{formatoMoneda(p.precioVenta)}</strong>
-                      <span className={cx('buscador-pos__stock', disponible <= p.stockMinimo && 'buscador-pos__stock--bajo')}>
-                        {disponible <= 0 ? 'Agotado' : `${formatoNumero(disponible)} disp.`}
-                      </span>
-                    </span>
-                  </span>
+                <button type="button" className={cx('buscador-pos__producto', stock.disponible <= 0 && 'buscador-pos__producto--agotado')} onClick={() => agregar(p)} disabled={stock.disponible <= 0}>
+                  {info}
+                  <strong className="buscador-pos__precio tabular">{formatoMoneda(p.precioVenta)}</strong>
+                  <span className="buscador-pos__agregar" aria-hidden="true"><Icon nombre="plus" tamano={18} /></span>
                 </button>
               </li>
             );

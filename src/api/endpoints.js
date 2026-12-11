@@ -3,14 +3,37 @@
 export const ENDPOINTS = {
   salud: '/salud',
   dashboard: '/dashboard',
+  alertas: '/alertas',
 
   auth: {
     login: '/auth/login',
     perfil: '/auth/perfil',
-    cambiarPassword: '/auth/cambiar-password'
+    cambiarPassword: '/auth/cambiar-password',
+    logout: '/auth/logout',
+    logoutTodas: '/auth/logout-todas',
+    empresas: '/auth/empresas',
+    cambiarEmpresa: '/auth/cambiar-empresa'
+  },
+
+  // Panel de Nexoon (solo superadmin)
+  plataforma: {
+    resumen: '/plataforma/resumen',
+    planes: '/plataforma/planes',
+    planPorCodigo: (codigo) => `/plataforma/planes/${codigo}`,
+    servidor: '/plataforma/servidor',
+    empresas: '/plataforma/empresas',
+    empresa: (uuid) => `/plataforma/empresas/${uuid}`,
+    suspender: (uuid) => `/plataforma/empresas/${uuid}/suspender`,
+    reactivar: (uuid) => `/plataforma/empresas/${uuid}/reactivar`,
+    restablecerAdmin: (uuid) => `/plataforma/empresas/${uuid}/restablecer-admin`,
+    plan: (uuid) => `/plataforma/empresas/${uuid}/plan`,
+    soporte: '/plataforma/soporte',
+    soporteActual: '/plataforma/soporte/actual',
+    salirSoporte: (id) => `/plataforma/soporte/${id}/salir`
   },
 
   permisos: '/permisos',
+  plan: '/plan',
 
   roles: '/roles',
   rol: (id) => `/roles/${id}`,
@@ -44,6 +67,15 @@ export const ENDPOINTS = {
   inventarioMovimientos: '/inventario/movimientos',
   inventarioAlertas: '/inventario/alertas',
   inventarioValorizado: '/inventario/valorizado',
+  conteos: '/inventario/conteos',
+  conteo: (id) => `/inventario/conteos/${id}`,
+  conteoProductos: (id) => `/inventario/conteos/${id}/productos`,
+  conteoBuscar: (id) => `/inventario/conteos/${id}/buscar`,
+  conteoLineas: (id) => `/inventario/conteos/${id}/lineas`,
+  conteoLinea: (id, productoId) => `/inventario/conteos/${id}/lineas/${productoId}`,
+  conteoExcel: (id) => `/inventario/conteos/${id}/excel`,
+  conteoAplicar: (id) => `/inventario/conteos/${id}/aplicar`,
+  conteoCancelar: (id) => `/inventario/conteos/${id}/cancelar`,
 
   proveedores: '/proveedores',
   proveedor: (id) => `/proveedores/${id}`,
@@ -82,8 +114,58 @@ export const ENDPOINTS = {
   ventaEnviar: (id) => `/ventas/${id}/enviar`,
   ventasResumen: '/ventas/resumen',
 
+  financieras: '/financieras',
+  financiera: (id) => `/financieras/${id}`,
+  financieraEstado: (id) => `/financieras/${id}/estado`,
+  financierasCobros: '/financieras/cobros',
+  financieraCobro: (id) => `/financieras/cobros/${id}`,
+  financieraCobroRecibir: (id) => `/financieras/cobros/${id}/recibir`,
+  financieraCobroDeshacer: (id) => `/financieras/cobros/${id}/deshacer`,
+
+  // Pedidos a caja
+  pedidos: '/pedidos',
+  pedidosEstado: '/pedidos/estado',
+  pedido: (id) => `/pedidos/${id}`,
+  pedidoCobrar: (id) => `/pedidos/${id}/cobrar`,
+  pedidoCancelar: (id) => `/pedidos/${id}/cancelar`,
+
+  cartera: '/cartera',
+  carteraResumen: '/cartera/resumen',
+  carteraEdades: '/cartera/edades',
+  carteraClientes: '/cartera/clientes',
+  carteraCuenta: (id) => `/cartera/${id}`,
+  carteraCuentaAbonos: (id) => `/cartera/${id}/abonos`,
+  carteraClienteAbonos: (clienteId) => `/cartera/clientes/${clienteId}/abonos`,
+  carteraClienteDeudas: (clienteId) => `/cartera/clientes/${clienteId}/deudas`,
+  carteraCuentaAnular: (id) => `/cartera/${id}/anular`,
+  carteraEstadoCuenta: (clienteId) => `/cartera/clientes/${clienteId}/estado-cuenta`,
+  carteraRecibos: '/cartera/recibos',
+  carteraRecibo: (numero) => `/cartera/recibos/${numero}`,
+  carteraReciboPdf: (numero) => `/cartera/recibos/${numero}/pdf`,
+  carteraReciboAnular: (numero) => `/cartera/recibos/${numero}/anular`,
+
+  gastos: '/gastos',
+  gastosResumen: '/gastos/resumen',
+  gastosPorCategoria: '/gastos/por-categoria',
+  gasto: (id) => `/gastos/${id}`,
+  gastoPagar: (id) => `/gastos/${id}/pagar`,
+  gastoAnular: (id) => `/gastos/${id}/anular`,
+  gastoRecurrencia: (id) => `/gastos/${id}/recurrencia`,
+  categoriasGasto: '/categorias-gasto',
+  categoriaGasto: (id) => `/categorias-gasto/${id}`,
+  categoriaGastoEstado: (id) => `/categorias-gasto/${id}/estado`,
+
+  informes: '/informes',
+  informe: (tipo) => `/informes/${tipo}`,
+
   usuarios: '/usuarios',
   usuario: (id) => `/usuarios/${id}`,
   usuarioEstado: (id) => `/usuarios/${id}/estado`,
-  usuarioPassword: (id) => `/usuarios/${id}/password`
+  usuarioPassword: (id) => `/usuarios/${id}/password`,
+
+  auditoria: '/auditoria',
+  auditoriaRegistro: (id) => `/auditoria/${id}`,
+  auditoriaResumen: '/auditoria/resumen',
+  auditoriaOpciones: '/auditoria/opciones',
+  auditoriaExportar: '/auditoria/exportar'
 };

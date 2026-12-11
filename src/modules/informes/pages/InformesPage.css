@@ -1,0 +1,22 @@
+.informes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.informes__grilla {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .informes__grilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .informes__grilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

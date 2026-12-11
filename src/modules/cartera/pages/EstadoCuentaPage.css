@@ -1,0 +1,162 @@
+.estado-cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.estado-cuenta .page-header {
+  margin-bottom: 0;
+}
+
+.estado-cuenta__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+/* Lo que debe, en grande: ocupa todo el ancho en móvil */
+.estado-cuenta__debe {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand-soft), var(--color-surface);
+}
+
+.estado-cuenta__debe span,
+.estado-cuenta__debe small {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.estado-cuenta__debe strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  color: var(--color-accent);
+  animation: bounce-in 0.5s var(--ease-spring);
+}
+
+.estado-cuenta__cuentas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.estado-cuenta__cuenta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.estado-cuenta__cuenta--vencida {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.estado-cuenta__cuenta-cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.estado-cuenta__cuenta-titulo {
+  display: flex;
+  flex-direction: column;
+}
+
+.estado-cuenta__cuenta-cabeza small {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.estado-cuenta__venta {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+.estado-cuenta__cuenta-pie {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.estado-cuenta__abonos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.estado-cuenta__abonos strong {
+  color: var(--color-text);
+}
+
+.estado-cuenta__recibo {
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.estado-cuenta__saldo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.estado-cuenta__saldo span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.estado-cuenta__saldo strong {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+}
+
+.estado-cuenta__ver-todos,
+.estado-cuenta__enlace a {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+@media (min-width: 768px) {
+  .estado-cuenta__resumen {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .estado-cuenta__cuenta-pie {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .estado-cuenta__saldo {
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+/* Todo en una fila solo cabe con el menú abierto desde monitor */
+@media (min-width: 1440px) {
+  .estado-cuenta__resumen {
+    grid-template-columns: 2fr repeat(3, 1fr);
+  }
+
+  .estado-cuenta__debe {
+    grid-column: auto;
+  }
+}

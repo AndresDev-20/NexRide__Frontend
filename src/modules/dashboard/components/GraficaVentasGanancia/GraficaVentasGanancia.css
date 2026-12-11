@@ -1,0 +1,73 @@
+/* Gráfica grande de ventas y ganancia. Base: móvil */
+.grafica-ventas {
+  animation: slide-up var(--duration-slow) var(--ease-out) 0.35s backwards;
+}
+
+.grafica-ventas__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.grafica-ventas__leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.grafica-ventas__punto {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+}
+
+.grafica-ventas__resumen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.grafica-ventas__resumen div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.grafica-ventas__resumen dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.grafica-ventas__resumen dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-weight: var(--font-semibold);
+}
+
+.grafica-ventas__resumen small {
+  font-size: var(--text-xs);
+  font-weight: var(--font-regular);
+  color: var(--color-text-muted);
+}
+
+/* Laptop: el resumen en una sola fila */
+@media (min-width: 1024px) {
+  .grafica-ventas__resumen {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grafica-ventas {
+    animation: none;
+  }
+}

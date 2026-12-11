@@ -1,0 +1,54 @@
+.ultimas-ventas__lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.ultimas-ventas__fila {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+a.ultimas-ventas__fila:hover {
+  background: var(--color-surface-hover);
+  transform: translateX(2px);
+}
+
+.ultimas-ventas__lista li + li .ultimas-ventas__fila {
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+}
+
+.ultimas-ventas__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ultimas-ventas__info small {
+  overflow: hidden;
+  font-size: var(--text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+
+.ultimas-ventas__total {
+  flex-shrink: 0;
+}
+
+.ultimas-ventas__total--anulada {
+  text-decoration: line-through;
+  color: var(--color-text-subtle);
+}
+
+.ultimas-ventas__todas {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}

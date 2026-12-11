@@ -1,0 +1,122 @@
+/* Caja y vendedor (arriba del punto de venta y del cobro de pedidos). Base: móvil */
+.caja-vendedor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  animation: slide-up var(--duration-base) var(--ease-out) both;
+}
+
+.caja-vendedor__icono {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  background: var(--gradient-brand);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.caja-vendedor--solo-vendedor .caja-vendedor__icono {
+  grid-row: auto;
+}
+
+.caja-vendedor__dato {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.caja-vendedor__etiqueta {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+.caja-vendedor__valor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+  font-weight: var(--font-semibold);
+}
+
+.caja-vendedor__valor .icon {
+  color: var(--color-text-muted);
+}
+
+.caja-vendedor__valor--abierta {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.caja-vendedor__valor--cerrada {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.caja-vendedor__valor--cerrada .icon {
+  color: currentColor;
+}
+
+.caja-vendedor__ayuda {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.caja-vendedor__punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background: currentColor;
+  animation: pulse 2s var(--ease-in-out) infinite;
+}
+
+.caja-vendedor__abrir {
+  margin-left: auto;
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* Avisos que van al final ocupan todo el ancho */
+.caja-vendedor > :last-child:not(.caja-vendedor__dato) {
+  grid-column: 1 / -1;
+}
+
+/* Tablet: caja y vendedor lado a lado */
+@media (min-width: 768px) {
+  .caja-vendedor {
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    padding: var(--space-5);
+  }
+
+  .caja-vendedor--solo-vendedor {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .caja-vendedor__icono {
+    grid-row: auto;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caja-vendedor,
+  .caja-vendedor__punto {
+    animation: none;
+  }
+}

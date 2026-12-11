@@ -11,6 +11,7 @@ import EmptyState from '../../../components/EmptyState/EmptyState';
 import EtiquetaProducto from '../components/EtiquetaProducto/EtiquetaProducto';
 import { listarProductos, buscarPorCodigo, obtenerProducto } from '../services/productos.service';
 import { useToast } from '../../../hooks/useToast';
+import { etiquetaPresentacion } from '../utils/presentaciones';
 import './EtiquetasPage.css';
 
 const MAX_COPIAS = 200;
@@ -20,7 +21,14 @@ const MAX_COPIAS = 200;
  * Se agregan productos (buscando o escaneando) con cuántas copias de cada uno; la hoja se ve
  * en vivo y al imprimir solo salen las etiquetas (ver @media print en EtiquetasPage.css).
  * Desde el detalle de un producto se llega con ?producto=ID y ya viene agregado.
+ * Si el producto viene en caja con código propio, también se puede imprimir la etiqueta de la
+ * caja (con su código y su precio). Escanear el código de una caja agrega la de la caja.
  */
+
+// Cada etiqueta de la lista es un producto o una de sus cajas
+const claveItem = (productoId, presentacion) => `${productoId}|${presentacion?.id ?? 'und'}`;
+// Cajas a las que se les puede imprimir etiqueta: las que tienen código de barras
+const cajasConCodigo = (producto) => (producto.presentaciones ?? []).filter((p) => p.codigoBarras);
 function EtiquetasPage() {
   const toast = useToast();
   const [parametros] = useSearchParams();
@@ -29,13 +37,14 @@ function EtiquetasPage() {
   const [tamano, setTamano] = useState('pequena');
   const [mostrar, setMostrar] = useState({ nombre: true, referencia: false, precio: true });
 
-  const agregar = useCallback((producto, copias = 1) => {
+  const agregar = useCallback((producto, presentacion = null, copias = 1) => {
+    const clave = claveItem(producto.id, presentacion);
     setLista((actual) => {
-      const existente = actual.find((item) => item.producto.id === producto.id);
+      const existente = actual.find((item) => item.clave === clave);
       if (existente) {
-        return actual.map((item) => (item.producto.id === producto.id ? { ...item, copias: Math.min(item.copias + copias, MAX_COPIAS) } : item));
+        return actual.map((item) => (item.clave === clave ? { ...item, copias: Math.min(item.copias + copias, MAX_COPIAS) } : item));
       }
-      return [...actual, { producto, copias }];
+      return [...actual, { clave, producto, presentacion, copias }];
     });
   }, []);
 
@@ -47,12 +56,12 @@ function EtiquetasPage() {
   }, [parametros, agregar]);
 
   const buscarProductos = useCallback((q) => listarProductos({ q, limit: 8 }).then((r) => r.datos), []);
-  const cambiarCopias = (id, copias) => setLista((actual) => actual.map((item) => (
-    item.producto.id === id ? { ...item, copias: Math.max(1, Math.min(MAX_COPIAS, Number(copias) || 1)) } : item
+  const cambiarCopias = (clave, copias) => setLista((actual) => actual.map((item) => (
+    item.clave === clave ? { ...item, copias: Math.max(1, Math.min(MAX_COPIAS, Number(copias) || 1)) } : item
   )));
-  const quitar = (id) => setLista((actual) => actual.filter((item) => item.producto.id !== id));
+  const quitar = (clave) => setLista((actual) => actual.filter((item) => item.clave !== clave));
 
-  const etiquetas = lista.flatMap(({ producto, copias }) => Array.from({ length: copias }, (_, i) => ({ producto, clave: `${producto.id}-${i}` })));
+  const etiquetas = lista.flatMap(({ clave, producto, presentacion, copias }) => Array.from({ length: copias }, (_, i) => ({ producto, presentacion, clave: `${clave}-${i}` })));
 
   return (
     <div className="etiquetas-page">
@@ -69,7 +78,7 @@ function EtiquetasPage() {
               placeholder="Escanea un producto para agregarlo"
               onCodigo={async (codigo) => {
                 const producto = await buscarPorCodigo(codigo);
-                agregar(producto);
+                agregar(producto, producto.presentaciones?.find((p) => p.id === producto.presentacionId) ?? null);
                 toast.exito(`${producto.nombre} agregado`, { duracion: 1500 });
               }}
             />
@@ -92,24 +101,36 @@ function EtiquetasPage() {
             <EmptyState compacto icono="tag" titulo="Sin productos" descripcion="Agrega productos para ver sus etiquetas" />
           ) : (
             <ul className="etiquetas-page__lista">
-              {lista.map(({ producto, copias }) => (
-                <li key={producto.id} className="etiquetas-page__item">
-                  <span className="etiquetas-page__item-texto">
-                    <strong>{producto.nombre}</strong>
-                    <small>{producto.referencia}</small>
-                  </span>
-                  <input
-                    type="number"
-                    min={1}
-                    max={MAX_COPIAS}
-                    value={copias}
-                    onChange={(e) => cambiarCopias(producto.id, e.target.value)}
-                    className="etiquetas-page__copias"
-                    aria-label={`Copias de ${producto.nombre}`}
-                  />
-                  <Button variante="ghost" tamano="sm" icono="trash" soloIcono aria-label={`Quitar ${producto.nombre}`} onClick={() => quitar(producto.id)} />
-                </li>
-              ))}
+              {lista.map(({ clave, producto, presentacion, copias }) => {
+                const faltantes = presentacion ? [] : cajasConCodigo(producto).filter((p) => !lista.some((i) => i.clave === claveItem(producto.id, p)));
+                return (
+                  <li key={clave} className="etiquetas-page__item">
+                    <span className="etiquetas-page__item-texto">
+                      <strong>{producto.nombre}</strong>
+                      <small>{presentacion ? `${etiquetaPresentacion(presentacion)} · ${presentacion.codigoBarras}` : producto.referencia}</small>
+                    </span>
+                    <input
+                      type="number"
+                      min={1}
+                      max={MAX_COPIAS}
+                      value={copias}
+                      onChange={(e) => cambiarCopias(clave, e.target.value)}
+                      className="etiquetas-page__copias"
+                      aria-label={`Copias de ${producto.nombre}`}
+                    />
+                    <Button variante="ghost" tamano="sm" icono="trash" soloIcono aria-label={`Quitar ${producto.nombre}`} onClick={() => quitar(clave)} />
+                    {faltantes.length > 0 && (
+                      <span className="etiquetas-page__item-cajas">
+                        {faltantes.map((p) => (
+                          <Button key={p.id} variante="ghost" tamano="sm" icono="plus" onClick={() => agregar(producto, p)}>
+                            Etiqueta de la {etiquetaPresentacion(p).toLowerCase()}
+                          </Button>
+                        ))}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           )}
 
@@ -131,8 +152,8 @@ function EtiquetasPage() {
         <section className="etiquetas-page__vista" aria-label="Vista previa de impresión">
           <p className="etiquetas-page__vista-titulo">Vista previa · {etiquetas.length} etiqueta(s)</p>
           <div className="etiquetas-hoja">
-            {etiquetas.map(({ producto, clave }) => (
-              <EtiquetaProducto key={clave} producto={producto} tamano={tamano} mostrar={mostrar} />
+            {etiquetas.map(({ producto, presentacion, clave }) => (
+              <EtiquetaProducto key={clave} producto={producto} presentacion={presentacion} tamano={tamano} mostrar={mostrar} />
             ))}
           </div>
         </section>

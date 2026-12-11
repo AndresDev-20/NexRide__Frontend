@@ -76,7 +76,7 @@ const MarcasPage = lazy(() => import('../modules/inventario/pages/MarcasPage'));
 Envuélvela en `<PermissionRoute permiso={PERMISOS.MARCAS_VER}>` (agrega el código en `utils/permisos.js`).
 
 ## 5. Menú — `src/layouts/DashboardLayout/menu.js`
-Agrega el ítem en su sección (o quítale `pronto: true` si ya existía) con su `permiso`: así solo lo ve quien puede usarlo.
+Agrega el ítem en el grupo que le corresponda (`items` de ese grupo, o quítale `pronto: true` si ya existía) con su `permiso`: así solo lo ve quien puede usarlo. Si no encaja en ningún grupo, crea uno nuevo `{ id, titulo, icono, items }`. Un grupo con un solo ítem se muestra como enlace directo, y un grupo sin ítems visibles para el rol desaparece.
 
 ## 6. Estilos
 - Si la página necesita CSS propio, crea `MarcasPage.css` junto a ella con el bloque BEM `.marcas-page`.

@@ -68,7 +68,7 @@ function ImportarPage() {
               <span className="importar-page__numero">1</span>
               <div>
                 <h2 className="importar-page__titulo">Descarga la plantilla</h2>
-                <p className="importar-page__texto">Trae las columnas, un ejemplo y una hoja de instrucciones. Si la referencia ya existe, el producto se actualiza; si no, se crea.</p>
+                <p className="importar-page__texto">Trae instrucciones, la hoja Productos para llenar, ejemplos y listas desplegables. Si la referencia ya existe, el producto se actualiza; si no, se crea (sin referencia, NexRide le pone una).</p>
               </div>
             </div>
             <Button variante="secondary" icono="download" onClick={plantilla} cargando={descargando}>Descargar plantilla</Button>
@@ -108,7 +108,10 @@ function ImportarPage() {
                   <span className="importar-page__numero importar-page__numero--ok"><Icon nombre="check" tamano={18} /></span>
                   <div>
                     <h2 className="importar-page__titulo">¡Importación lista!</h2>
-                    <p className="importar-page__texto">Los productos nuevos con stock inicial quedaron registrados en el kardex.</p>
+                    <p className="importar-page__texto">
+                      Los productos nuevos con stock inicial quedaron registrados en el kardex; los demás quedaron en 0.
+                      {resumen.referenciasGeneradas > 0 && ` A ${resumen.referenciasGeneradas} producto(s) sin referencia NexRide les asignó una (NR-…).`}
+                    </p>
                   </div>
                 </div>
                 <div className="importar-page__resumen">

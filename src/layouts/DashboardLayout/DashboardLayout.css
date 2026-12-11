@@ -37,3 +37,8 @@
     padding: var(--space-10) var(--space-12);
   }
 }
+
+/* Modo soporte: el aviso queda arriba y la barra superior se pega justo debajo */
+.dashboard-layout--soporte {
+  --alto-banner-soporte: 3rem;
+}

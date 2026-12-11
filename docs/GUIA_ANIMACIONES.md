@@ -43,7 +43,11 @@ Cada elemento espera 40 ms más que el anterior, hasta un máximo de 12, para qu
 - **Switch:** el círculo se desliza con rebote y se estira al presionar.
 - **Checkbox:** el check aparece con rebote.
 - **Sidebar:** el ancho se anima al colapsar; el ítem activo tiene una barra cian que brilla; los íconos crecen en hover.
+  - **Grupos:** la flecha gira con rebote al abrir; la línea guía se dibuja de arriba a abajo (`scaleY`); las opciones entran en cascada desde la izquierda; el punto de la opción activa brilla. El ícono del grupo se inclina en hover.
+  - **Ventanita del menú colapsado:** aparece escalando desde el ícono.
 - **ThemeToggle (sol/luna):** los íconos giran y se cruzan.
+- **Campana de alertas:** se balancea desde arriba cuando llega algo nuevo (`campana-timbre`), el número entra con rebote, y con críticas sin leer salen ondas rojas (`campana-onda`) y se mueve cada 4 s (`campana-recordar`).
+- **Bandeja de alertas:** hoja que sube en móvil y ventana que baja y escala en tablet o computador; las alertas entran en cascada, las críticas laten y el check de "Todo en orden" se dibuja (única excepción: `stroke-dashoffset`, pequeño y una sola vez).
 - **StatCard:** el número cuenta desde 0 hasta el valor (`useContador`).
 - **Skeleton:** brillo que recorre el bloque.
 
@@ -137,7 +141,10 @@ bike-move   → avanzar, salir disparada o chocar (translate)
 - **Rankings:** cada barra se llena con `scaleX`, una tras otra.
 - **Tarjetas de gráficas:** suben al cargar (`slide-up`), en orden.
 - **Actualizando:** el ícono de la barra gira (`spin`) mientras se piden los datos.
-- **Atención:** la insignia con el número de alertas late (`pulse`) y los contadores suben al pasar el mouse.
+- **Selector de periodo (2026-12-09):** la píldora de la opción escogida se desliza con `translateX` y `--ease-spring`.
+- **Indicadores con minigráfica:** el % entra con `bounce-in`; al pasar el mouse la tarjeta sube 4 px y aparece un brillo de su color (opacidad). Si hay algo vencido o agotado, un anillo sale del ícono (`pulse-ring`).
+- **Dona:** gira un cuarto de vuelta y crece al aparecer (`dona-entrar`, solo `transform` y `opacity`).
+- **Cambio de periodo:** el contenido se atenúa (opacidad 0,6) mientras llegan los datos y luego las animaciones de entrada se repiten.
 
 ## Próximas (según el plan)
 - **Fase 9:** contadores y alertas que pulsan en el dashboard.

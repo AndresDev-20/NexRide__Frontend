@@ -54,9 +54,9 @@ El backend debe estar corriendo y su `CORS_ORIGIN` debe incluir `http://localhos
 | `PasswordInput`, `Avatar`, `Dropdown` | Fase 1. Ver `frontend/auth.md` |
 | `Tabs`, `MoneyInput`, `ImageUpload`, `OptionCard`, `AparienciaAjustes` | Fase 2. Ver `frontend/configuracion.md` |
 | `Stepper` | Fase 3. `pasos=[{ titulo }]`, `actual`, `completados`, `onIr(indice)` |
-| `Autocomplete` | Fase 3. `etiqueta`, `valor`, `onCambiarTexto`, `buscar(texto)` (promesa), `renderOpcion`, `claveOpcion`, `onSeleccionar`, `minimo`. Busca con debounce y se maneja con el teclado |
+| `Autocomplete` | Fase 3. `etiqueta`, `valor`, `onCambiarTexto`, `buscar(texto)` (promesa), `renderOpcion`, `claveOpcion`, `onSeleccionar`, `minimo`, `renderVacio(texto, cerrar)` (qué mostrar si no hay resultados, por ejemplo un botón "Crear"). Busca con debounce y se maneja con el teclado |
 | `CodigoBarras` | Fase 3. `valor`, `alto`, `ancho`, `mostrarTexto`, `tamanoTexto`. EAN-13 si el código es válido, si no CODE128 (jsbarcode) |
-| `LectorCodigo` | Fase 3. `onCodigo(codigo)` (promesa; si falla, la caja tiembla), `placeholder`, `tamano`, `autoFocus`. Sirve con lector USB (escribe y da Enter) |
+| `LectorCodigo` | Fase 3. `onCodigo(codigo)` (promesa; si falla, la caja tiembla), `placeholder`, `tamano`, `autoFocus`, `accionError({ codigo, error, limpiar })` (un botón junto al error, por ejemplo "Crear producto con este código"). Sirve con lector USB (escribe y da Enter) |
 | `FileDrop` | Fase 3. `extensiones`, `maxMB`, `archivo`, `onArchivo`, `texto`, `disabled` |
 | `SegmentedControl` | Fase 3. `opciones=[{ valor, etiqueta }]`, `valor`, `onCambiar`, `etiqueta`, `tamano` |
 | `ContadorDinero` | Fase 5. `conteo` ({ "50000": 2 }), `onCambiar(conteo)`, `denominaciones`, `disabled`. Conteo por billetes y monedas con botones +/− grandes. Utilidades en `utils/dinero.js` |
@@ -71,9 +71,15 @@ El backend debe estar corriendo y su `CORS_ORIGIN` debe incluir `http://localhos
 ## Layouts
 - **DashboardLayout:**
   - Laptop en adelante: sidebar fijo y colapsable. El estado se guarda en localStorage.
+  - **Menú en grupos desplegables** (`menu.js`, `SidebarGrupo.jsx`, `SidebarEnlace.jsx`): Inicio · Ventas · Caja · Inventario · Compras · Cartera y financieras · Gastos · Informes · Administración (· Desarrollo, solo en desarrollo).
+    - Un grupo con un solo ítem (Inicio, Informes) es un enlace directo.
+    - Al tocar un grupo se abre y se cierran los demás (acordeón). El grupo de la página actual se abre solo y su ícono se enciende.
+    - Si un grupo cerrado tiene pendientes (por ejemplo, pedidos por cobrar), el número se ve en el encabezado.
+    - Sidebar colapsado: al pasar el mouse o tocar el ícono de un grupo sale una ventanita flotante con sus opciones (se cierra con Esc o al navegar).
   - Móvil y tablet: drawer con fondo oscuro, que se cierra con Esc, al tocar fuera o al elegir una opción.
   - Topbar con título, tema y usuario (provisional hasta la Fase 1).
   - Transición en cada cambio de página.
+  - Al cambiar de página la pantalla vuelve arriba (`useLayoutEffect` sobre la ruta). Cambiar de página de un listado o un filtro no la mueve.
 - **AuthLayout:** panel de marca y contenido. En laptop van en dos columnas; en móvil, apilados.
 
 ## Accesibilidad incluida

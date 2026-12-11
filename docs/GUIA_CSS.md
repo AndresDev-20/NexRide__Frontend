@@ -28,6 +28,7 @@ NexRide usa **CSS puro con BEM**, **mobile-first** y **variables CSS**. No usamo
 | `--color-text` / `--color-text-muted` / `--color-text-subtle` | Texto principal / secundario / ayudas |
 | `--color-primary`, `--color-accent` (+ `-soft`) | Azul eléctrico y cian de la marca |
 | `--color-success`, `--color-warning`, `--color-danger`, `--color-info` (+ `-soft`) | Estados |
+| `--color-security` (+ `-soft`) | Morado de las acciones de seguridad en la auditoría |
 | `--gradient-brand` | Degradado azul → cian (botón primario, elemento activo) |
 | `--shadow-sm/md/lg`, `--shadow-glow` | Sombras y el brillo azul de la marca |
 
@@ -90,3 +91,9 @@ Patrones ya resueltos:
 3. Usa el bloque BEM `.mi-componente` y solo tokens.
 4. Escríbelo mobile-first.
 5. Agrégalo a `/dev/componentes` para verlo en ambos temas y en todos los tamaños.
+
+## Container queries (cuando el ancho de la pantalla no sirve)
+Hay componentes que en laptop quedan en una columna angosta, como `LineaCompra` junto al resumen. Ahí una media query no sirve, porque la pantalla es ancha pero la tarjeta no.
+- El bloque se declara contenedor con `container-type: inline-size`.
+- Luego se usa `@container (min-width: 40rem) { … }`, con el mismo orden mobile-first.
+- Úsalo solo en estos casos; el resto sigue con los breakpoints de pantalla.

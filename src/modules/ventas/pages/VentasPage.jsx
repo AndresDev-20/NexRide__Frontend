@@ -69,10 +69,11 @@ function VentasPage() {
       render: (v) => {
         if (v.estado === 'anulada') return <Badge variante="neutral">Anulada</Badge>;
         if (v.tipo === 'contado') return <Badge variante="info">Contado</Badge>;
+        if (v.tipo === 'financiera') return <Badge variante="primary">Financiera</Badge>;
         return <SemaforoCuenta cuenta={v.cuentaPorCobrar} corto />;
       }
     },
-    { clave: 'total', titulo: 'Total', alinear: 'derecha', render: (v) => <strong className={v.estado === 'anulada' ? 'tabular ventas-page__anulada' : 'tabular'}>{formatoMoneda(v.total)}</strong> }
+    { clave: 'total', titulo: 'Total', alinear: 'derecha', render: (v) => <strong className={v.estado === 'anulada' ? 'tabular ventas-page__anulada' : 'tabular'}>{formatoMoneda(v.totalCliente ?? v.total)}</strong> }
   ];
 
   const hayFiltros = filtros.q || filtros.vendedorId || filtros.tipo || filtros.estado || filtros.desde !== hoy || filtros.hasta !== hoy;
@@ -106,7 +107,7 @@ function VentasPage() {
             opciones={[{ valor: '', etiqueta: 'Todos' }, ...resumen.porVendedor.map((v) => ({ valor: String(v.vendedorId), etiqueta: v.nombre }))]}
           />
         )}
-        <Select etiqueta="Pago" value={filtros.tipo} onChange={(e) => filtrar({ tipo: e.target.value })} opciones={[{ valor: '', etiqueta: 'Todos' }, { valor: 'contado', etiqueta: 'Contado' }, { valor: 'credito', etiqueta: 'Crédito' }]} />
+        <Select etiqueta="Pago" value={filtros.tipo} onChange={(e) => filtrar({ tipo: e.target.value })} opciones={[{ valor: '', etiqueta: 'Todos' }, { valor: 'contado', etiqueta: 'Contado' }, { valor: 'credito', etiqueta: 'Crédito' }, { valor: 'financiera', etiqueta: 'Financiera' }]} />
         <Select etiqueta="Estado" value={filtros.estado} onChange={(e) => filtrar({ estado: e.target.value })} opciones={[{ valor: '', etiqueta: 'Todas' }, { valor: 'registrada', etiqueta: 'Registradas' }, { valor: 'anulada', etiqueta: 'Anuladas' }]} />
       </div>
 

@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import Input from '../../../../components/Input/Input';
+import Select from '../../../../components/Select/Select';
 import ImageUpload from '../../../../components/ImageUpload/ImageUpload';
 import TabFormulario from '../TabFormulario/TabFormulario';
 import { actualizarConfiguracion, subirLogo, quitarLogo } from '../../services/configuracion.service';
@@ -8,12 +9,21 @@ import { useToast } from '../../../../hooks/useToast';
 import { aplicarErroresApi } from '../../../../utils/erroresFormulario';
 import { urlArchivo } from '../../../../utils/archivos';
 
-const CAMPOS = ['nombreNegocio', 'nit', 'direccion', 'ciudad', 'telefono', 'email'];
+const CAMPOS = ['nombreNegocio', 'razonSocial', 'nit', 'regimenIva', 'direccion', 'ciudad', 'telefono', 'email', 'sitioWeb'];
 
-const valoresDe = (config) => Object.fromEntries(CAMPOS.map((campo) => [campo, config[campo] ?? '']));
+const REGIMENES = [
+  { valor: 'no_responsable', etiqueta: 'No responsable de IVA' },
+  { valor: 'responsable', etiqueta: 'Responsable de IVA' }
+];
+
+const valoresDe = (config) => ({
+  ...Object.fromEntries(CAMPOS.map((campo) => [campo, config[campo] ?? ''])),
+  regimenIva: config.regimenIva || 'no_responsable'
+});
 
 /**
- * Pestaña Negocio: datos que salen en el comprobante y el logo.
+ * Pestaña Negocio: datos que salen en el comprobante (quién vende: nombre, propietario o razón
+ * social, NIT, régimen de IVA y contacto) y el logo.
  * El logo se guarda al instante (tiene su propio endpoint); los datos, con el botón Guardar.
  */
 function NegocioTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
@@ -55,7 +65,7 @@ function NegocioTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
         <ImageUpload
           urlActual={urlArchivo(configuracion.logoUrl)}
           disabled={soloLectura}
-          ayuda="Sale en el comprobante, el sidebar y la pantalla de inicio. PNG, JPG o WEBP de máximo 2 MB; ideal cuadrado."
+          ayuda="Sale en el sidebar, la pantalla de inicio y el comprobante (en el comprobante solo si es PNG o JPG). Máximo 2 MB; ideal cuadrado."
           onSubir={(archivo, alProgresar) => alCambiarLogo(async () => {
             const nueva = await subirLogo(archivo, alProgresar);
             toast.exito('Logo actualizado');
@@ -83,6 +93,14 @@ function NegocioTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
           })}
         />
         <Input
+          etiqueta="Propietario o razón social"
+          placeholder="Ej.: Carlos Pérez o Repuestos La Quinta S.A.S."
+          ayuda="Quien responde por el negocio ante la DIAN. Sale debajo del nombre en el comprobante"
+          className="config-seccion__full"
+          error={errors.razonSocial?.message}
+          {...register('razonSocial', { maxLength: { value: 150, message: 'Máximo 150 caracteres' } })}
+        />
+        <Input
           etiqueta="NIT"
           placeholder="900.123.456-7"
           error={errors.nit?.message}
@@ -90,6 +108,13 @@ function NegocioTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
             pattern: { value: /^[0-9.\- ]*$/, message: 'Solo números, puntos y guion' },
             maxLength: { value: 30, message: 'Máximo 30 caracteres' }
           })}
+        />
+        <Select
+          etiqueta="Régimen de IVA"
+          opciones={REGIMENES}
+          ayuda="Como aparece en el RUT. Sale en el comprobante"
+          error={errors.regimenIva?.message}
+          {...register('regimenIva')}
         />
         <Input
           etiqueta="Teléfono"
@@ -110,11 +135,16 @@ function NegocioTab({ configuracion, soloLectura, onGuardado, onPendiente }) {
         <Input
           etiqueta="Email"
           type="email"
-          className="config-seccion__full"
           error={errors.email?.message}
           {...register('email', {
             pattern: { value: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/, message: 'El email no es válido' }
           })}
+        />
+        <Input
+          etiqueta="Página web"
+          placeholder="www.minegocio.com"
+          error={errors.sitioWeb?.message}
+          {...register('sitioWeb', { maxLength: { value: 120, message: 'Máximo 120 caracteres' } })}
         />
       </section>
     </TabFormulario>

@@ -1,0 +1,122 @@
+/* Formulario rápido de producto (dentro de la compra). Base: móvil */
+.producto-rapido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.producto-rapido__seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: slide-up var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.producto-rapido__seccion + .producto-rapido__seccion {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Título con el número del paso en un círculo con el degradado de la marca */
+.producto-rapido__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.producto-rapido__titulo span {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse);
+}
+
+.producto-rapido__grid,
+.producto-rapido__caja {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+/* Datos de la caja en un recuadro suave que entra al escoger "En caja" */
+.producto-rapido__caja {
+  padding: var(--space-4);
+  border: 1px dashed var(--color-primary);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-soft);
+  animation: scale-in var(--duration-base) var(--ease-out) both;
+}
+
+.producto-rapido__margen,
+.producto-rapido__nota {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.producto-rapido__margen {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  animation: fade-in var(--duration-base) var(--ease-out) both;
+}
+
+.producto-rapido__margen--bajo {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.producto-rapido__nota {
+  color: var(--color-text-muted);
+}
+
+/* Tablet: dos columnas */
+@media (min-width: 768px) {
+  .producto-rapido__grid,
+  .producto-rapido__caja {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .producto-rapido__ancho {
+    grid-column: 1 / -1;
+  }
+
+  .producto-rapido__como {
+    align-self: flex-start;
+  }
+}
+
+/* Laptop: los datos en tres columnas, el nombre a lo ancho */
+@media (min-width: 1024px) {
+  .producto-rapido__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .producto-rapido__caja {
+    grid-template-columns: 1fr 1fr 1.4fr;
+  }
+}
+
+/* Monitor */
+@media (min-width: 1440px) {
+  .producto-rapido {
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .producto-rapido__seccion,
+  .producto-rapido__caja,
+  .producto-rapido__margen {
+    animation: none;
+  }
+}

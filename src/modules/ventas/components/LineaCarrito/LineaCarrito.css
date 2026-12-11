@@ -121,9 +121,77 @@
 }
 
 .linea-carrito__aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
   color: var(--color-danger);
+  animation: shake 0.4s var(--ease-out);
+}
+
+.linea-carrito__aviso p {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.linea-carrito__aviso .icon {
+  flex-shrink: 0;
+}
+
+/* "Dejar 19 cajas": pone la cantidad máxima que alcanza */
+.linea-carrito__ajustar {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-full);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-weight: var(--font-bold);
+  white-space: nowrap;
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+.linea-carrito__ajustar:hover {
+  transform: scale(1.04);
+}
+
+.linea-carrito__ajustar:active {
+  transform: scale(0.96);
+}
+
+/* Lo que hay disponible en la forma escogida: "19 cajas + 97 sueltas (1.997 und)" */
+.linea-carrito__disponible {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.linea-carrito__disponible strong {
+  color: var(--color-success);
+}
+
+/* Junto a la cantidad: en qué va ("cajas = 2.000 und") */
+.linea-carrito__unidad {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.linea-carrito__unidad small {
+  font-size: var(--text-xs);
+  font-weight: var(--font-regular);
+  color: var(--color-text-muted);
 }
 
 .linea-carrito__edicion {
@@ -131,4 +199,18 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
   animation: slide-down var(--duration-fast) var(--ease-out);
+}
+
+/* Caja o paquete de la línea ("Caja x 20") y el selector suelta / caja */
+.linea-carrito__presentacion {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  font-weight: var(--font-semibold);
+  color: var(--color-primary-hover);
+}
+
+.linea-carrito__como {
+  align-self: flex-start;
+  max-width: 100%;
 }

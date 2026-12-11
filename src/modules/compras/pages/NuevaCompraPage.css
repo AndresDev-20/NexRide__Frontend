@@ -63,6 +63,36 @@
   margin-bottom: var(--space-4);
 }
 
+/* "Crear «texto»" cuando la búsqueda no encuentra nada */
+.nueva-compra__crear {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-text-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.nueva-compra__crear strong {
+  color: var(--color-primary);
+}
+
+.nueva-compra__crear:hover {
+  transform: translateY(-1px);
+}
+
+.nueva-compra__crear:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .nueva-compra__lineas {
   display: flex;
   flex-direction: column;

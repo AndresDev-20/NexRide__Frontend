@@ -66,6 +66,13 @@
   gap: var(--space-4);
 }
 
+.perfil-page__nota {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
 .perfil-page__actions {
   display: flex;
   justify-content: flex-end;

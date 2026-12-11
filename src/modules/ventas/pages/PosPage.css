@@ -1,250 +1,30 @@
+/* Punto de venta. La distribución está en DisposicionVenta; aquí solo lo propio de la página */
 .pos {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  /* Espacio para la barra fija de abajo en celular */
-  padding-bottom: 4.5rem;
-}
-
-.pos__aviso-caja {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--color-warning);
-  border-radius: var(--radius-md);
-  background: var(--color-warning-soft);
-  font-size: var(--text-sm);
-  animation: slide-down var(--duration-base) var(--ease-out);
-}
-
-.pos__aviso-caja .icon {
-  color: var(--color-warning);
-}
-
-.pos__abrir-caja {
-  margin-left: auto;
-  font-weight: var(--font-semibold);
-  color: var(--color-primary-hover);
-}
-
-.pos__layout {
-  display: block;
-}
-
-.pos__catalogo {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-4);
-  min-width: 0;
 }
 
-.pos__bienvenida {
+/* Pedidos que esperan en la caja (dentro de la tarjeta de caja y vendedor) */
+.pos__pedidos {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-8) var(--space-4);
-  border: 2px dashed var(--color-border);
-  border-radius: var(--radius-xl);
-  color: var(--color-text-muted);
-  text-align: center;
-}
-
-.pos__bienvenida > .icon {
-  color: var(--color-accent);
-  animation: pulse 2s var(--ease-in-out) infinite;
-}
-
-.pos__atajos {
-  display: none;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
   font-size: var(--text-sm);
-}
-
-.pos kbd {
-  padding: 0.1rem var(--space-2);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-}
-
-/* Carrito: en celular es un panel que sube desde abajo */
-.pos__carrito {
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-drawer);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  overflow-y: auto;
-  background: var(--color-bg-elevated);
-  transform: translateY(100%);
-  transition: transform var(--duration-slow) var(--ease-out);
-}
-
-.pos__carrito--abierto {
-  transform: translateY(0);
-}
-
-.pos__carrito-cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.pos__carrito-cabecera h2 {
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-}
-
-.pos__carrito-botones {
-  display: flex;
-  gap: var(--space-1);
-}
-
-.pos__lineas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.pos__totales {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin-top: auto;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--text-sm);
-}
-
-.pos__totales div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  color: var(--color-text-muted);
-}
-
-.pos__descuento dd {
-  color: var(--color-success);
-}
-
-.pos__iva {
-  font-size: var(--text-xs);
-}
-
-.pos__total {
-  align-items: baseline;
-  margin-top: var(--space-1);
-  color: var(--color-text) !important;
-}
-
-.pos__total dt {
-  font-weight: var(--font-semibold);
-}
-
-.pos__total dd {
-  font-family: var(--font-heading);
-  font-size: var(--text-3xl);
-  font-weight: var(--font-bold);
   color: var(--color-accent);
+  animation: bounce-in 0.4s var(--ease-spring);
 }
 
-.pos__cobrar kbd {
-  margin-left: var(--space-2);
-  border-color: currentColor;
-  opacity: 0.7;
+.pos__pedidos:hover {
+  text-decoration: underline;
 }
 
-/* Barra fija del celular */
-.pos__barra-movil {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: var(--z-sticky);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-border);
-  background: var(--color-bg-elevated);
-  box-shadow: var(--shadow-md);
-}
-
-.pos__ver-carrito {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  color: var(--color-text);
-  text-align: left;
-}
-
-.pos__ver-carrito span {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.pos__ver-carrito strong {
-  margin-left: auto;
-  font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  color: var(--color-accent);
-}
-
-/* Tablet en adelante: dos columnas, el carrito siempre visible a la derecha */
-@media (min-width: 768px) {
-  .pos {
-    padding-bottom: 0;
-  }
-
-  .pos__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 20rem;
-    align-items: start;
-    gap: var(--space-4);
-  }
-
-  .pos__carrito {
-    position: sticky;
-    top: calc(var(--topbar-height, 4rem) + var(--space-3));
-    inset: auto;
-    z-index: auto;
-    max-height: calc(100vh - var(--topbar-height, 4rem) - var(--space-6));
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    background: var(--color-surface);
-    transform: none;
-    transition: none;
-  }
-
-  .pos__cerrar-movil,
-  .pos__barra-movil {
-    display: none !important;
-  }
-}
-
-@media (min-width: 1024px) {
-  .pos__layout {
-    grid-template-columns: minmax(0, 1fr) 21rem;
-  }
-
-  .pos__atajos {
-    display: flex;
-  }
-}
-
-@media (min-width: 1440px) {
-  .pos__layout {
-    grid-template-columns: minmax(0, 1fr) 26rem;
+@media (prefers-reduced-motion: reduce) {
+  .pos__pedidos {
+    animation: none;
   }
 }

@@ -1,0 +1,59 @@
+.teclado-numerico {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.teclado-numerico__tecla {
+  min-height: 3.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.teclado-numerico__tecla:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+}
+
+.teclado-numerico__tecla:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.teclado-numerico__tecla:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.teclado-numerico__tecla:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.teclado-numerico__tecla--accion {
+  background: var(--color-surface-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+/* Tablet: teclas más altas, cómodas con el dedo */
+@media (min-width: 768px) {
+  .teclado-numerico__tecla {
+    min-height: 3.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teclado-numerico__tecla {
+    transition: none;
+  }
+}

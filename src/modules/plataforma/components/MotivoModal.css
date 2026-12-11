@@ -1,0 +1,6 @@
+/* Base: móvil (< 768px) */
+.motivo-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

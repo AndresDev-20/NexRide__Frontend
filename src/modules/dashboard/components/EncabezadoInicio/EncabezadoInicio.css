@@ -1,0 +1,123 @@
+/* Encabezado del inicio. Base: móvil (todo apilado) */
+.encabezado-inicio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: slide-down var(--duration-slow) var(--ease-out);
+}
+
+.encabezado-inicio__textos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.encabezado-inicio__saludo {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.encabezado-inicio__titulo {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  line-height: 1.1;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.encabezado-inicio__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.encabezado-inicio__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+.encabezado-inicio__chip--alcance {
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  color: var(--color-accent);
+  text-transform: none;
+}
+
+.encabezado-inicio__actualizar {
+  text-transform: none;
+  transition: color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.encabezado-inicio__actualizar:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.encabezado-inicio__icono--girando {
+  animation: spin 0.9s linear infinite;
+}
+
+.encabezado-inicio__vender {
+  width: 100%;
+}
+
+.encabezado-inicio__periodo {
+  min-width: 0;
+}
+
+/* Tablet en adelante: título a la izquierda, "Nueva venta" a la derecha y el selector
+   de periodo en su propia fila a todo el ancho (así nunca se sale del contenido) */
+@media (min-width: 768px) {
+  .encabezado-inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'textos vender'
+      'periodo periodo';
+    align-items: end;
+    gap: var(--space-4) var(--space-5);
+  }
+
+  .encabezado-inicio__textos {
+    grid-area: textos;
+  }
+
+  .encabezado-inicio__vender {
+    grid-area: vender;
+    width: auto;
+  }
+
+  .encabezado-inicio__periodo {
+    grid-area: periodo;
+  }
+
+  .encabezado-inicio__titulo {
+    font-size: var(--text-4xl);
+  }
+}
+
+/* Laptop: las opciones del selector se reparten todo el ancho */
+@media (min-width: 1024px) {
+  .encabezado-inicio__periodo .selector-periodo__fijos {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .encabezado-inicio,
+  .encabezado-inicio__icono--girando {
+    animation: none;
+  }
+}
